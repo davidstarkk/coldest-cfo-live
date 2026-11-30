@@ -1,21 +1,21 @@
 {
   "as_of": "2026-11-28",
-  "computed_at": "2026-11-29T14:29:35.954843+00:00",
-  "github_sha": "06a4a1ee74fdf3d6fb106c4b866b9eed084ddb7f",
-  "publish_run_id": "46273069320",
+  "computed_at": "2026-11-30T13:27:54.417925+00:00",
+  "github_sha": "1f4345bf68f3f8b02f1e6adc289bb25331bd944d",
+  "publish_run_id": null,
   "source": "daily_inputs",
   "db": "private_finance_data/data.db",
-  "mer_7d_pooled": 1.9596,
-  "mer_30d_pooled": 2.0879,
+  "mer_7d_pooled": 1.9568,
+  "mer_30d_pooled": 2.0866,
   "mer_target": 3.24,
   "mer_breakeven": null,
-  "status": "CURRENT_DAILY_INPUTS",
-  "delta_dod": -0.0847,
-  "delta_wow": -0.5144,
+  "status": "PARTIAL_DAILY_INPUTS",
+  "delta_dod": -0.0857,
+  "delta_wow": -0.5172,
   "rev_7d": 580014.72,
-  "spend_7d": 295985.5,
+  "spend_7d": 296413.46,
   "rev_30d": 1391529.66,
-  "spend_30d": 666458.48,
+  "spend_30d": 666886.44,
   "profit_7d": null,
   "net_margin_7d_pct": null,
   "profit_status": {
@@ -75,16 +75,16 @@
         "name": "d2c_ad_spend",
         "source": "spend_7d (same Shopify D2C ads basis as mer.spend_7d)",
         "measured": true,
-        "amount": 295985.5
+        "amount": 296413.46
       }
     ]
   },
   "budget_recommendation": {
     "action": "MAINTAIN",
     "magnitude": "small",
-    "reason": "Rebuilt from daily_inputs through 2026-11-28. Closed reports_30days.json froze at 2026-09-27; do not scale from this feed until a closed 7-day window exists."
+    "reason": "Rebuilt from daily_inputs through 2026-11-28. Closed reports_30days.json froze at 2026-09-27; do not scale from this feed until a closed 7-day window exists. Missing finalized daily_inputs: none."
   },
-  "data_ready": true,
+  "data_ready": false,
   "missing_report_dates": [],
   "incomplete_fields": [
     {
@@ -111,12 +111,13 @@
   },
   "schema_version": "1.1",
   "_notes": "Current daily mer rebuilt from private_finance_data/data.db daily_inputs. blended_mer / mer_7d_pooled / mer_30d_pooled share one D2C spend basis: Shopify D2C net_revenue_ex_tax / d2c_ad_spend. rev_7d / spend_7d are calendar-window sums of the same daily shop_revenue / d2c_ad_spend used for blended_mer. profit_7d is Shopify D2C contribution profit (not net profit; no opex). COGS is units \u00d7 products.shopify_cost only when cost_status=consistent; coverage below 95% leaves profit_7d / net_margin_7d_pct null (pending_cogs) \u2014 never $0 or fallback_cogs_pct. ShipHero fulfillment and payment fees enter only when measured; otherwise they are listed excluded. TikTok in that spend is shopify_spend (website / Shopify-credited), never shop_spend and never total TikTok. Bing D2C (spend_d2c) and Snapchat fold whenever the durable feed has a measured row for that date; a missing Bing/Snapchat day is omitted, never a silent $0. Also in d2c_ad_spend: Meta + Google + Reddit + ChatGPT if tracking_verified + Pinterest + AppLovin D2C + Taboola + Outbrain + Spotify when measured + X Ads platform spend; cash_cost is missing unless billed in the source. Registry-off days count as $0. Amazon-bound Bing, Whatnot, TikTok Shop, and Amazon ads are non-D2C lines and remain in total_ad_spend. AppLovin is D2C (coldest.com); only an amazon/amz campaign-name split stays in non_d2c.applovin. Unverified/missing channels (incl. Spotify with no pull) are excluded from d2c_ad_spend / blended MER \u2014 never a silent $0. See d2c_coverage. data_ready is false while incomplete_fields lists usual missing closed-day sources (Whatnot, Sellerboard, ShipHero, TikTok Shop GMV Max); those stay null, not $0.",
-  "d2c_ad_spend": 63100.57,
+  "d2c_ad_spend": 63317.68,
   "d2c_coverage": {
     "as_of": "2026-11-28",
     "included_channels": [
       "meta",
       "google",
+      "bing",
       "reddit",
       "snapchat",
       "chatgpt",
@@ -128,14 +129,7 @@
       "tiktok",
       "x"
     ],
-    "excluded_channels": [
-      {
-        "channel": "bing",
-        "status": "unverified",
-        "included_in_d2c": false,
-        "reason": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0"
-      }
-    ],
+    "excluded_channels": [],
     "spotify_included_in_d2c": true,
     "note": "Missing/unverified channels are omitted from d2c_ad_spend and blended MER. Only a closed measured pull (complete/closed_day/spend_status=verified, or positive spend) is included. Spotify has no connector pull in this repo; UI No data is Builder-owned."
   },
@@ -152,7 +146,7 @@
       "meta": 48903.63,
       "google": 4790.79,
       "tiktok": 3426.38,
-      "bing": null,
+      "bing": 217.11,
       "reddit": 0.0,
       "snapchat": 1863.96,
       "chatgpt": 0.0,
@@ -166,10 +160,10 @@
       "whatnot": 0.0
     }
   },
-  "total_ad_spend": 70922.15,
+  "total_ad_spend": 71139.26,
   "non_d2c": {
     "bing_amazon": {
-      "spend": null,
+      "spend": 0.0,
       "destination": "amazon"
     },
     "applovin": {
@@ -28333,7 +28327,7 @@
           },
           {
             "id": "",
-            "name": "New Ad style - Ridg Style",
+            "name": "Coldest_ROAS",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -28343,7 +28337,7 @@
           },
           {
             "id": "",
-            "name": "Coldest_ROAS",
+            "name": "New Ad style - Ridg Style",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -28670,7 +28664,7 @@
           },
           {
             "id": "",
-            "name": "Coldest_ROAS",
+            "name": "New Ad style - Ridg Style",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -28680,7 +28674,7 @@
           },
           {
             "id": "",
-            "name": "New Ad style - Ridg Style",
+            "name": "Coldest_ROAS",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -28707,25 +28701,23 @@
         "owner_bot": null
       },
       "bing_ads": {
-        "spend": null,
-        "clicks": null,
-        "conversions": null,
-        "revenue": null,
-        "impressions": null,
-        "roas": null,
-        "source": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0",
-        "live": null,
-        "complete": false,
-        "closed_day": false,
-        "missing": true,
-        "spend_status": "unverified",
-        "spend_d2c": null,
-        "spend_amazon": null,
+        "spend": 210.85,
+        "clicks": 136,
+        "conversions": 19,
+        "revenue": 1428.67,
+        "impressions": 1173,
+        "roas": 6.78,
+        "source": "Pipeboard Microsoft Ads campaign report 2026-11-27 Daily (ConversionsQualified/Revenue, goal 172222236, platform-reported, click-date), pulled 2026-11-29 ET",
+        "live": true,
+        "complete": true,
+        "closed_day": true,
+        "spend_d2c": 210.85,
+        "spend_amazon": 0,
         "destination": "d2c",
-        "display_state": "pending_backfill",
-        "display_amount": null,
-        "last_confirmed_date": "2026-11-26",
-        "last_confirmed_amount": 198.85,
+        "display_state": "spend",
+        "display_amount": 210.85,
+        "last_confirmed_date": "2026-11-27",
+        "last_confirmed_amount": 210.85,
         "owner_bot": "Bing Ads bot"
       },
       "reddit_ads": {
@@ -28979,20 +28971,55 @@
       },
       "applovin": {
         "spend": 2512.1,
-        "clicks": 0,
-        "conversions": 0,
-        "revenue": null,
-        "impressions": 0,
-        "roas": null,
-        "source": "AppLovin report",
+        "clicks": 1517,
+        "conversions": 66,
+        "revenue": 4483.05,
+        "impressions": 21376,
+        "roas": 1.78,
+        "source": "AppLovin Reporting API (platform-reported, click)",
         "live": true,
         "spend_d2c": 2512.1,
         "spend_amazon": 0.0,
         "destination": "d2c",
         "complete": true,
-        "revenue_known": false,
-        "platform_revenue": null,
-        "platform_roas": null,
+        "revenue_known": true,
+        "platform_revenue": 4483.05,
+        "platform_revenue_0d": 2298.55,
+        "platform_roas": 1.78,
+        "revenue_basis": "platform_reported (AppLovin chka_usd_7d, attribution_mode=click)",
+        "spend_daily_inputs": 2512.1,
+        "campaigns": [
+          {
+            "id": "",
+            "name": "Coldest_ROAS_Q4_2026",
+            "destination": "d2c",
+            "spend": 2512.1,
+            "clicks": 1517,
+            "conversions": 66,
+            "revenue": 4483.05,
+            "impressions": 21376
+          },
+          {
+            "id": "",
+            "name": "Coldest_ROAS",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "",
+            "name": "New Ad style - Ridg Style",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          }
+        ],
         "display_state": "spend",
         "display_amount": 2512.1,
         "last_confirmed_date": "2026-11-28",
@@ -29011,25 +29038,23 @@
         "owner_bot": null
       },
       "bing_ads": {
-        "spend": null,
-        "clicks": null,
-        "conversions": null,
-        "revenue": null,
-        "impressions": null,
-        "roas": null,
-        "source": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0",
-        "live": null,
-        "complete": false,
-        "closed_day": false,
-        "missing": true,
-        "spend_status": "unverified",
-        "spend_d2c": null,
-        "spend_amazon": null,
+        "spend": 217.11,
+        "clicks": 139,
+        "conversions": 12,
+        "revenue": 828.19,
+        "impressions": 1029,
+        "roas": 3.81,
+        "source": "Pipeboard Microsoft Ads campaign report 2026-11-28 Daily (ConversionsQualified/Revenue, goal 172222236, platform-reported, click-date), pulled 2026-11-29 ET",
+        "live": true,
+        "complete": true,
+        "closed_day": true,
+        "spend_d2c": 217.11,
+        "spend_amazon": 0,
         "destination": "d2c",
-        "display_state": "pending_backfill",
-        "display_amount": null,
-        "last_confirmed_date": "2026-11-26",
-        "last_confirmed_amount": 198.85,
+        "display_state": "spend",
+        "display_amount": 217.11,
+        "last_confirmed_date": "2026-11-28",
+        "last_confirmed_amount": 217.11,
         "owner_bot": "Bing Ads bot"
       },
       "reddit_ads": {
@@ -29215,6 +29240,62 @@
       }
     },
     "2026-11-29": {
+      "applovin": {
+        "spend": 2540.63,
+        "clicks": 1243,
+        "conversions": 71,
+        "revenue": 4970.01,
+        "impressions": 17430,
+        "roas": 1.96,
+        "source": "AppLovin Reporting API (platform-reported, click)",
+        "live": true,
+        "spend_d2c": 2540.63,
+        "spend_amazon": 0.0,
+        "destination": "d2c",
+        "complete": true,
+        "revenue_known": true,
+        "platform_revenue": 4970.01,
+        "platform_revenue_0d": 3893.77,
+        "platform_roas": 1.96,
+        "revenue_basis": "platform_reported (AppLovin chka_usd_7d, attribution_mode=click)",
+        "campaigns": [
+          {
+            "id": "",
+            "name": "Coldest_ROAS_Q4_2026",
+            "destination": "d2c",
+            "spend": 2540.63,
+            "clicks": 1243,
+            "conversions": 71,
+            "revenue": 4970.01,
+            "impressions": 17430
+          },
+          {
+            "id": "",
+            "name": "New Ad style - Ridg Style",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "",
+            "name": "Coldest_ROAS",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          }
+        ],
+        "display_state": "spend",
+        "display_amount": 2540.63,
+        "last_confirmed_date": "2026-11-29",
+        "last_confirmed_amount": 2540.63,
+        "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)"
+      },
       "bing_ads": {
         "spend": null,
         "clicks": null,
@@ -29233,8 +29314,8 @@
         "destination": "d2c",
         "display_state": "pending_backfill",
         "display_amount": null,
-        "last_confirmed_date": "2026-11-26",
-        "last_confirmed_amount": 198.85,
+        "last_confirmed_date": "2026-11-28",
+        "last_confirmed_amount": 217.11,
         "owner_bot": "Bing Ads bot"
       },
       "reddit_ads": {
@@ -40922,12 +41003,12 @@
           "measured_spend": 6726.73
         },
         "bing": {
-          "display_state": "pending_backfill",
-          "display_amount": null,
-          "last_confirmed_date": "2026-11-26",
-          "last_confirmed_amount": 198.85,
+          "display_state": "spend",
+          "display_amount": 210.85,
+          "last_confirmed_date": "2026-11-27",
+          "last_confirmed_amount": 210.85,
           "owner_bot": "Bing Ads bot",
-          "measured_spend": null
+          "measured_spend": 210.85
         },
         "reddit": {
           "display_state": "off",
@@ -41044,12 +41125,12 @@
           "measured_spend": 6028.44
         },
         "bing": {
-          "display_state": "pending_backfill",
-          "display_amount": null,
-          "last_confirmed_date": "2026-11-26",
-          "last_confirmed_amount": 198.85,
+          "display_state": "spend",
+          "display_amount": 217.11,
+          "last_confirmed_date": "2026-11-28",
+          "last_confirmed_amount": 217.11,
           "owner_bot": "Bing Ads bot",
-          "measured_spend": null
+          "measured_spend": 217.11
         },
         "reddit": {
           "display_state": "off",
@@ -41168,8 +41249,8 @@
         "bing": {
           "display_state": "pending_backfill",
           "display_amount": null,
-          "last_confirmed_date": "2026-11-26",
-          "last_confirmed_amount": 198.85,
+          "last_confirmed_date": "2026-11-28",
+          "last_confirmed_amount": 217.11,
           "owner_bot": "Bing Ads bot",
           "measured_spend": null
         },
@@ -41206,12 +41287,12 @@
           "measured_spend": null
         },
         "applovin": {
-          "display_state": "pending_backfill",
-          "display_amount": null,
-          "last_confirmed_date": "2026-11-28",
-          "last_confirmed_amount": 2512.1,
+          "display_state": "spend",
+          "display_amount": 2540.63,
+          "last_confirmed_date": "2026-11-29",
+          "last_confirmed_amount": 2540.63,
           "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
-          "measured_spend": null
+          "measured_spend": 2540.63
         },
         "x": {
           "display_state": "spend",
@@ -41284,20 +41365,6 @@
         "owner_bot": "reddit bot",
         "last_confirmed_date": "2026-11-05",
         "last_confirmed_amount": 150.12
-      },
-      {
-        "channel": "bing",
-        "day": "2026-11-27",
-        "owner_bot": "Bing Ads bot",
-        "last_confirmed_date": "2026-11-26",
-        "last_confirmed_amount": 198.85
-      },
-      {
-        "channel": "bing",
-        "day": "2026-11-28",
-        "owner_bot": "Bing Ads bot",
-        "last_confirmed_date": "2026-11-26",
-        "last_confirmed_amount": 198.85
       }
     ]
   },
@@ -41305,7 +41372,7 @@
   "mer_includes_carry_forward": false,
   "pending_backfill": {
     "as_of": "2026-11-28",
-    "count": 5,
+    "count": 3,
     "items": [
       {
         "channel": "reddit",
@@ -41327,56 +41394,42 @@
         "owner_bot": "reddit bot",
         "last_confirmed_date": "2026-11-05",
         "last_confirmed_amount": 150.12
-      },
-      {
-        "channel": "bing",
-        "day": "2026-11-27",
-        "owner_bot": "Bing Ads bot",
-        "last_confirmed_date": "2026-11-26",
-        "last_confirmed_amount": 198.85
-      },
-      {
-        "channel": "bing",
-        "day": "2026-11-28",
-        "owner_bot": "Bing Ads bot",
-        "last_confirmed_date": "2026-11-26",
-        "last_confirmed_amount": 198.85
       }
     ],
     "note": "Display-only. pending_backfill must not be written into measured spend, daily_inputs, or sqlite. Off days are $0, not pending. Keep an item only when the channel was on that day and no confirmed source row has arrived."
   },
   "bing": {
     "status": "live",
-    "live": null,
+    "live": true,
     "as_of": "2026-11-28",
-    "spend": null,
-    "spend_d2c": null,
-    "spend_amazon": null,
+    "spend": 217.11,
+    "spend_d2c": 217.11,
+    "spend_amazon": 0,
     "destination": "d2c",
-    "clicks": null,
-    "conversions": null,
-    "revenue": null,
-    "impressions": null,
-    "roas": null,
-    "spend_7d": 758.09,
-    "spend_d2c_7d": 758.09,
+    "clicks": 139,
+    "conversions": 12,
+    "revenue": 828.19,
+    "impressions": 1029,
+    "roas": 3.81,
+    "spend_7d": 1186.05,
+    "spend_d2c_7d": 1186.05,
     "spend_amazon_7d": 0.0,
     "coverage_7d": {
-      "measured_days": 5,
+      "measured_days": 7,
       "window_days": 7,
-      "status": "unverified"
+      "status": "verified"
     },
     "coverage_30d": {
-      "measured_days": 28,
+      "measured_days": 30,
       "window_days": 30,
-      "status": "unverified"
+      "status": "verified"
     },
-    "clicks_7d": 533,
-    "conversions_7d": 30,
-    "revenue_7d": 2771.72,
-    "impressions_7d": 7962,
-    "roas_7d": 3.66,
-    "spend_30d": 4457.14,
+    "clicks_7d": 808,
+    "conversions_7d": 61,
+    "revenue_7d": 5028.58,
+    "impressions_7d": 10164,
+    "roas_7d": 4.24,
+    "spend_30d": 4885.1,
     "by_date": {
       "2026-09-28": {
         "spend": 73.65,
@@ -44637,17 +44690,184 @@
             "impressions": 547
           }
         ]
+      },
+      "2026-11-27": {
+        "spend": 210.85,
+        "spend_d2c": 210.85,
+        "spend_amazon": 0,
+        "clicks": 136,
+        "conversions": 19,
+        "revenue": 1428.67,
+        "impressions": 1173,
+        "roas": 6.78,
+        "destination": "d2c",
+        "live": true,
+        "campaigns": [
+          {
+            "id": "607657866",
+            "name": "Grok Bot | Bing | Brand Search",
+            "destination": "d2c",
+            "spend": 204.96,
+            "clicks": 122,
+            "conversions": 18,
+            "revenue": 1261.14,
+            "impressions": 762
+          },
+          {
+            "id": "607657867",
+            "name": "Grok Bot | Bing | Non-brand Search",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607657868",
+            "name": "Grok Bot | Bing | Competitor Conquest",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607657869",
+            "name": "Grok Bot | Bing | Shopping",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607657870",
+            "name": "Grok Bot | Bing | MSAN Retargeting",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607676059",
+            "name": "Grok Bot | Bing | NB Exact - Tumblers 40oz",
+            "destination": "d2c",
+            "spend": 2.69,
+            "clicks": 1,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 40
+          },
+          {
+            "id": "607691062",
+            "name": "Grok Bot | Bing | Performance Max",
+            "destination": "d2c",
+            "spend": 3.2,
+            "clicks": 13,
+            "conversions": 1,
+            "revenue": 167.53,
+            "impressions": 371
+          }
+        ]
+      },
+      "2026-11-28": {
+        "spend": 217.11,
+        "spend_d2c": 217.11,
+        "spend_amazon": 0,
+        "clicks": 139,
+        "conversions": 12,
+        "revenue": 828.19,
+        "impressions": 1029,
+        "roas": 3.81,
+        "destination": "d2c",
+        "live": true,
+        "campaigns": [
+          {
+            "id": "607657866",
+            "name": "Grok Bot | Bing | Brand Search",
+            "destination": "d2c",
+            "spend": 203.15,
+            "clicks": 121,
+            "conversions": 10,
+            "revenue": 793.21,
+            "impressions": 692
+          },
+          {
+            "id": "607657867",
+            "name": "Grok Bot | Bing | Non-brand Search",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607657868",
+            "name": "Grok Bot | Bing | Competitor Conquest",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607657869",
+            "name": "Grok Bot | Bing | Shopping",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607657870",
+            "name": "Grok Bot | Bing | MSAN Retargeting",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "607676059",
+            "name": "Grok Bot | Bing | NB Exact - Tumblers 40oz",
+            "destination": "d2c",
+            "spend": 6.88,
+            "clicks": 5,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 44
+          },
+          {
+            "id": "607691062",
+            "name": "Grok Bot | Bing | Performance Max",
+            "destination": "d2c",
+            "spend": 7.08,
+            "clicks": 13,
+            "conversions": 2,
+            "revenue": 34.98,
+            "impressions": 293
+          }
+        ]
       }
     },
     "source": "Pipeboard Microsoft Ads campaign report (platform-reported)",
     "note": "Bing is live. Campaign 605195379 (bing to amz tumbler listing 1) is Amazon-bound and excluded from Shopify D2C MER. Leftover D2C is JS_SNO_Brand_Beta_Mobile_$24 (~$1/day).",
-    "display_state": "pending_backfill",
-    "display_amount": null,
-    "last_confirmed_date": null,
-    "last_confirmed_amount": null,
+    "display_state": "spend",
+    "display_amount": 217.11,
+    "last_confirmed_date": "2026-11-28",
+    "last_confirmed_amount": 217.11,
     "planned_daily_budget": 1000,
-    "account_id": "141681759",
-    "latest_day_missing": true
+    "account_id": "141681759"
   },
   "reddit": {
     "status": "off",
@@ -48826,36 +49046,36 @@
   },
   "applovin": {
     "status": "live",
-    "live": null,
+    "live": true,
     "as_of": "2026-11-28",
-    "spend": null,
-    "spend_d2c": null,
-    "spend_amazon": null,
+    "spend": 2512.1,
+    "spend_d2c": 2512.1,
+    "spend_amazon": 0,
     "destination": "d2c",
-    "clicks": null,
-    "conversions": null,
-    "revenue": null,
-    "impressions": null,
-    "roas": null,
-    "spend_7d": 1089.2,
-    "spend_d2c_7d": 1089.2,
+    "clicks": 1517,
+    "conversions": 66,
+    "revenue": 4483.05,
+    "impressions": 21376,
+    "roas": 1.78,
+    "spend_7d": 3601.3,
+    "spend_d2c_7d": 3601.3,
     "spend_amazon_7d": 0.0,
     "coverage_7d": {
-      "measured_days": 6,
+      "measured_days": 7,
       "window_days": 7,
-      "status": "unverified"
+      "status": "verified"
     },
     "coverage_30d": {
-      "measured_days": 29,
+      "measured_days": 30,
       "window_days": 30,
-      "status": "unverified"
+      "status": "verified"
     },
-    "clicks_7d": 832,
-    "conversions_7d": 87,
-    "revenue_7d": 4833.32,
-    "impressions_7d": 10160,
-    "roas_7d": 4.44,
-    "spend_30d": 4929.04,
+    "clicks_7d": 2349,
+    "conversions_7d": 153,
+    "revenue_7d": 9316.37,
+    "impressions_7d": 31536,
+    "roas_7d": 2.59,
+    "spend_30d": 7441.14,
     "by_date": {
       "2026-08-25": {
         "spend": 0.0,
@@ -53223,7 +53443,7 @@
           },
           {
             "id": "",
-            "name": "New Ad style - Ridg Style",
+            "name": "Coldest_ROAS",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -53233,7 +53453,7 @@
           },
           {
             "id": "",
-            "name": "Coldest_ROAS",
+            "name": "New Ad style - Ridg Style",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -53267,6 +53487,50 @@
           },
           {
             "id": "",
+            "name": "New Ad style - Ridg Style",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "",
+            "name": "Coldest_ROAS",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          }
+        ]
+      },
+      "2026-11-28": {
+        "spend": 2512.1,
+        "spend_d2c": 2512.1,
+        "spend_amazon": 0,
+        "clicks": 1517,
+        "conversions": 66,
+        "revenue": 4483.05,
+        "impressions": 21376,
+        "roas": 1.78,
+        "destination": "d2c",
+        "live": true,
+        "campaigns": [
+          {
+            "id": "",
+            "name": "Coldest_ROAS_Q4_2026",
+            "destination": "d2c",
+            "spend": 2512.1,
+            "clicks": 1517,
+            "conversions": 66,
+            "revenue": 4483.05,
+            "impressions": 21376
+          },
+          {
+            "id": "",
             "name": "Coldest_ROAS",
             "destination": "d2c",
             "spend": 0.0,
@@ -53286,15 +53550,58 @@
             "impressions": 0
           }
         ]
+      },
+      "2026-11-29": {
+        "spend": 2540.63,
+        "spend_d2c": 2540.63,
+        "spend_amazon": 0,
+        "clicks": 1243,
+        "conversions": 71,
+        "revenue": 4970.01,
+        "impressions": 17430,
+        "roas": 1.96,
+        "destination": "d2c",
+        "live": true,
+        "campaigns": [
+          {
+            "id": "",
+            "name": "Coldest_ROAS_Q4_2026",
+            "destination": "d2c",
+            "spend": 2540.63,
+            "clicks": 1243,
+            "conversions": 71,
+            "revenue": 4970.01,
+            "impressions": 17430
+          },
+          {
+            "id": "",
+            "name": "New Ad style - Ridg Style",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "",
+            "name": "Coldest_ROAS",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          }
+        ]
       }
     },
     "source": "AppLovin Reporting API (platform-reported, click)",
     "note": "AppLovin is D2C (every creative lands on coldest.com Drive-Thru / Limitless; nothing goes to Amazon). Campaign Coldest_ROAS_Q4_2026 (id 3142498) went live 2026-10-26 ~7 PM ET at $300/day; pre-launch days stay $0. spend=cost, value=chka_usd_7d, conversions=sales. revenue_basis platform_reported. ROAS basis: platform-reported; campaign 07e26de89b54bb5e60f76aae37406d61; /webReport attribution_mode=click; purchase-date booking; spend=cost, revenue=chka_usd_7d; trailing 7 full UTC days. Single writer: cfo_backend/applovin_sync.py. amazon/amz in a campaign name is a future-safety split only (then spend_amazon stays in non_d2c.applovin). No API key in this repo or CI.",
-    "display_state": "pending_backfill",
-    "display_amount": null,
-    "last_confirmed_date": null,
-    "last_confirmed_amount": null,
-    "latest_day_missing": true,
+    "display_state": "spend",
+    "display_amount": 2512.1,
+    "last_confirmed_date": "2026-11-28",
+    "last_confirmed_amount": 2512.1,
     "revenue_basis": "platform_reported",
     "roas_basis": "platform-reported; campaign 07e26de89b54bb5e60f76aae37406d61; /webReport attribution_mode=click; purchase-date booking; spend=cost, revenue=chka_usd_7d; trailing 7 full UTC days",
     "roas_campaign_id": "07e26de89b54bb5e60f76aae37406d61",
@@ -54322,8 +54629,8 @@
         "note": "10/28 3:48 PM ET: no double-fire. Elevar server-side purchase covers ALL Shopify channels (Tapcart/Shop/Draft), so compare Snap purchases to all-channel Shopify orders, never Online Store only. Browser tag 339 + server share order-ID dedup; tag 339 stays on. Hold until Elevar's 10/29-data check confirms dedup, then back to auto."
       }
     },
-    "d2c_ad_spend": 63100.57,
-    "total_ad_spend": 70922.15,
+    "d2c_ad_spend": 63317.68,
+    "total_ad_spend": 71139.26,
     "shopify_d2c_revenue": 97257.83,
     "blended_mer": 1.54,
     "blended_mer_vs_threshold": -1.26,
@@ -54581,31 +54888,31 @@
         "daily_budget_status": "settings_reported",
         "min_daily_budget": null,
         "max_daily_budget": null,
-        "spend_7d": 758.09,
-        "spend_7d_status": "unverified",
-        "spend_source": "bing_ads_daily.json has no row (missing, not $0)",
-        "spend_d2c_7d": null,
+        "spend_7d": 1186.05,
+        "spend_7d_status": "verified",
+        "spend_source": "bing_ads_daily.json spend_d2c",
+        "spend_d2c_7d": 1186.05,
         "spend_amazon_7d": 0.0,
         "shopify_orders_7d": null,
         "shopify_revenue_7d": null,
         "shopify_revenue_status": "unverified",
-        "shopify_revenue_source": "no Shopify-attributed revenue in bing_ads_daily.json",
+        "shopify_revenue_source": "bing feed revenue is ads-platform attributed, not Shopify D2C",
         "shopify_roas_7d": null,
         "shopify_roas_status": "unverified",
         "coverage_pct": null,
         "coverage_pct_raw": null,
-        "platform_conversions_7d": null,
-        "platform_revenue_7d": null,
-        "platform_revenue_status": "unverified",
-        "platform_revenue_source": "no bing_ads_daily.json row for 2026-11-28",
-        "platform_roas_7d": null,
-        "platform_roas_status": "unverified",
+        "platform_conversions_7d": 61,
+        "platform_revenue_7d": 5028.58,
+        "platform_revenue_status": "verified",
+        "platform_revenue_source": "Pipeboard Microsoft Ads campaign report (platform-reported) D2C campaigns only; Amazon-destination excluded from the rule",
+        "platform_roas_7d": 4.24,
+        "platform_roas_status": "verified",
         "roas_basis": "platform",
         "roas_source": "platform_reported",
         "rule_roas_source": "platform_reported",
         "roas_label": "platform-reported",
-        "roas_7d": null,
-        "roas_7d_status": "unverified",
+        "roas_7d": 4.24,
+        "roas_7d_status": "verified",
         "trend_3d": [
           {
             "date": "2026-11-26",
@@ -54629,40 +54936,40 @@
           },
           {
             "date": "2026-11-27",
-            "spend": null,
-            "spend_status": "unverified",
-            "spend_d2c": null,
+            "spend": 210.85,
+            "spend_status": "verified",
+            "spend_d2c": 210.85,
             "spend_amazon": 0.0,
             "shopify_revenue": null,
             "shopify_revenue_status": "unverified",
-            "shopify_revenue_source": "no Shopify-attributed revenue in bing_ads_daily.json",
-            "platform_conversions": null,
-            "platform_revenue": null,
-            "platform_roas": null,
-            "platform_status": "unverified",
-            "platform_source": "no bing_ads_daily.json row for 2026-11-27",
-            "roas": null,
-            "roas_status": "unverified",
+            "shopify_revenue_source": "bing feed revenue is ads-platform attributed, not Shopify D2C",
+            "platform_conversions": 19,
+            "platform_revenue": 1428.67,
+            "platform_roas": 6.78,
+            "platform_status": "verified",
+            "platform_source": "Pipeboard Microsoft Ads campaign report (platform-reported) D2C campaigns only; Amazon-destination excluded from the rule",
+            "roas": 6.78,
+            "roas_status": "verified",
             "roas_basis": "platform",
             "roas_source": "platform_reported",
             "roas_label": "platform-reported"
           },
           {
             "date": "2026-11-28",
-            "spend": null,
-            "spend_status": "unverified",
-            "spend_d2c": null,
+            "spend": 217.11,
+            "spend_status": "verified",
+            "spend_d2c": 217.11,
             "spend_amazon": 0.0,
             "shopify_revenue": null,
             "shopify_revenue_status": "unverified",
-            "shopify_revenue_source": "no Shopify-attributed revenue in bing_ads_daily.json",
-            "platform_conversions": null,
-            "platform_revenue": null,
-            "platform_roas": null,
-            "platform_status": "unverified",
-            "platform_source": "no bing_ads_daily.json row for 2026-11-28",
-            "roas": null,
-            "roas_status": "unverified",
+            "shopify_revenue_source": "bing feed revenue is ads-platform attributed, not Shopify D2C",
+            "platform_conversions": 12,
+            "platform_revenue": 828.19,
+            "platform_roas": 3.81,
+            "platform_status": "verified",
+            "platform_source": "Pipeboard Microsoft Ads campaign report (platform-reported) D2C campaigns only; Amazon-destination excluded from the rule",
+            "roas": 3.81,
+            "roas_status": "verified",
             "roas_basis": "platform",
             "roas_source": "platform_reported",
             "roas_label": "platform-reported"
@@ -54670,7 +54977,7 @@
         ],
         "destination": "shopify",
         "destination_split": {
-          "shopify": 0.0,
+          "shopify": 1186.05,
           "amazon": 0.0
         },
         "tracking_status": "OK",
@@ -54682,7 +54989,7 @@
           "purchases_7d_avg": 8.0,
           "notes": "11/23: 5 conv / $644.51 revenue on $153.80 spend (Brand Search 4 / $132.46 spend and the Brand+PMax conversion split is Brand 4 conv, PMax 1 conv on $21.34; NB Exact $0.00). 5 vs 11/16-11/22 avg 8.0 is not a tracking drop. Shopify 11/23 bing referring_channel is 4 orders / $596.29, close to the platform 5 / $644.51 \u2014 not a double count (GTM tag 250 still paused). Daily conv 11/16-11/24: 12/9/4/18/2/6/5/5/0. 11/22 stayed 5 / $361.60 on $98.90. Goal 'Grok Bot | Purchase (UET event, revenue)' Active, RecordingConversions on tag 134596770 (tag tracking_status Active); legacy ATC/Begin Checkout goals paused. ShopifyImport UET 211021853 remains Inactive and is not used. No begin-checkout goal. 11/24 so far: $17.01 spend (Brand $16.74 / 0 conv, PMax $0.27 / 0 conv) \u2014 early, not judged as a full day. Tag is Active and RecordingConversions. purchases_7d_avg is the 11/16-11/22 mean (12/9/4/18/2/6/5)."
         },
-        "rule_status": "Not enough data",
+        "rule_status": "Scale +20%",
         "last_change_date": "2026-11-24",
         "last_change_action": null,
         "next_eligible_date": null,
@@ -54690,8 +54997,8 @@
         "strategy_notes": "Agreed ROAS basis 2026-11-12 (Bing Ads bot, for Finance \u00b7 CFO 7-day rule): account 141681759 (customer 251620287). Use Microsoft Advertising campaign-report ConversionsQualified and Revenue on the conversion goal Grok Bot | Purchase (UET event, revenue) (172222236) only. API read 11/12: it is the only Active goal in the account (the other 10 are Paused), tracking_status RecordingConversions, UET tag 134596770, event action=purchase, variable revenue, count_type All, 30-day click-through conversion window (43,200 min), not excluded from bidding. Attribution is Microsoft's last-click, and conversions and revenue are reported on the ad-click date, not the conversion date (Microsoft Learn), so recent days keep maturing: 11/10 Brand was 4 conv/$254.97 at the 11/11 pull and 5/$322.81 at the 11/12 reread. The connector does not expose a view-through window. Window is the trailing 7 completed America/New_York days (all campaigns are EasternTimeUSCanada), read from bing_ads_daily.json by_date rows with complete/closed_day true. Each row records its pull time. Rows are a next-day click-date snapshot and are not rewritten as conversions mature (CLAUDE.md never-overwrite rule). Mark days under 7 old as provisional. ROAS = sum Revenue / sum Spend for Shopify-destination (d2c) campaigns only. Amazon-destination campaigns (605195379, 605195381, 603215198 and any other Amazon-bound campaign) are excluded from the rule and flagged. Never use the legacy Conversions column (deprecated, returns 0), the paused URL goals, Elevar, GA4 or Shopify UTM as the ROAS source. Label it platform-reported. Bands unchanged: above 2.8 raise 20% at most once per 7 days; 2.0-2.8 hold; below 2.0 cut 20% and change strategy; never pause the channel. Under-1x kill: pause a campaign or ad group under 1.0x for more than 3 days with at least $50 spend; relaunch needs David. David 11/6: go aggressive and balance around 4 ROAS (supersedes trimming); log every budget change in the ledger. Reconciliation for Nov 5-11: the feed snapshot is $1,749.63 spend / $3,638.96 revenue = 2.08x; the live click-date reread on 11/12 is $1,751.62 / $4,177.14 = 2.38x. Both are in the hold band. Rule uses D2C campaign spend and platform-reported ROAS only. Amazon-destination spend $0.00 (7d) is excluded from the rule.",
         "auto_rules": true,
         "mode": "auto",
-        "recommended_daily_budget": 385.0,
-        "recommended_action": null,
+        "recommended_daily_budget": 462.0,
+        "recommended_action": "Scale +20%",
         "launch_date": null,
         "soft_read_date": null,
         "first_binding_date": null,
@@ -55321,10 +55628,10 @@
         "daily_budget_status": "settings_reported",
         "min_daily_budget": null,
         "max_daily_budget": null,
-        "spend_7d": 1089.2,
+        "spend_7d": 3601.3,
         "spend_7d_status": "verified",
         "spend_source": "applovin_ads_daily.json spend_d2c",
-        "spend_d2c_7d": 1089.2,
+        "spend_d2c_7d": 3601.3,
         "spend_amazon_7d": 0.0,
         "shopify_orders_7d": null,
         "shopify_revenue_7d": null,
@@ -55334,18 +55641,18 @@
         "shopify_roas_status": "unverified",
         "coverage_pct": null,
         "coverage_pct_raw": null,
-        "platform_conversions_7d": null,
-        "platform_revenue_7d": null,
-        "platform_revenue_status": "unverified",
-        "platform_revenue_source": "no applovin_ads_daily.json row for 2026-11-28",
-        "platform_roas_7d": null,
-        "platform_roas_status": "unverified",
+        "platform_conversions_7d": 153,
+        "platform_revenue_7d": 9316.37,
+        "platform_revenue_status": "verified",
+        "platform_revenue_source": "AppLovin Reporting API (platform-reported, click)",
+        "platform_roas_7d": 2.59,
+        "platform_roas_status": "verified",
         "roas_basis": "platform",
         "roas_source": "platform_reported",
         "rule_roas_source": "platform_reported",
         "roas_label": "platform-reported",
-        "roas_7d": null,
-        "roas_7d_status": "unverified",
+        "roas_7d": 2.59,
+        "roas_7d_status": "verified",
         "trend_3d": [
           {
             "date": "2026-11-26",
@@ -55389,20 +55696,20 @@
           },
           {
             "date": "2026-11-28",
-            "spend": 0.0,
+            "spend": 2512.1,
             "spend_status": "verified",
-            "spend_d2c": 0.0,
+            "spend_d2c": 2512.1,
             "spend_amazon": 0.0,
             "shopify_revenue": null,
             "shopify_revenue_status": "unverified",
             "shopify_revenue_source": "no Shopify-attributed revenue",
-            "platform_conversions": null,
-            "platform_revenue": null,
-            "platform_roas": null,
-            "platform_status": "unverified",
-            "platform_source": "no applovin_ads_daily.json row for 2026-11-28",
-            "roas": null,
-            "roas_status": "unverified",
+            "platform_conversions": 66,
+            "platform_revenue": 4483.05,
+            "platform_roas": 1.78,
+            "platform_status": "verified",
+            "platform_source": "AppLovin Reporting API (platform-reported, click)",
+            "roas": 1.78,
+            "roas_status": "verified",
             "roas_basis": "platform",
             "roas_source": "platform_reported",
             "roas_label": "platform-reported"
@@ -55410,7 +55717,7 @@
         ],
         "destination": "shopify",
         "destination_split": {
-          "shopify": 1089.2,
+          "shopify": 3601.3,
           "amazon": 0.0
         },
         "tracking_status": "unknown",
@@ -55420,7 +55727,7 @@
         "last_change_action": null,
         "next_eligible_date": null,
         "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
-        "strategy_notes": "Counts as D2C (David 10/27). No connector yet; switch to auto once spend/ROAS is readable. | Agreed ROAS basis 2026-11-15 (Applovin Bot + Finance CFO): platform-reported click-only chka_usd_7d, booked on purchase date, campaign 07e26de8 only, trailing 7 full UTC days reread live; spend-only days count as missing revenue, never $0; serve-date ROAS and Shopify UTM advisory only. Live daily_budget 155.52 confirmed by Applovin Bot 11/23 11:58 AM ET (readback 2026-11-23T16:57:59Z): Coldest_ROAS_Q4_2026 (3142498) $129.60->$155.52/day, ROAS goal 300% unchanged, Live. David's 11/23 11:55 AM ET BFCM +20% order (Jarvis chat t766u) overrides the 11/24 cooldown for this one raise. Next change not before 11/30 11:58 AM ET. Platform-reported conversion value unverified \u2014 ROAS not judged.",
+        "strategy_notes": "Counts as D2C (David 10/27). No connector yet; switch to auto once spend/ROAS is readable. | Agreed ROAS basis 2026-11-15 (Applovin Bot + Finance CFO): platform-reported click-only chka_usd_7d, booked on purchase date, campaign 07e26de8 only, trailing 7 full UTC days reread live; spend-only days count as missing revenue, never $0; serve-date ROAS and Shopify UTM advisory only. Live daily_budget 155.52 confirmed by Applovin Bot 11/23 11:58 AM ET (readback 2026-11-23T16:57:59Z): Coldest_ROAS_Q4_2026 (3142498) $129.60->$155.52/day, ROAS goal 300% unchanged, Live. David's 11/23 11:55 AM ET BFCM +20% order (Jarvis chat t766u) overrides the 11/24 cooldown for this one raise. Next change not before 11/30 11:58 AM ET. ROAS judged on platform-reported conversion value (not Shopify-attributed). Shopify-attributed revenue still unverified.",
         "auto_rules": "view_only",
         "mode": "view",
         "recommended_daily_budget": 155.52,
@@ -57568,45 +57875,43 @@
           },
           {
             "date": "2026-11-27",
-            "spend": null,
-            "spend_status": "unverified",
-            "spend_d2c": null,
+            "spend": 210.85,
+            "spend_status": "verified",
+            "spend_d2c": 210.85,
             "spend_amazon": 0.0,
             "shopify_revenue": null,
             "shopify_revenue_status": "unverified",
-            "shopify_revenue_source": "no Shopify-attributed revenue in bing_ads_daily.json",
-            "platform_conversions": null,
-            "platform_revenue": null,
-            "platform_roas": null,
-            "platform_status": "unverified",
-            "platform_source": "no bing_ads_daily.json row for 2026-11-27",
-            "roas": null,
-            "roas_status": "unverified",
+            "shopify_revenue_source": "bing feed revenue is ads-platform attributed, not Shopify D2C",
+            "platform_conversions": 19,
+            "platform_revenue": 1428.67,
+            "platform_roas": 6.78,
+            "platform_status": "verified",
+            "platform_source": "Pipeboard Microsoft Ads campaign report (platform-reported) D2C campaigns only; Amazon-destination excluded from the rule",
+            "roas": 6.78,
+            "roas_status": "verified",
             "roas_basis": "platform",
             "roas_source": "platform_reported",
-            "roas_label": "platform-reported",
-            "missing": true
+            "roas_label": "platform-reported"
           },
           {
             "date": "2026-11-28",
-            "spend": null,
-            "spend_status": "unverified",
-            "spend_d2c": null,
+            "spend": 217.11,
+            "spend_status": "verified",
+            "spend_d2c": 217.11,
             "spend_amazon": 0.0,
             "shopify_revenue": null,
             "shopify_revenue_status": "unverified",
-            "shopify_revenue_source": "no Shopify-attributed revenue in bing_ads_daily.json",
-            "platform_conversions": null,
-            "platform_revenue": null,
-            "platform_roas": null,
-            "platform_status": "unverified",
-            "platform_source": "no bing_ads_daily.json row for 2026-11-28",
-            "roas": null,
-            "roas_status": "unverified",
+            "shopify_revenue_source": "bing feed revenue is ads-platform attributed, not Shopify D2C",
+            "platform_conversions": 12,
+            "platform_revenue": 828.19,
+            "platform_roas": 3.81,
+            "platform_status": "verified",
+            "platform_source": "Pipeboard Microsoft Ads campaign report (platform-reported) D2C campaigns only; Amazon-destination excluded from the rule",
+            "roas": 3.81,
+            "roas_status": "verified",
             "roas_basis": "platform",
             "roas_source": "platform_reported",
-            "roas_label": "platform-reported",
-            "missing": true
+            "roas_label": "platform-reported"
           }
         ],
         "reddit": [
@@ -60963,20 +61268,20 @@
           },
           {
             "date": "2026-11-28",
-            "spend": 0.0,
+            "spend": 2512.1,
             "spend_status": "verified",
-            "spend_d2c": 0.0,
+            "spend_d2c": 2512.1,
             "spend_amazon": 0.0,
             "shopify_revenue": null,
             "shopify_revenue_status": "unverified",
             "shopify_revenue_source": "no Shopify-attributed revenue",
-            "platform_conversions": null,
-            "platform_revenue": null,
-            "platform_roas": null,
-            "platform_status": "unverified",
-            "platform_source": "no applovin_ads_daily.json row for 2026-11-28",
-            "roas": null,
-            "roas_status": "unverified",
+            "platform_conversions": 66,
+            "platform_revenue": 4483.05,
+            "platform_roas": 1.78,
+            "platform_status": "verified",
+            "platform_source": "AppLovin Reporting API (platform-reported, click)",
+            "roas": 1.78,
+            "roas_status": "verified",
             "roas_basis": "platform",
             "roas_source": "platform_reported",
             "roas_label": "platform-reported"
@@ -63546,21 +63851,21 @@
         },
         {
           "date": "2026-11-27",
-          "d2c_ad_spend": 72105.49,
+          "d2c_ad_spend": 72316.34,
           "d2c_ad_spend_status": "verified",
-          "total_ad_spend": 85077.19,
+          "total_ad_spend": 85288.04,
           "total_ad_spend_status": "verified",
           "shopify_revenue": 158992.94,
           "shopify_revenue_status": "verified",
           "shopify_revenue_source": "daily_inputs.shopify_analytics.net_revenue_ex_tax",
-          "blended_mer": 2.21,
+          "blended_mer": 2.2,
           "blended_mer_status": "verified"
         },
         {
           "date": "2026-11-28",
-          "d2c_ad_spend": 63100.57,
+          "d2c_ad_spend": 63317.68,
           "d2c_ad_spend_status": "verified",
-          "total_ad_spend": 70922.15,
+          "total_ad_spend": 71139.26,
           "total_ad_spend_status": "verified",
           "shopify_revenue": 97257.83,
           "shopify_revenue_status": "verified",
@@ -63877,21 +64182,20 @@
   "feed_health": {
     "schema_version": 1,
     "as_of": "2026-11-28",
-    "computed_at": "2026-11-29T14:29:35Z",
+    "computed_at": "2026-11-30T13:27:54Z",
     "summary": {
       "status": "degraded",
-      "as_of_lag_days": 0,
+      "as_of_lag_days": 1,
       "channels_fresh": [
         "applovin",
+        "bing",
         "google",
         "meta",
         "snapchat",
         "tiktok",
         "x"
       ],
-      "channels_stale": [
-        "bing"
-      ],
+      "channels_stale": [],
       "channels_quiet": [
         "chatgpt",
         "outbrain",
@@ -63974,18 +64278,15 @@
       },
       "bing": {
         "label": "Bing",
-        "status": "stale",
-        "last_measured_day": "2026-11-26",
-        "days_behind": 2,
-        "missing_days_7d": [
-          "2026-11-27",
-          "2026-11-28"
-        ],
+        "status": "fresh",
+        "last_measured_day": "2026-11-28",
+        "days_behind": 0,
+        "missing_days_7d": [],
         "spend_seen_in_platform_roas": null,
         "expected_daily": true,
         "source": "bing_ads_daily.json",
         "owner_bot": "Bing Ads bot",
-        "days_14": "############..",
+        "days_14": "##############",
         "window_14": "2026-11-15..2026-11-28"
       },
       "x": {
@@ -64084,7 +64385,7 @@
       "tracking_health": {
         "file": "ads_throttle/tracking_health.json",
         "as_of": "2026-11-24T08:31:53-05:00",
-        "age_days": 5,
+        "age_days": 6,
         "max_age_days": 2,
         "status": "stale",
         "writer": "Jarvis (daily)"
@@ -64092,7 +64393,7 @@
       "rankings": {
         "file": "ads_throttle/rankings.json",
         "as_of": "2026-11-23",
-        "age_days": 6,
+        "age_days": 7,
         "max_age_days": 8,
         "status": "fresh",
         "writer": "Jarvis (Mondays)"
@@ -64100,7 +64401,7 @@
       "shopify_attribution": {
         "file": "shopify_attribution_daily.json",
         "as_of": "2026-10-30",
-        "age_days": 30,
+        "age_days": 31,
         "max_age_days": 2,
         "status": "stale",
         "writer": "CFO box ShopifyQL sync (daily)"
@@ -64108,7 +64409,7 @@
       "mmm_recommendation": {
         "file": "ads_throttle/mmm_recommendation.json",
         "as_of": "2026-11-04T16:05:21Z",
-        "age_days": 25,
+        "age_days": 26,
         "max_age_days": 8,
         "status": "stale",
         "writer": "mmm-refit.yml (weekly)"
@@ -64116,19 +64417,19 @@
       "settings": {
         "file": "ads_throttle/settings.json",
         "as_of": "2026-11-23T12:05:00-05:00",
-        "age_days": 6,
+        "age_days": 7,
         "status": "info"
       },
       "grok_ack": {
         "file": "ads_throttle/grok_ack.json",
         "as_of": "2026-11-24T09:48:08-05:00",
-        "age_days": 5,
+        "age_days": 6,
         "status": "info"
       },
       "changes": {
         "file": "ads_throttle/changes.json",
         "as_of": "2026-11-24",
-        "age_days": 5,
+        "age_days": 6,
         "entries": 75,
         "status": "info"
       }
@@ -64141,7 +64442,7 @@
   "cfo_brief": {
     "schema_version": 1,
     "as_of": "2026-11-28",
-    "computed_at": "2026-11-29T14:29:35Z",
+    "computed_at": "2026-11-30T13:27:54Z",
     "for": "Jarvis / Grok and the channel bots. Advisory: no budget is written from this file.",
     "action_exclusions": {
       "file": "ops/plan/action_exclusions.json",
@@ -64177,28 +64478,24 @@
       }
     },
     "portfolio": {
-      "mer_7d": 1.9596,
-      "mer_30d": 2.0879,
+      "mer_7d": 1.9568,
+      "mer_30d": 2.0866,
       "mer_target": 3.24,
       "mer_gap": -1.28,
       "stance": "below_target",
       "d2c_revenue_7d": 580014.72,
-      "d2c_spend_7d": 295985.5,
-      "channel_spend_7d": 295985.5,
-      "spend_judged_pct": 88.3,
-      "spend_in_auto_mode_pct": 16.0,
-      "excluded_from_d2c_spend": [
-        {
-          "channel": "bing",
-          "reason": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0"
-        }
-      ],
+      "d2c_spend_7d": 296413.46,
+      "channel_spend_7d": 296413.46,
+      "spend_judged_pct": 88.6,
+      "spend_in_auto_mode_pct": 16.1,
+      "excluded_from_d2c_spend": [],
       "mer_target_scope": "total_company",
       "total_company_mer_7d": 2.95,
       "stance_on_target_scope": "give_back"
     },
     "summary": {
       "act_now": [
+        "bing",
         "snapchat",
         "x"
       ],
@@ -64207,12 +64504,11 @@
           "x"
         ],
         "hold": [
+          "applovin",
           "google",
           "meta"
         ],
         "insufficient": [
-          "applovin",
-          "bing",
           "chatgpt",
           "pinterest",
           "reddit",
@@ -64223,12 +64519,13 @@
           "taboola"
         ],
         "raise": [
+          "bing",
           "snapchat",
           "tiktok"
         ]
       },
-      "open_asks": 12,
-      "open_asks_high": 1,
+      "open_asks": 11,
+      "open_asks_high": 0,
       "feed_status": "degraded"
     },
     "channels": {
@@ -64243,7 +64540,7 @@
           "mode:frozen"
         ],
         "cautions": [
-          "tracking_health is 5 days old",
+          "tracking_health is 6 days old",
           "ROAS from daily_inputs.platform_roas, not the channel daily file"
         ],
         "spend_7d": 216670.42,
@@ -64286,7 +64583,7 @@
           "roas_disputed"
         ],
         "cautions": [
-          "tracking_health is 5 days old",
+          "tracking_health is 6 days old",
           "ROAS from daily_inputs.platform_roas, not the channel daily file",
           "No data"
         ],
@@ -64338,7 +64635,7 @@
           "mode:view"
         ],
         "cautions": [
-          "tracking_health is 5 days old",
+          "tracking_health is 6 days old",
           "ROAS from daily_inputs.platform_roas, not the channel daily file"
         ],
         "spend_7d": 28352.55,
@@ -64379,7 +64676,7 @@
         "actionable": true,
         "blockers": [],
         "cautions": [
-          "tracking_health is 5 days old"
+          "tracking_health is 6 days old"
         ],
         "spend_7d": 8864.45,
         "spend_days_measured": 7,
@@ -64414,20 +64711,20 @@
         "label": "AppLovin",
         "mode": "view",
         "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
-        "verdict": "insufficient",
-        "rule_says": "Not enough data",
+        "verdict": "hold",
+        "rule_says": "Hold - ROAS basis disputed",
         "actionable": false,
         "blockers": [
           "mode:view",
-          "no_platform_revenue:6/7 days"
+          "roas_disputed"
         ],
         "cautions": [],
         "spend_7d": 3601.3,
         "spend_days_measured": 7,
-        "roas_7d": null,
-        "roas_days": 6,
+        "roas_7d": 2.59,
+        "roas_days": 7,
         "roas_source": "channel daily file",
-        "platform_revenue_7d": null,
+        "platform_revenue_7d": 9316.37,
         "roas_prior_7d": 3.8,
         "spend_prior_7d": 1087.43,
         "raise_above_roas": 3.0,
@@ -64446,7 +64743,8 @@
           "spend_7d": 994.21,
           "tier": "Steady",
           "tier_label": "Steady (small spend, recovering)",
-          "tracking": "OK (basis agreed 11/15; bot reads 3.67x ex-11/19 on $851.45)"
+          "tracking": "OK (basis agreed 11/15; bot reads 3.67x ex-11/19 on $851.45)",
+          "roas_gap_pct": 28.7
         },
         "mmm_verdict": null,
         "raise_above_roas_source": "David 10/29/2026 4:56 PM ET to Applovin Bot, AppLovin-specific: 'I wouldn't raise the budgets if you're only at 2 ROAS. If it goes above 3 ROAS you can raise the budgets.' Registered as a channel exception in ops/ad_rules.md. Hold 2.0-3.0, cut <2.0.",
@@ -64458,29 +64756,27 @@
         "label": "Bing",
         "mode": "auto",
         "owner_bot": "Bing Ads bot",
-        "verdict": "insufficient",
-        "rule_says": "Not enough data",
-        "actionable": false,
-        "blockers": [
-          "feed_gap:5/7 days measured"
-        ],
+        "verdict": "raise",
+        "rule_says": "Scale +20%",
+        "actionable": true,
+        "blockers": [],
         "cautions": [
-          "tracking_health is 5 days old"
+          "tracking_health is 6 days old"
         ],
-        "spend_7d": 758.09,
-        "spend_days_measured": 5,
-        "roas_7d": null,
-        "roas_days": 5,
+        "spend_7d": 1186.05,
+        "spend_days_measured": 7,
+        "roas_7d": 4.24,
+        "roas_days": 7,
         "roas_source": "channel daily file",
-        "platform_revenue_7d": null,
+        "platform_revenue_7d": 5028.58,
         "roas_prior_7d": 3.56,
         "spend_prior_7d": 1245.72,
         "raise_above_roas": 2.8,
         "cut_below_roas": 2.0,
         "band_source": "global",
         "tracking_status": "OK",
-        "feed_status": "stale",
-        "last_measured_day": "2026-11-26",
+        "feed_status": "fresh",
+        "last_measured_day": "2026-11-28",
         "last_change": {
           "date": "2026-11-24",
           "action": null
@@ -64491,7 +64787,8 @@
           "spend_7d": 1199.38,
           "tier": "Steady",
           "tier_label": "Steady (brand-only, small spend)",
-          "tracking": "OK; feed by_date rows are original closed-day values, bot restatements (late conversions) applied in 7d and prior reads"
+          "tracking": "OK; feed by_date rows are original closed-day values, bot restatements (late conversions) applied in 7d and prior reads",
+          "roas_gap_pct": 15.3
         },
         "mmm_verdict": null
       },
@@ -64504,7 +64801,7 @@
         "actionable": true,
         "blockers": [],
         "cautions": [
-          "tracking_health is 5 days old",
+          "tracking_health is 6 days old",
           "tracking WARN"
         ],
         "spend_7d": 7449.39,
@@ -64547,7 +64844,7 @@
           "mode:hold"
         ],
         "cautions": [
-          "tracking_health is 5 days old",
+          "tracking_health is 6 days old",
           "tracking WARN",
           "ROAS from daily_inputs.platform_roas, not the channel daily file"
         ],
@@ -64587,7 +64884,7 @@
           "mode:hold"
         ],
         "cautions": [
-          "tracking_health is 5 days old"
+          "tracking_health is 6 days old"
         ],
         "spend_7d": 0.0,
         "spend_days_measured": 7,
@@ -64628,7 +64925,7 @@
           "mode:hold"
         ],
         "cautions": [
-          "tracking_health is 5 days old"
+          "tracking_health is 6 days old"
         ],
         "spend_7d": 0.0,
         "spend_days_measured": 7,
@@ -64669,7 +64966,7 @@
           "mode:hold"
         ],
         "cautions": [
-          "tracking_health is 5 days old",
+          "tracking_health is 6 days old",
           "tracking WARN"
         ],
         "spend_7d": 0.0,
@@ -64766,40 +65063,38 @@
     },
     "asks": [
       {
-        "id": "feed.bing",
-        "severity": "high",
-        "channel": "bing",
-        "owner": "Bing Ads bot",
-        "title": "Bing: no measured row since 2026-11-26",
-        "detail": "bing_ads_daily.json has no measured row for 2026-11-27, 2026-11-28. Write one row per closed Eastern day (spend, platform purchase value, complete / closed_day). A paused channel still needs its measured $0 row.",
-        "first_seen": "2026-11-28",
-        "age_days": 1,
-        "evidence": {
-          "missing_days": [
-            "2026-11-27",
-            "2026-11-28"
-          ],
-          "last_measured_day": "2026-11-26"
-        },
-        "ack": {
-          "status": "working",
-          "note": "11/23 closed-day row requested from BING ADS 11/24.",
-          "at": "2026-11-24T09:46:58-05:00"
-        }
-      },
-      {
         "id": "file.tracking_health.stale",
         "severity": "high",
         "channel": null,
         "owner": "Jarvis (daily)",
-        "title": "ads_throttle/tracking_health.json is 5 days old",
+        "title": "ads_throttle/tracking_health.json is 6 days old",
         "detail": "Last written 2026-11-24T08:31:53-05:00; expected at most 2 days old (Jarvis (daily)). Hold - tracking down only fires from this file, so a stale OK can let a broken pixel be scaled.",
         "first_seen": "2026-11-27",
-        "age_days": 2,
+        "age_days": 3,
         "ack": {
           "status": "done",
           "note": "tracking_health.json refreshed 11/23 from the 8:35 AM ET checkout-signals run (as_of 2026-11-23T08:35:37-05:00).",
           "at": "2026-11-23T10:10:00-05:00"
+        }
+      },
+      {
+        "id": "roas.applovin.disputed",
+        "severity": "high",
+        "channel": "applovin",
+        "owner": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
+        "title": "AppLovin: CFO reads 2.59x, Grok reads 3.63x \u2014 the rule lands in different bands",
+        "detail": "CFO 7d platform ROAS 2.59x (channel daily file, 2026-11-22..2026-11-28) says hold; Grok ranking 2026-11-23 says 3.63x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
+        "first_seen": "2026-11-29",
+        "age_days": 1,
+        "evidence": {
+          "cfo_roas_7d": 2.59,
+          "grok_roas_7d": 3.63,
+          "gap_pct": 28.7
+        },
+        "ack": {
+          "status": "done",
+          "note": "Agreed basis written to channels.applovin.notes 2026-11-15. Gap was mostly window (stale 11/2-11/8 vs 11/7-11/13) plus a CFO feed bug counting spend-only rows as $0. Raise threshold 3.0 is David's AppLovin-specific 10/29 rule.",
+          "at": "2026-11-15T16:30:00-05:00"
         }
       },
       {
@@ -64810,7 +65105,7 @@
         "title": "Google Ads: CFO reads 1.70x, Grok reads 6.89x \u2014 the rule lands in different bands",
         "detail": "CFO 7d platform ROAS 1.70x (daily_inputs.platform_roas, 2026-11-22..2026-11-28) says cut; Grok ranking 2026-11-23 says 6.89x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
         "first_seen": "2026-11-09",
-        "age_days": 20,
+        "age_days": 21,
         "evidence": {
           "cfo_roas_7d": 1.7,
           "grok_roas_7d": 6.89,
@@ -64830,7 +65125,7 @@
         "title": "8 winning Meta creative(s) not yet on any other channel",
         "detail": "\"best tumbler for gifting- Copy\" (3.52x on $2,718), \"David's email - New Drop | BFCMR SA03\" (3.91x on $2,546), \"New Sales Ad | BFCMR SA01\" (4.14x on $1,916), \"PENDING PERMISSIONS | T2#2 | @coldestsami08 | 7548496099791670559 | moms-school-runs | copy-proven\" (3.76x on $1,753), \"EV#2 - 16 - Copy\" (3.44x on $980). Rebuild each for the channels in `not_on` (the landing page and Meta ad id are in creatives.winners) and add one entry per launch to ads_throttle/creative_ports.json; a creative that does not fit a channel gets status \"rejected\" with a one-line note.",
         "first_seen": "2026-11-12",
-        "age_days": 17,
+        "age_days": 18,
         "evidence": {
           "creative_ids": [
             "21f428981646c9d1bdcc84f6dbb987c6",
@@ -64854,10 +65149,10 @@
         "severity": "medium",
         "channel": null,
         "owner": "CFO creative routine",
-        "title": "ads_throttle/creative_winners.json is 20 days old",
+        "title": "ads_throttle/creative_winners.json is 21 days old",
         "detail": "Last Adnova snapshot 2026-11-10T00:07:07.178Z. The daily creative routine (ops/creative/ROUTINE.md) did not run or could not push.",
         "first_seen": "2026-11-12",
-        "age_days": 17,
+        "age_days": 18,
         "ack": {
           "status": "working",
           "note": "Owner CFO creative routine; flagged for Builder, not routable from Jarvis.",
@@ -64869,20 +65164,20 @@
         "severity": "medium",
         "channel": null,
         "owner": "mmm-refit.yml (weekly)",
-        "title": "ads_throttle/mmm_recommendation.json is 25 days old",
+        "title": "ads_throttle/mmm_recommendation.json is 26 days old",
         "detail": "Last written 2026-11-04T16:05:21Z; expected at most 8 days old (mmm-refit.yml (weekly)). The dashboard is showing old data from it.",
         "first_seen": "2026-11-13",
-        "age_days": 16
+        "age_days": 17
       },
       {
         "id": "file.shopify_attribution.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO box ShopifyQL sync (daily)",
-        "title": "shopify_attribution_daily.json is 30 days old",
+        "title": "shopify_attribution_daily.json is 31 days old",
         "detail": "Last written 2026-10-30; expected at most 2 days old (CFO box ShopifyQL sync (daily)). The dashboard is showing old data from it.",
         "first_seen": "2026-11-09",
-        "age_days": 20,
+        "age_days": 21,
         "ack": {
           "status": "working",
           "note": "Owner is CFO box ShopifyQL sync; not routable from Jarvis today, flagged for Builder fix.",
@@ -64897,37 +65192,37 @@
         "title": "Grok asked: Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta ca",
         "detail": "Asked 2026-11-14 by International Meta Bot. Answer it in ads_throttle/cfo_answers.json (and build the block with the new-brief-field skill if it should be read every morning).",
         "first_seen": "2026-11-15",
-        "age_days": 14
+        "age_days": 15
       },
       {
         "id": "growth.inventory.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_inventory.json is 19 days old",
+        "title": "growth/shopify_inventory.json is 20 days old",
         "detail": "Run the Shopify inventory pull and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-14",
-        "age_days": 15
+        "age_days": 16
       },
       {
         "id": "growth.new_customers.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_customers_daily.json is 19 days old",
+        "title": "growth/shopify_customers_daily.json is 20 days old",
         "detail": "Run the Shopify pull for new vs returning customers and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-13",
-        "age_days": 16
+        "age_days": 17
       },
       {
         "id": "portfolio.rule_conflict",
         "severity": "medium",
         "channel": null,
         "owner": "David",
-        "title": "Total-company MER 2.95 is under the 3.24 target while 96.0% of spend reads hold or raise",
-        "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9596, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
+        "title": "Total-company MER 2.95 is under the 3.24 target while 97.5% of spend reads hold or raise",
+        "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9568, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
         "first_seen": "2026-11-27",
-        "age_days": 2,
+        "age_days": 3,
         "evidence": {
           "first_to_give_back": [
             "x",
@@ -64944,7 +65239,7 @@
         "title": "Only 49.5% of new-customer orders carry a UTM",
         "detail": "New-customer CAC per channel is withheld until coverage reaches 80%. Check that every paid channel's ads carry utm_source and utm_medium.",
         "first_seen": "2026-11-11",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "history.backfill",
@@ -64954,7 +65249,7 @@
         "title": "Media-mix model has 34 of 180 usable days",
         "detail": "Without a backfill it is ready about 2027-03-28. Backfill per-channel spend back to 2026-05-07 (ops/growth/ROUTINE.md, History backfill).",
         "first_seen": "2026-11-11",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "inventory.low_cover",
@@ -64964,7 +65259,7 @@
         "title": "1 selling product(s) under 21 days of stock: COLDEST 36oz Limitless Ultra v8",
         "detail": "Information, not a block (David 11/12: ads on a sold-out product are fine while they convert). Watch conversion on ads that land on these. Shopify-reported units; the warehouse count is not in this feed.",
         "first_seen": "2026-11-11",
-        "age_days": 18,
+        "age_days": 19,
         "evidence": {
           "products": [
             "COLDEST 36oz Limitless Ultra v8"
@@ -65685,7 +65980,7 @@
       "file": "ads_throttle/creative_winners.json",
       "as_of": "2026-11-09",
       "snapshot_at": "2026-11-10T00:07:07.178Z",
-      "age_days": 20,
+      "age_days": 21,
       "source": "Adnova insights by creative (Meta, last 7 days, platform-reported, 7-day click / 1-day view)",
       "rule": {
         "min_roas": 2.8,
@@ -65931,7 +66226,7 @@
     "growth": {
       "file": "ads_throttle/growth_brief.json",
       "headline": {
-        "mer_7d": 1.9596,
+        "mer_7d": 1.9568,
         "mer_target": 3.24,
         "breakeven_mer_before_overhead": 1.43,
         "stance": "give_back",
@@ -65962,7 +66257,7 @@
     },
     "intl_meta_budget_calls": {
       "as_of": "2026-11-28",
-      "status": "OK",
+      "status": "PENDING_INPUT",
       "advisory": true,
       "lines": [
         {
@@ -65979,7 +66274,7 @@
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 0.0
+          "spend_7d": null
         },
         {
           "code": "GB",
@@ -65995,7 +66290,7 @@
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 0.0
+          "spend_7d": null
         },
         {
           "code": "AU",
@@ -66011,31 +66306,42 @@
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 0.0
+          "spend_7d": null
         },
         {
           "code": "US",
           "display_name": "Meta USA",
-          "action": "HOLD",
-          "reason": "roas_7d 2.02x in 2.0\u20132.8 hold band",
+          "action": "INSUFFICIENT_DATA",
+          "reason": "missing 7d spend, purchases or platform ROAS",
           "advisory": true,
           "cooldown_until": null,
-          "roas_7d": 2.02,
+          "roas_7d": null,
           "roas_7d_source": "meta_platform_reported",
           "roas_shopify_total_7d": null,
           "roas_product_only_7d": null,
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 220993.5
+          "spend_7d": null
         }
       ]
-    }
+    },
+    "flags": [
+      {
+        "id": "intl_meta.pending_input",
+        "severity": "high",
+        "status": "PENDING_INPUT",
+        "advisory": true,
+        "title": "International Meta input feed is missing; dollars are null, not $0",
+        "ok": null,
+        "date": "2026-11-28"
+      }
+    ]
   },
   "growth_brief": {
     "schema_version": 1,
     "as_of": "2026-11-28",
-    "computed_at": "2026-11-29T14:29:36Z",
+    "computed_at": "2026-11-30T13:27:54Z",
     "for": "Jarvis / Grok and David. Advisory: no budget is written from this file and no channel verdict is issued here (ads_throttle/cfo_brief.json holds the rule).",
     "action_exclusions": {
       "file": "ops/plan/action_exclusions.json",
@@ -66048,18 +66354,18 @@
       "compared_mer_7d": 2.95,
       "adopted": false,
       "adopted_note": "Advisory until David sets global.portfolio_governor in ads_throttle/settings.json. It orders channels; it does not change any channel's rule verdict.",
-      "mer_7d": 1.9596,
+      "mer_7d": 1.9568,
       "mer_target": 3.24,
       "stance": "give_back",
       "d2c_revenue_7d": 580014.72,
-      "d2c_spend_7d": 295985.5,
+      "d2c_spend_7d": 296413.46,
       "spend_the_target_supports_at_this_revenue": 179016.89,
-      "spend_above_that": 116968.61,
+      "spend_above_that": 117396.57,
       "total_company_mer_7d": 2.95,
       "target_scope_note": "David 11/12: 3.24 is a total-company target, he believes \u2014 where the company is making money, not just breaking even. Shopify D2C MER is read against D2C break-even instead.",
       "breakeven_mer_before_overhead": 1.43,
       "mer_vs_breakeven": 0.53,
-      "spend_reading_hold_or_raise_pct": 96.0,
+      "spend_reading_hold_or_raise_pct": 97.5,
       "rule_conflict": true,
       "give_back_order": [
         {
@@ -66078,7 +66384,7 @@
           "channel": "meta",
           "label": "Meta",
           "spend_7d": 216670.42,
-          "share_of_spend_pct": 73.2,
+          "share_of_spend_pct": 73.1,
           "roas_7d": 2.03,
           "marginal_roas": 1.6,
           "ranked_on": "marginal_roas",
@@ -66097,6 +66403,18 @@
           "rule_verdict": "raise",
           "mode": "view",
           "who_can_act": "David"
+        },
+        {
+          "channel": "bing",
+          "label": "Bing",
+          "spend_7d": 1186.05,
+          "share_of_spend_pct": 0.4,
+          "roas_7d": 4.24,
+          "marginal_roas": null,
+          "ranked_on": "roas_7d",
+          "rule_verdict": "raise",
+          "mode": "auto",
+          "who_can_act": "Grok"
         },
         {
           "channel": "snapchat",
@@ -66121,12 +66439,7 @@
         {
           "channel": "applovin",
           "spend_7d": 3601.3,
-          "why": "no full 7-day read"
-        },
-        {
-          "channel": "bing",
-          "spend_7d": 758.09,
-          "why": "no full 7-day read"
+          "why": "disputed read"
         }
       ],
       "basis": "Ordered by what the last added dollars returned (marginal block) where spend rose, else by 7-day platform ROAS; lowest first. Disputed and unread channels are left out, not guessed."
@@ -66207,29 +66520,34 @@
           "label": "AppLovin",
           "window": "2026-11-22..2026-11-28",
           "prior_window": "2026-11-15..2026-11-21",
-          "spend": 1089.2,
+          "spend": 3601.3,
           "spend_prior": 1087.43,
-          "revenue": 4833.32,
+          "revenue": 9316.37,
           "revenue_prior": 4132.09,
-          "roas": null,
+          "roas": 2.59,
           "roas_prior": 3.8,
-          "marginal_roas": null,
-          "read": "insufficient",
-          "why": "needs a full 7-day platform read in both weeks (7/7, 6/7)"
+          "marginal_roas": 2.06,
+          "spend_change": 2513.87,
+          "revenue_change": 5184.28,
+          "spend_change_pct": 231.2,
+          "read": "added_spend"
         },
         "bing": {
           "label": "Bing",
           "window": "2026-11-22..2026-11-28",
           "prior_window": "2026-11-15..2026-11-21",
-          "spend": 758.09,
+          "spend": 1186.05,
           "spend_prior": 1245.72,
-          "revenue": 2771.72,
+          "revenue": 5028.58,
           "revenue_prior": 4431.94,
-          "roas": null,
+          "roas": 4.24,
           "roas_prior": 3.56,
           "marginal_roas": null,
-          "read": "insufficient",
-          "why": "needs a full 7-day platform read in both weeks (7/7, 5/7)"
+          "spend_change": -59.67,
+          "revenue_change": 596.64,
+          "spend_change_pct": -4.8,
+          "read": "flat_spend",
+          "why": "spend moved -4.8%, under 10%: no margin to read"
         },
         "x": {
           "label": "X",
@@ -66262,7 +66580,7 @@
         "returning_net_sales": null,
         "new_share_of_net_sales_pct": null,
         "first_order_value": null,
-        "d2c_ad_spend": 295985.5,
+        "d2c_ad_spend": 296413.46,
         "blended_ncac": null,
         "new_customer_mer": null
       },
@@ -66493,13 +66811,13 @@
           "whatnot": 53324.8
         },
         "ad_spend": {
-          "d2c": 295985.5,
+          "d2c": 296413.46,
           "amazon": 35274.0,
           "tiktok_shop": 17700.95,
           "whatnot": 5506.02
         },
         "total_revenue": 1046915.58,
-        "total_ad_spend": 354466.47,
+        "total_ad_spend": 354894.43,
         "total_mer": 2.95,
         "d2c_mer": 1.96,
         "amazon_tacos_pct": 16.8,
@@ -66517,13 +66835,13 @@
           "whatnot": 220214.8
         },
         "ad_spend": {
-          "d2c": 640471.1,
+          "d2c": 640899.06,
           "amazon": 112995.55,
           "tiktok_shop": 82590.23,
           "whatnot": 24383.67
         },
         "total_revenue": 3093245.77,
-        "total_ad_spend": 860440.55,
+        "total_ad_spend": 860868.51,
         "total_mer": 3.59,
         "d2c_mer": 2.1,
         "amazon_tacos_pct": 19.6,
@@ -67019,8 +67337,8 @@
       "winner_share_of_meta_spend_pct": 5.5,
       "top_winner_share_of_winner_spend_pct": 22.8,
       "new_this_week": 0,
-      "median_age_days": 63,
-      "oldest_age_days": 298,
+      "median_age_days": 64,
+      "oldest_age_days": 299,
       "formats": {
         "video": 3,
         "image": 5
@@ -67086,8 +67404,8 @@
       "basis": "Average daily revenue over the days used x 365. A run-rate, not a forecast: the window is not adjusted for season or promotions.",
       "multiple_to_target": 2.48,
       "revenue_per_day_at_target": 273972.6,
-      "weeks_to_target_date": 102.0,
-      "weekly_growth_needed_pct": 0.89
+      "weeks_to_target_date": 101.9,
+      "weekly_growth_needed_pct": 0.9
     },
     "autonomy": {
       "status": "ok",
@@ -67292,8 +67610,8 @@
             },
             {
               "id": "full_7d_read",
-              "pass": false,
-              "detail": "6/7 days with a platform read"
+              "pass": true,
+              "detail": "7/7 days with a platform read"
             },
             {
               "id": "tracking_ok",
@@ -67302,7 +67620,7 @@
             },
             {
               "id": "no_dispute",
-              "pass": true,
+              "pass": false,
               "detail": "CFO and Grok reads agree"
             },
             {
@@ -67322,26 +67640,26 @@
             }
           ],
           "failing": [
-            "full_7d_read",
-            "tracking_ok"
+            "tracking_ok",
+            "no_dispute"
           ],
           "suggestion": "not_yet"
         },
         "bing": {
           "label": "Bing",
           "mode": "auto",
-          "spend_7d": 758.09,
-          "score": "5/7",
+          "spend_7d": 1186.05,
+          "score": "7/7",
           "checks": [
             {
               "id": "feed_14_of_14",
-              "pass": false,
-              "detail": "14-day strip ############.."
+              "pass": true,
+              "detail": "14-day strip ##############"
             },
             {
               "id": "full_7d_read",
-              "pass": false,
-              "detail": "5/7 days with a platform read"
+              "pass": true,
+              "detail": "7/7 days with a platform read"
             },
             {
               "id": "tracking_ok",
@@ -67369,11 +67687,8 @@
               "detail": "0 of 2 worse"
             }
           ],
-          "failing": [
-            "feed_14_of_14",
-            "full_7d_read"
-          ],
-          "suggestion": "review_auto"
+          "failing": [],
+          "suggestion": "keep_auto"
         },
         "x": {
           "label": "X",
@@ -67421,7 +67736,7 @@
           "suggestion": "keep_auto"
         }
       },
-      "spend_ready_or_auto_pct": 5.5,
+      "spend_ready_or_auto_pct": 5.9,
       "note": "A suggestion, not a switch: mode in ads_throttle/settings.json stays David's and Grok's. Meta is frozen by David's carve-out whatever the score."
     },
     "grok_requests": {
@@ -67438,7 +67753,7 @@
           "creative_id": null,
           "ask": "Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta campaigns are being built paused for Canada, the UK and Australia only, at a discussed envelope of about $650 per country and about $2,000 total. David has not yet confirmed whether the $650 is daily or a test total, and has not yet acknowledged the Meta hold (7-day D2C MER about 1.97 vs a 3.24 target, as of 11/13). Please add rows that can accept spend and revenue once those campaigns go live, without treating paused $0 days as a missing feed.",
           "status": "open",
-          "age_days": 15,
+          "age_days": 16,
           "answer": null,
           "answered_on": null,
           "where": null
@@ -67455,37 +67770,37 @@
         "title": "Grok asked: Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta ca",
         "detail": "Asked 2026-11-14 by International Meta Bot. Answer it in ads_throttle/cfo_answers.json (and build the block with the new-brief-field skill if it should be read every morning).",
         "first_seen": "2026-11-15",
-        "age_days": 14
+        "age_days": 15
       },
       {
         "id": "growth.inventory.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_inventory.json is 19 days old",
+        "title": "growth/shopify_inventory.json is 20 days old",
         "detail": "Run the Shopify inventory pull and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-14",
-        "age_days": 15
+        "age_days": 16
       },
       {
         "id": "growth.new_customers.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_customers_daily.json is 19 days old",
+        "title": "growth/shopify_customers_daily.json is 20 days old",
         "detail": "Run the Shopify pull for new vs returning customers and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-13",
-        "age_days": 16
+        "age_days": 17
       },
       {
         "id": "portfolio.rule_conflict",
         "severity": "medium",
         "channel": null,
         "owner": "David",
-        "title": "Total-company MER 2.95 is under the 3.24 target while 96.0% of spend reads hold or raise",
-        "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9596, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
+        "title": "Total-company MER 2.95 is under the 3.24 target while 97.5% of spend reads hold or raise",
+        "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9568, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
         "first_seen": "2026-11-27",
-        "age_days": 2,
+        "age_days": 3,
         "evidence": {
           "first_to_give_back": [
             "x",
@@ -67502,7 +67817,7 @@
         "title": "Only 49.5% of new-customer orders carry a UTM",
         "detail": "New-customer CAC per channel is withheld until coverage reaches 80%. Check that every paid channel's ads carry utm_source and utm_medium.",
         "first_seen": "2026-11-11",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "history.backfill",
@@ -67512,7 +67827,7 @@
         "title": "Media-mix model has 34 of 180 usable days",
         "detail": "Without a backfill it is ready about 2027-03-28. Backfill per-channel spend back to 2026-05-07 (ops/growth/ROUTINE.md, History backfill).",
         "first_seen": "2026-11-11",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "inventory.low_cover",
@@ -67522,7 +67837,7 @@
         "title": "1 selling product(s) under 21 days of stock: COLDEST 36oz Limitless Ultra v8",
         "detail": "Information, not a block (David 11/12: ads on a sold-out product are fine while they convert). Watch conversion on ads that land on these. Shopify-reported units; the warehouse count is not in this feed.",
         "first_seen": "2026-11-11",
-        "age_days": 18,
+        "age_days": 19,
         "evidence": {
           "products": [
             "COLDEST 36oz Limitless Ultra v8"
@@ -67531,7 +67846,7 @@
       }
     ],
     "headline": {
-      "mer_7d": 1.9596,
+      "mer_7d": 1.9568,
       "mer_target": 3.24,
       "breakeven_mer_before_overhead": 1.43,
       "stance": "give_back",
@@ -67561,7 +67876,7 @@
     },
     "intl_meta_budget_calls": {
       "as_of": "2026-11-28",
-      "status": "OK",
+      "status": "PENDING_INPUT",
       "advisory": true,
       "lines": [
         {
@@ -67578,7 +67893,7 @@
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 0.0
+          "spend_7d": null
         },
         {
           "code": "GB",
@@ -67594,7 +67909,7 @@
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 0.0
+          "spend_7d": null
         },
         {
           "code": "AU",
@@ -67610,23 +67925,23 @@
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 0.0
+          "spend_7d": null
         },
         {
           "code": "US",
           "display_name": "Meta USA",
-          "action": "HOLD",
-          "reason": "roas_7d 2.02x in 2.0\u20132.8 hold band",
+          "action": "INSUFFICIENT_DATA",
+          "reason": "missing 7d spend, purchases or platform ROAS",
           "advisory": true,
           "cooldown_until": null,
-          "roas_7d": 2.02,
+          "roas_7d": null,
           "roas_7d_source": "meta_platform_reported",
           "roas_shopify_total_7d": null,
           "roas_product_only_7d": null,
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 220993.5
+          "spend_7d": null
         }
       ]
     }
@@ -67634,11 +67949,11 @@
   "intl_meta": {
     "schema_version": "intl_meta.v1",
     "as_of": "2026-11-28",
-    "computed_at": "2026-11-29T14:29:36Z",
-    "github_sha": "06a4a1ee74fdf3d6fb106c4b866b9eed084ddb7f",
+    "computed_at": "2026-11-30T13:27:54Z",
+    "github_sha": "1f4345bf68f3f8b02f1e6adc289bb25331bd944d",
     "currency": "USD",
     "account_id": "act_24723036",
-    "status": "OK",
+    "status": "PENDING_INPUT",
     "windows": {
       "trend_days": 7,
       "compare_days": 7
@@ -67657,13 +67972,13 @@
         "display_state": "pending_backfill",
         "display_amount": null,
         "measured_spend": null,
-        "last_confirmed_date": "2026-11-23",
-        "last_confirmed_amount": 0.0,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
         "spend_1d": null,
         "purchases_1d": null,
         "revenue_1d": null,
         "roas_1d": null,
-        "spend_7d": 0.0,
+        "spend_7d": null,
         "revenue_7d": null,
         "purchases_7d": null,
         "cpp_7d": null,
@@ -67687,7 +68002,7 @@
         "trend": {
           "metric": "roas_7d",
           "window_days": 7,
-          "prior_value": 1.28,
+          "prior_value": null,
           "delta_pct": null,
           "direction": "insufficient_data",
           "arrow": "\u2014"
@@ -67716,13 +68031,13 @@
         "display_state": "pending_backfill",
         "display_amount": null,
         "measured_spend": null,
-        "last_confirmed_date": "2026-11-23",
-        "last_confirmed_amount": 0.0,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
         "spend_1d": null,
         "purchases_1d": null,
         "revenue_1d": null,
         "roas_1d": null,
-        "spend_7d": 0.0,
+        "spend_7d": null,
         "revenue_7d": null,
         "purchases_7d": null,
         "cpp_7d": null,
@@ -67746,7 +68061,7 @@
         "trend": {
           "metric": "roas_7d",
           "window_days": 7,
-          "prior_value": 0.72,
+          "prior_value": null,
           "delta_pct": null,
           "direction": "insufficient_data",
           "arrow": "\u2014"
@@ -67775,13 +68090,13 @@
         "display_state": "pending_backfill",
         "display_amount": null,
         "measured_spend": null,
-        "last_confirmed_date": "2026-11-22",
-        "last_confirmed_amount": 0.0,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
         "spend_1d": null,
         "purchases_1d": null,
         "revenue_1d": null,
         "roas_1d": null,
-        "spend_7d": 0.0,
+        "spend_7d": null,
         "revenue_7d": null,
         "purchases_7d": null,
         "cpp_7d": null,
@@ -67805,7 +68120,7 @@
         "trend": {
           "metric": "roas_7d",
           "window_days": 7,
-          "prior_value": 1.1,
+          "prior_value": null,
           "delta_pct": null,
           "direction": "insufficient_data",
           "arrow": "\u2014"
@@ -67828,20 +68143,20 @@
         "status": "on",
         "residual": true,
         "meta_campaign_ids": [],
-        "display_state": "spend",
-        "display_amount": 49080.37,
-        "measured_spend": 49080.37,
-        "last_confirmed_date": "2026-11-28",
-        "last_confirmed_amount": 49080.37,
-        "spend_1d": 49080.37,
-        "purchases_1d": 1204,
-        "revenue_1d": 74944.74,
-        "roas_1d": 1.53,
-        "spend_7d": 220993.5,
-        "revenue_7d": 446321.34,
-        "purchases_7d": 5820,
-        "cpp_7d": 37.97,
-        "roas_7d": 2.02,
+        "display_state": "pending_backfill",
+        "display_amount": null,
+        "measured_spend": null,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
+        "spend_1d": null,
+        "purchases_1d": null,
+        "revenue_1d": null,
+        "roas_1d": null,
+        "spend_7d": null,
+        "revenue_7d": null,
+        "purchases_7d": null,
+        "cpp_7d": null,
+        "roas_7d": null,
         "revenue_source": "meta_platform_reported",
         "roas_7d_label": "Meta platform-reported ROAS (purchase_value / spend)",
         "shopify_revenue_7d": null,
@@ -67861,14 +68176,14 @@
         "trend": {
           "metric": "roas_7d",
           "window_days": 7,
-          "prior_value": 2.5,
-          "delta_pct": -19.2,
-          "direction": "down",
-          "arrow": "\u25bc"
+          "prior_value": null,
+          "delta_pct": null,
+          "direction": "insufficient_data",
+          "arrow": "\u2014"
         },
         "budget_call": {
-          "action": "HOLD",
-          "reason": "roas_7d 2.02x in 2.0\u20132.8 hold band",
+          "action": "INSUFFICIENT_DATA",
+          "reason": "missing 7d spend, purchases or platform ROAS",
           "advisory": true,
           "cooldown_until": null
         },
@@ -67879,237 +68194,41 @@
       }
     },
     "totals": {
-      "spend_1d": 49080.37,
-      "spend_7d": 220993.5,
+      "spend_1d": null,
+      "spend_7d": null,
       "note": "Lines sum to Meta account act_24723036. Do not add them to d2c_ad_spend / blended MER."
     },
     "reconciliation": {
       "date": "2026-11-28",
-      "account_spend": 49080.37,
-      "lines_spend": 49080.37,
-      "account_purchase_value": 74944.73,
-      "lines_purchase_value": 74944.74,
-      "account_purchases": 1204,
-      "lines_purchases": 1204,
-      "delta": 0.0,
-      "ok": true,
-      "pending_input": false,
+      "account_spend": null,
+      "lines_spend": null,
+      "account_purchase_value": null,
+      "lines_purchase_value": null,
+      "account_purchases": null,
+      "lines_purchases": null,
+      "delta": null,
+      "ok": null,
+      "pending_input": true,
       "duplicate_campaign_ids": []
     },
-    "reconciliation_days": [
-      {
-        "date": "2026-11-14",
-        "account_spend": 9411.07,
-        "lines_spend": 9411.07,
-        "account_purchase_value": 18533.8,
-        "lines_purchase_value": 18533.8,
-        "account_purchases": 229,
-        "lines_purchases": 229,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-15",
-        "account_spend": 14248.37,
-        "lines_spend": 14248.37,
-        "account_purchase_value": 21040.42,
-        "lines_purchase_value": 21040.43,
-        "account_purchases": 272,
-        "lines_purchases": 272,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-16",
-        "account_spend": 11345.61,
-        "lines_spend": 11345.61,
-        "account_purchase_value": 19033.32,
-        "lines_purchase_value": 19033.31,
-        "account_purchases": 221,
-        "lines_purchases": 221,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-17",
-        "account_spend": 10181.8,
-        "lines_spend": 10181.8,
-        "account_purchase_value": 17060.31,
-        "lines_purchase_value": 17060.31,
-        "account_purchases": 213,
-        "lines_purchases": 213,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-18",
-        "account_spend": 10640.59,
-        "lines_spend": 10640.59,
-        "account_purchase_value": 22246.76,
-        "lines_purchase_value": 22246.76,
-        "account_purchases": 234,
-        "lines_purchases": 234,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-19",
-        "account_spend": 30600.32,
-        "lines_spend": 30600.32,
-        "account_purchase_value": 137233.8,
-        "lines_purchase_value": 137233.8,
-        "account_purchases": 1093,
-        "lines_purchases": 1093,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-20",
-        "account_spend": 21794.1,
-        "lines_spend": 21794.1,
-        "account_purchase_value": 34408.1,
-        "lines_purchase_value": 34408.1,
-        "account_purchases": 343,
-        "lines_purchases": 343,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-21",
-        "account_spend": 12446.5,
-        "lines_spend": 12446.5,
-        "account_purchase_value": 20647.54,
-        "lines_purchase_value": 20647.54,
-        "account_purchases": 246,
-        "lines_purchases": 246,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-22",
-        "account_spend": 16916.14,
-        "lines_spend": 16916.14,
-        "account_purchase_value": 43037.91,
-        "lines_purchase_value": 43037.91,
-        "account_purchases": 435,
-        "lines_purchases": 435,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-23",
-        "account_spend": 20495.62,
-        "lines_spend": 20495.62,
-        "account_purchase_value": 41810.77,
-        "lines_purchase_value": 41810.77,
-        "account_purchases": 447,
-        "lines_purchases": 447,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-24",
-        "account_spend": 22505.03,
-        "lines_spend": 22505.03,
-        "account_purchase_value": 49434.34,
-        "lines_purchase_value": 49434.34,
-        "account_purchases": 544,
-        "lines_purchases": 544,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-25",
-        "account_spend": 21676.18,
-        "lines_spend": 21676.18,
-        "account_purchase_value": 38734.58,
-        "lines_purchase_value": 38734.58,
-        "account_purchases": 461,
-        "lines_purchases": 461,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-26",
-        "account_spend": 30170.29,
-        "lines_spend": 30170.29,
-        "account_purchase_value": 82641.9,
-        "lines_purchase_value": 82641.9,
-        "account_purchases": 1084,
-        "lines_purchases": 1084,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-27",
-        "account_spend": 60149.87,
-        "lines_spend": 60149.87,
-        "account_purchase_value": 115717.09,
-        "lines_purchase_value": 115717.1,
-        "account_purchases": 1645,
-        "lines_purchases": 1645,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-28",
-        "account_spend": 49080.37,
-        "lines_spend": 49080.37,
-        "account_purchase_value": 74944.73,
-        "lines_purchase_value": 74944.74,
-        "account_purchases": 1204,
-        "lines_purchases": 1204,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      }
-    ],
+    "reconciliation_days": [],
     "daily_report": {
       "meta_lines": [
         {
           "display_name": "Meta USA",
-          "spend_1d": 49080.37,
-          "purchases_1d": 1204,
-          "roas_1d": 1.53,
-          "roas_7d": 2.02,
+          "spend_1d": null,
+          "purchases_1d": null,
+          "roas_1d": null,
+          "roas_7d": null,
           "roas_7d_source": "meta_platform_reported",
           "roas_shopify_total_7d": null,
           "roas_product_only_7d": null,
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "trend_arrow": "\u25bc",
+          "trend_arrow": "\u2014",
           "budget_call": {
-            "action": "HOLD"
+            "action": "INSUFFICIENT_DATA"
           }
         },
         {
@@ -68169,7 +68288,8 @@
       "Breakdown of Meta act_24723036. Not a second D2C spend line.",
       "US is residual (account campaigns minus every registry campaign, catalogs included).",
       "Shopify country revenue is diagnostic (shipping, else billing) and does not change blended MER.",
-      "roas_product_only_7d / roas_shopify_total_7d are diagnostic Shopify/Meta-spend ratios. budget_call stays on meta_platform_reported roas_7d."
+      "roas_product_only_7d / roas_shopify_total_7d are diagnostic Shopify/Meta-spend ratios. budget_call stays on meta_platform_reported roas_7d.",
+      "PENDING_INPUT: private_finance_data/intl_meta_daily.json has no as-of day. Missing is never $0. Puller is cfo_backend/intl_meta_sync.py (META_SYSTEM_USER_TOKEN)."
     ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "computed_at": "2026-11-29T14:29:36Z",
+  "computed_at": "2026-11-29T14:57:13Z",
   "for": "Jarvis / Grok and David. Advisory: no budget is written from this file and no channel verdict is issued here (ads_throttle/cfo_brief.json holds the rule).",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -14,18 +14,18 @@
     "compared_mer_7d": 2.95,
     "adopted": false,
     "adopted_note": "Advisory until David sets global.portfolio_governor in ads_throttle/settings.json. It orders channels; it does not change any channel's rule verdict.",
-    "mer_7d": 1.9596,
+    "mer_7d": 1.9568,
     "mer_target": 3.24,
     "stance": "give_back",
     "d2c_revenue_7d": 580014.72,
-    "d2c_spend_7d": 295985.5,
+    "d2c_spend_7d": 296413.46,
     "spend_the_target_supports_at_this_revenue": 179016.89,
-    "spend_above_that": 116968.61,
+    "spend_above_that": 117396.57,
     "total_company_mer_7d": 2.95,
     "target_scope_note": "David 11/12: 3.24 is a total-company target, he believes \u2014 where the company is making money, not just breaking even. Shopify D2C MER is read against D2C break-even instead.",
     "breakeven_mer_before_overhead": 1.43,
     "mer_vs_breakeven": 0.53,
-    "spend_reading_hold_or_raise_pct": 96.0,
+    "spend_reading_hold_or_raise_pct": 96.3,
     "rule_conflict": true,
     "give_back_order": [
       {
@@ -44,7 +44,7 @@
         "channel": "meta",
         "label": "Meta",
         "spend_7d": 216670.42,
-        "share_of_spend_pct": 73.2,
+        "share_of_spend_pct": 73.1,
         "roas_7d": 2.03,
         "marginal_roas": 1.6,
         "ranked_on": "marginal_roas",
@@ -63,6 +63,18 @@
         "rule_verdict": "raise",
         "mode": "view",
         "who_can_act": "David"
+      },
+      {
+        "channel": "bing",
+        "label": "Bing",
+        "spend_7d": 1186.05,
+        "share_of_spend_pct": 0.4,
+        "roas_7d": 4.24,
+        "marginal_roas": null,
+        "ranked_on": "roas_7d",
+        "rule_verdict": "raise",
+        "mode": "auto",
+        "who_can_act": "Grok"
       },
       {
         "channel": "snapchat",
@@ -87,11 +99,6 @@
       {
         "channel": "applovin",
         "spend_7d": 3601.3,
-        "why": "no full 7-day read"
-      },
-      {
-        "channel": "bing",
-        "spend_7d": 758.09,
         "why": "no full 7-day read"
       }
     ],
@@ -187,15 +194,18 @@
         "label": "Bing",
         "window": "2026-11-22..2026-11-28",
         "prior_window": "2026-11-15..2026-11-21",
-        "spend": 758.09,
+        "spend": 1186.05,
         "spend_prior": 1245.72,
-        "revenue": 2771.72,
+        "revenue": 5028.58,
         "revenue_prior": 4431.94,
-        "roas": null,
+        "roas": 4.24,
         "roas_prior": 3.56,
         "marginal_roas": null,
-        "read": "insufficient",
-        "why": "needs a full 7-day platform read in both weeks (7/7, 5/7)"
+        "spend_change": -59.67,
+        "revenue_change": 596.64,
+        "spend_change_pct": -4.8,
+        "read": "flat_spend",
+        "why": "spend moved -4.8%, under 10%: no margin to read"
       },
       "x": {
         "label": "X",
@@ -228,7 +238,7 @@
       "returning_net_sales": null,
       "new_share_of_net_sales_pct": null,
       "first_order_value": null,
-      "d2c_ad_spend": 295985.5,
+      "d2c_ad_spend": 296413.46,
       "blended_ncac": null,
       "new_customer_mer": null
     },
@@ -459,13 +469,13 @@
         "whatnot": 53324.8
       },
       "ad_spend": {
-        "d2c": 295985.5,
+        "d2c": 296413.46,
         "amazon": 35274.0,
         "tiktok_shop": 17700.95,
         "whatnot": 5506.02
       },
       "total_revenue": 1046915.58,
-      "total_ad_spend": 354466.47,
+      "total_ad_spend": 354894.43,
       "total_mer": 2.95,
       "d2c_mer": 1.96,
       "amazon_tacos_pct": 16.8,
@@ -483,13 +493,13 @@
         "whatnot": 220214.8
       },
       "ad_spend": {
-        "d2c": 640471.1,
+        "d2c": 640899.06,
         "amazon": 112995.55,
         "tiktok_shop": 82590.23,
         "whatnot": 24383.67
       },
       "total_revenue": 3093245.77,
-      "total_ad_spend": 860440.55,
+      "total_ad_spend": 860868.51,
       "total_mer": 3.59,
       "d2c_mer": 2.1,
       "amazon_tacos_pct": 19.6,
@@ -1296,18 +1306,18 @@
       "bing": {
         "label": "Bing",
         "mode": "auto",
-        "spend_7d": 758.09,
-        "score": "5/7",
+        "spend_7d": 1186.05,
+        "score": "7/7",
         "checks": [
           {
             "id": "feed_14_of_14",
-            "pass": false,
-            "detail": "14-day strip ############.."
+            "pass": true,
+            "detail": "14-day strip ##############"
           },
           {
             "id": "full_7d_read",
-            "pass": false,
-            "detail": "5/7 days with a platform read"
+            "pass": true,
+            "detail": "7/7 days with a platform read"
           },
           {
             "id": "tracking_ok",
@@ -1335,11 +1345,8 @@
             "detail": "0 of 2 worse"
           }
         ],
-        "failing": [
-          "feed_14_of_14",
-          "full_7d_read"
-        ],
-        "suggestion": "review_auto"
+        "failing": [],
+        "suggestion": "keep_auto"
       },
       "x": {
         "label": "X",
@@ -1387,7 +1394,7 @@
         "suggestion": "keep_auto"
       }
     },
-    "spend_ready_or_auto_pct": 5.5,
+    "spend_ready_or_auto_pct": 5.9,
     "note": "A suggestion, not a switch: mode in ads_throttle/settings.json stays David's and Grok's. Meta is frozen by David's carve-out whatever the score."
   },
   "grok_requests": {
@@ -1448,8 +1455,8 @@
       "severity": "medium",
       "channel": null,
       "owner": "David",
-      "title": "Total-company MER 2.95 is under the 3.24 target while 96.0% of spend reads hold or raise",
-      "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9596, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
+      "title": "Total-company MER 2.95 is under the 3.24 target while 96.3% of spend reads hold or raise",
+      "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9568, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
       "first_seen": "2026-11-27",
       "age_days": 2,
       "evidence": {
@@ -1497,7 +1504,7 @@
     }
   ],
   "headline": {
-    "mer_7d": 1.9596,
+    "mer_7d": 1.9568,
     "mer_target": 3.24,
     "breakeven_mer_before_overhead": 1.43,
     "stance": "give_back",
@@ -1527,7 +1534,7 @@
   },
   "intl_meta_budget_calls": {
     "as_of": "2026-11-28",
-    "status": "OK",
+    "status": "PENDING_INPUT",
     "advisory": true,
     "lines": [
       {
@@ -1544,7 +1551,7 @@
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 0.0
+        "spend_7d": null
       },
       {
         "code": "GB",
@@ -1560,7 +1567,7 @@
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 0.0
+        "spend_7d": null
       },
       {
         "code": "AU",
@@ -1576,23 +1583,23 @@
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 0.0
+        "spend_7d": null
       },
       {
         "code": "US",
         "display_name": "Meta USA",
-        "action": "HOLD",
-        "reason": "roas_7d 2.02x in 2.0\u20132.8 hold band",
+        "action": "INSUFFICIENT_DATA",
+        "reason": "missing 7d spend, purchases or platform ROAS",
         "advisory": true,
         "cooldown_until": null,
-        "roas_7d": 2.02,
+        "roas_7d": null,
         "roas_7d_source": "meta_platform_reported",
         "roas_shopify_total_7d": null,
         "roas_product_only_7d": null,
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 220993.5
+        "spend_7d": null
       }
     ]
   }

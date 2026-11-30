@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "computed_at": "2026-11-29T14:29:35Z",
+  "computed_at": "2026-11-29T22:38:59Z",
   "for": "Jarvis / Grok and the channel bots. Advisory: no budget is written from this file.",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -37,28 +37,24 @@
     }
   },
   "portfolio": {
-    "mer_7d": 1.9596,
-    "mer_30d": 2.0879,
+    "mer_7d": 1.9568,
+    "mer_30d": 2.0866,
     "mer_target": 3.24,
     "mer_gap": -1.28,
     "stance": "below_target",
     "d2c_revenue_7d": 580014.72,
-    "d2c_spend_7d": 295985.5,
-    "channel_spend_7d": 295985.5,
-    "spend_judged_pct": 88.3,
-    "spend_in_auto_mode_pct": 16.0,
-    "excluded_from_d2c_spend": [
-      {
-        "channel": "bing",
-        "reason": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0"
-      }
-    ],
+    "d2c_spend_7d": 296413.46,
+    "channel_spend_7d": 296413.46,
+    "spend_judged_pct": 88.6,
+    "spend_in_auto_mode_pct": 16.1,
+    "excluded_from_d2c_spend": [],
     "mer_target_scope": "total_company",
     "total_company_mer_7d": 2.95,
     "stance_on_target_scope": "give_back"
   },
   "summary": {
     "act_now": [
+      "bing",
       "snapchat",
       "x"
     ],
@@ -67,12 +63,11 @@
         "x"
       ],
       "hold": [
+        "applovin",
         "google",
         "meta"
       ],
       "insufficient": [
-        "applovin",
-        "bing",
         "chatgpt",
         "pinterest",
         "reddit",
@@ -83,12 +78,13 @@
         "taboola"
       ],
       "raise": [
+        "bing",
         "snapchat",
         "tiktok"
       ]
     },
-    "open_asks": 12,
-    "open_asks_high": 1,
+    "open_asks": 11,
+    "open_asks_high": 0,
     "feed_status": "degraded"
   },
   "channels": {
@@ -274,20 +270,20 @@
       "label": "AppLovin",
       "mode": "view",
       "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
-      "verdict": "insufficient",
-      "rule_says": "Not enough data",
+      "verdict": "hold",
+      "rule_says": "Hold - ROAS basis disputed",
       "actionable": false,
       "blockers": [
         "mode:view",
-        "no_platform_revenue:6/7 days"
+        "roas_disputed"
       ],
       "cautions": [],
       "spend_7d": 3601.3,
       "spend_days_measured": 7,
-      "roas_7d": null,
-      "roas_days": 6,
+      "roas_7d": 2.59,
+      "roas_days": 7,
       "roas_source": "channel daily file",
-      "platform_revenue_7d": null,
+      "platform_revenue_7d": 9316.37,
       "roas_prior_7d": 3.8,
       "spend_prior_7d": 1087.43,
       "raise_above_roas": 3.0,
@@ -306,7 +302,8 @@
         "spend_7d": 994.21,
         "tier": "Steady",
         "tier_label": "Steady (small spend, recovering)",
-        "tracking": "OK (basis agreed 11/15; bot reads 3.67x ex-11/19 on $851.45)"
+        "tracking": "OK (basis agreed 11/15; bot reads 3.67x ex-11/19 on $851.45)",
+        "roas_gap_pct": 28.7
       },
       "mmm_verdict": null,
       "raise_above_roas_source": "David 10/29/2026 4:56 PM ET to Applovin Bot, AppLovin-specific: 'I wouldn't raise the budgets if you're only at 2 ROAS. If it goes above 3 ROAS you can raise the budgets.' Registered as a channel exception in ops/ad_rules.md. Hold 2.0-3.0, cut <2.0.",
@@ -318,29 +315,27 @@
       "label": "Bing",
       "mode": "auto",
       "owner_bot": "Bing Ads bot",
-      "verdict": "insufficient",
-      "rule_says": "Not enough data",
-      "actionable": false,
-      "blockers": [
-        "feed_gap:5/7 days measured"
-      ],
+      "verdict": "raise",
+      "rule_says": "Scale +20%",
+      "actionable": true,
+      "blockers": [],
       "cautions": [
         "tracking_health is 5 days old"
       ],
-      "spend_7d": 758.09,
-      "spend_days_measured": 5,
-      "roas_7d": null,
-      "roas_days": 5,
+      "spend_7d": 1186.05,
+      "spend_days_measured": 7,
+      "roas_7d": 4.24,
+      "roas_days": 7,
       "roas_source": "channel daily file",
-      "platform_revenue_7d": null,
+      "platform_revenue_7d": 5028.58,
       "roas_prior_7d": 3.56,
       "spend_prior_7d": 1245.72,
       "raise_above_roas": 2.8,
       "cut_below_roas": 2.0,
       "band_source": "global",
       "tracking_status": "OK",
-      "feed_status": "stale",
-      "last_measured_day": "2026-11-26",
+      "feed_status": "fresh",
+      "last_measured_day": "2026-11-28",
       "last_change": {
         "date": "2026-11-24",
         "action": null
@@ -351,7 +346,8 @@
         "spend_7d": 1199.38,
         "tier": "Steady",
         "tier_label": "Steady (brand-only, small spend)",
-        "tracking": "OK; feed by_date rows are original closed-day values, bot restatements (late conversions) applied in 7d and prior reads"
+        "tracking": "OK; feed by_date rows are original closed-day values, bot restatements (late conversions) applied in 7d and prior reads",
+        "roas_gap_pct": 15.3
       },
       "mmm_verdict": null
     },
@@ -626,28 +622,6 @@
   },
   "asks": [
     {
-      "id": "feed.bing",
-      "severity": "high",
-      "channel": "bing",
-      "owner": "Bing Ads bot",
-      "title": "Bing: no measured row since 2026-11-26",
-      "detail": "bing_ads_daily.json has no measured row for 2026-11-27, 2026-11-28. Write one row per closed Eastern day (spend, platform purchase value, complete / closed_day). A paused channel still needs its measured $0 row.",
-      "first_seen": "2026-11-28",
-      "age_days": 1,
-      "evidence": {
-        "missing_days": [
-          "2026-11-27",
-          "2026-11-28"
-        ],
-        "last_measured_day": "2026-11-26"
-      },
-      "ack": {
-        "status": "working",
-        "note": "11/23 closed-day row requested from BING ADS 11/24.",
-        "at": "2026-11-24T09:46:58-05:00"
-      }
-    },
-    {
       "id": "file.tracking_health.stale",
       "severity": "high",
       "channel": null,
@@ -660,6 +634,26 @@
         "status": "done",
         "note": "tracking_health.json refreshed 11/23 from the 8:35 AM ET checkout-signals run (as_of 2026-11-23T08:35:37-05:00).",
         "at": "2026-11-23T10:10:00-05:00"
+      }
+    },
+    {
+      "id": "roas.applovin.disputed",
+      "severity": "high",
+      "channel": "applovin",
+      "owner": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
+      "title": "AppLovin: CFO reads 2.59x, Grok reads 3.63x \u2014 the rule lands in different bands",
+      "detail": "CFO 7d platform ROAS 2.59x (channel daily file, 2026-11-22..2026-11-28) says hold; Grok ranking 2026-11-23 says 3.63x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
+      "first_seen": "2026-11-29",
+      "age_days": 0,
+      "evidence": {
+        "cfo_roas_7d": 2.59,
+        "grok_roas_7d": 3.63,
+        "gap_pct": 28.7
+      },
+      "ack": {
+        "status": "done",
+        "note": "Agreed basis written to channels.applovin.notes 2026-11-15. Gap was mostly window (stale 11/2-11/8 vs 11/7-11/13) plus a CFO feed bug counting spend-only rows as $0. Raise threshold 3.0 is David's AppLovin-specific 10/29 rule.",
+        "at": "2026-11-15T16:30:00-05:00"
       }
     },
     {
@@ -784,8 +778,8 @@
       "severity": "medium",
       "channel": null,
       "owner": "David",
-      "title": "Total-company MER 2.95 is under the 3.24 target while 96.0% of spend reads hold or raise",
-      "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9596, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
+      "title": "Total-company MER 2.95 is under the 3.24 target while 97.5% of spend reads hold or raise",
+      "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9568, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
       "first_seen": "2026-11-27",
       "age_days": 2,
       "evidence": {
@@ -1791,7 +1785,7 @@
   "growth": {
     "file": "ads_throttle/growth_brief.json",
     "headline": {
-      "mer_7d": 1.9596,
+      "mer_7d": 1.9568,
       "mer_target": 3.24,
       "breakeven_mer_before_overhead": 1.43,
       "stance": "give_back",
@@ -1822,7 +1816,7 @@
   },
   "intl_meta_budget_calls": {
     "as_of": "2026-11-28",
-    "status": "OK",
+    "status": "PENDING_INPUT",
     "advisory": true,
     "lines": [
       {
@@ -1839,7 +1833,7 @@
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 0.0
+        "spend_7d": null
       },
       {
         "code": "GB",
@@ -1855,7 +1849,7 @@
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 0.0
+        "spend_7d": null
       },
       {
         "code": "AU",
@@ -1871,24 +1865,35 @@
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 0.0
+        "spend_7d": null
       },
       {
         "code": "US",
         "display_name": "Meta USA",
-        "action": "HOLD",
-        "reason": "roas_7d 2.02x in 2.0\u20132.8 hold band",
+        "action": "INSUFFICIENT_DATA",
+        "reason": "missing 7d spend, purchases or platform ROAS",
         "advisory": true,
         "cooldown_until": null,
-        "roas_7d": 2.02,
+        "roas_7d": null,
         "roas_7d_source": "meta_platform_reported",
         "roas_shopify_total_7d": null,
         "roas_product_only_7d": null,
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 220993.5
+        "spend_7d": null
       }
     ]
-  }
+  },
+  "flags": [
+    {
+      "id": "intl_meta.pending_input",
+      "severity": "high",
+      "status": "PENDING_INPUT",
+      "advisory": true,
+      "title": "International Meta input feed is missing; dollars are null, not $0",
+      "ok": null,
+      "date": "2026-11-28"
+    }
+  ]
 }
