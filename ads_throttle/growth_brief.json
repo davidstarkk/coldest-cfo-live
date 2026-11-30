@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "computed_at": "2026-11-29T14:57:13Z",
+  "computed_at": "2026-11-30T13:28:17Z",
   "for": "Jarvis / Grok and David. Advisory: no budget is written from this file and no channel verdict is issued here (ads_throttle/cfo_brief.json holds the rule).",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -25,7 +25,7 @@
     "target_scope_note": "David 11/12: 3.24 is a total-company target, he believes \u2014 where the company is making money, not just breaking even. Shopify D2C MER is read against D2C break-even instead.",
     "breakeven_mer_before_overhead": 1.43,
     "mer_vs_breakeven": 0.53,
-    "spend_reading_hold_or_raise_pct": 96.3,
+    "spend_reading_hold_or_raise_pct": 97.5,
     "rule_conflict": true,
     "give_back_order": [
       {
@@ -99,7 +99,7 @@
       {
         "channel": "applovin",
         "spend_7d": 3601.3,
-        "why": "no full 7-day read"
+        "why": "disputed read"
       }
     ],
     "basis": "Ordered by what the last added dollars returned (marginal block) where spend rose, else by 7-day platform ROAS; lowest first. Disputed and unread channels are left out, not guessed."
@@ -180,15 +180,17 @@
         "label": "AppLovin",
         "window": "2026-11-22..2026-11-28",
         "prior_window": "2026-11-15..2026-11-21",
-        "spend": 1089.2,
+        "spend": 3601.3,
         "spend_prior": 1087.43,
-        "revenue": 4833.32,
+        "revenue": 9316.37,
         "revenue_prior": 4132.09,
-        "roas": null,
+        "roas": 2.59,
         "roas_prior": 3.8,
-        "marginal_roas": null,
-        "read": "insufficient",
-        "why": "needs a full 7-day platform read in both weeks (7/7, 6/7)"
+        "marginal_roas": 2.06,
+        "spend_change": 2513.87,
+        "revenue_change": 5184.28,
+        "spend_change_pct": 231.2,
+        "read": "added_spend"
       },
       "bing": {
         "label": "Bing",
@@ -995,8 +997,8 @@
     "winner_share_of_meta_spend_pct": 5.5,
     "top_winner_share_of_winner_spend_pct": 22.8,
     "new_this_week": 0,
-    "median_age_days": 63,
-    "oldest_age_days": 298,
+    "median_age_days": 64,
+    "oldest_age_days": 299,
     "formats": {
       "video": 3,
       "image": 5
@@ -1062,8 +1064,8 @@
     "basis": "Average daily revenue over the days used x 365. A run-rate, not a forecast: the window is not adjusted for season or promotions.",
     "multiple_to_target": 2.48,
     "revenue_per_day_at_target": 273972.6,
-    "weeks_to_target_date": 102.0,
-    "weekly_growth_needed_pct": 0.89
+    "weeks_to_target_date": 101.9,
+    "weekly_growth_needed_pct": 0.9
   },
   "autonomy": {
     "status": "ok",
@@ -1268,8 +1270,8 @@
           },
           {
             "id": "full_7d_read",
-            "pass": false,
-            "detail": "6/7 days with a platform read"
+            "pass": true,
+            "detail": "7/7 days with a platform read"
           },
           {
             "id": "tracking_ok",
@@ -1278,7 +1280,7 @@
           },
           {
             "id": "no_dispute",
-            "pass": true,
+            "pass": false,
             "detail": "CFO and Grok reads agree"
           },
           {
@@ -1298,8 +1300,8 @@
           }
         ],
         "failing": [
-          "full_7d_read",
-          "tracking_ok"
+          "tracking_ok",
+          "no_dispute"
         ],
         "suggestion": "not_yet"
       },
@@ -1411,7 +1413,7 @@
         "creative_id": null,
         "ask": "Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta campaigns are being built paused for Canada, the UK and Australia only, at a discussed envelope of about $650 per country and about $2,000 total. David has not yet confirmed whether the $650 is daily or a test total, and has not yet acknowledged the Meta hold (7-day D2C MER about 1.97 vs a 3.24 target, as of 11/13). Please add rows that can accept spend and revenue once those campaigns go live, without treating paused $0 days as a missing feed.",
         "status": "open",
-        "age_days": 15,
+        "age_days": 16,
         "answer": null,
         "answered_on": null,
         "where": null
@@ -1428,37 +1430,37 @@
       "title": "Grok asked: Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta ca",
       "detail": "Asked 2026-11-14 by International Meta Bot. Answer it in ads_throttle/cfo_answers.json (and build the block with the new-brief-field skill if it should be read every morning).",
       "first_seen": "2026-11-15",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "id": "growth.inventory.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-      "title": "growth/shopify_inventory.json is 19 days old",
+      "title": "growth/shopify_inventory.json is 20 days old",
       "detail": "Run the Shopify inventory pull and ingest it with cfo_backend/growth_feeds.py.",
       "first_seen": "2026-11-14",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "id": "growth.new_customers.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-      "title": "growth/shopify_customers_daily.json is 19 days old",
+      "title": "growth/shopify_customers_daily.json is 20 days old",
       "detail": "Run the Shopify pull for new vs returning customers and ingest it with cfo_backend/growth_feeds.py.",
       "first_seen": "2026-11-13",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "id": "portfolio.rule_conflict",
       "severity": "medium",
       "channel": null,
       "owner": "David",
-      "title": "Total-company MER 2.95 is under the 3.24 target while 96.3% of spend reads hold or raise",
+      "title": "Total-company MER 2.95 is under the 3.24 target while 97.5% of spend reads hold or raise",
       "detail": "The channel band and the portfolio target disagree. Shopify D2C MER is 1.9568, total-company 2.95; D2C break-even before overhead is 1.43. Either leave the band as it is or adopt the give-back order (set global.portfolio_governor in ads_throttle/settings.json) so the lowest-returning channel gives spend back first.",
       "first_seen": "2026-11-27",
-      "age_days": 2,
+      "age_days": 3,
       "evidence": {
         "first_to_give_back": [
           "x",
@@ -1475,7 +1477,7 @@
       "title": "Only 49.5% of new-customer orders carry a UTM",
       "detail": "New-customer CAC per channel is withheld until coverage reaches 80%. Check that every paid channel's ads carry utm_source and utm_medium.",
       "first_seen": "2026-11-11",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "id": "history.backfill",
@@ -1485,7 +1487,7 @@
       "title": "Media-mix model has 34 of 180 usable days",
       "detail": "Without a backfill it is ready about 2027-03-28. Backfill per-channel spend back to 2026-05-07 (ops/growth/ROUTINE.md, History backfill).",
       "first_seen": "2026-11-11",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "id": "inventory.low_cover",
@@ -1495,7 +1497,7 @@
       "title": "1 selling product(s) under 21 days of stock: COLDEST 36oz Limitless Ultra v8",
       "detail": "Information, not a block (David 11/12: ads on a sold-out product are fine while they convert). Watch conversion on ads that land on these. Shopify-reported units; the warehouse count is not in this feed.",
       "first_seen": "2026-11-11",
-      "age_days": 18,
+      "age_days": 19,
       "evidence": {
         "products": [
           "COLDEST 36oz Limitless Ultra v8"
