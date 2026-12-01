@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-29",
-  "computed_at": "2026-12-01T14:01:11Z",
+  "as_of": "2026-11-30",
+  "computed_at": "2026-12-01T14:30:38Z",
   "for": "Jarvis / Grok and David. Advisory: no budget is written from this file and no channel verdict is issued here (ads_throttle/cfo_brief.json holds the rule).",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -14,27 +14,39 @@
     "compared_mer_7d": 2.78,
     "adopted": false,
     "adopted_note": "Advisory until David sets global.portfolio_governor in ads_throttle/settings.json. It orders channels; it does not change any channel's rule verdict.",
-    "mer_7d": 1.8687,
+    "mer_7d": 1.8942,
     "mer_target": 3.24,
     "stance": "give_back",
-    "d2c_revenue_7d": 619269.91,
-    "d2c_spend_7d": 331385.16,
-    "spend_the_target_supports_at_this_revenue": 191132.69,
-    "spend_above_that": 140252.47,
+    "d2c_revenue_7d": 706958.39,
+    "d2c_spend_7d": 373217.03,
+    "spend_the_target_supports_at_this_revenue": 218197.03,
+    "spend_above_that": 155020.0,
     "total_company_mer_7d": 2.78,
     "target_scope_note": "David 11/12: 3.24 is a total-company target, he believes \u2014 where the company is making money, not just breaking even. Shopify D2C MER is read against D2C break-even instead.",
-    "breakeven_mer_before_overhead": 1.44,
-    "mer_vs_breakeven": 0.43,
-    "spend_reading_hold_or_raise_pct": 23.8,
+    "breakeven_mer_before_overhead": 1.45,
+    "mer_vs_breakeven": 0.44,
+    "spend_reading_hold_or_raise_pct": 23.0,
     "rule_conflict": false,
     "give_back_order": [
       {
+        "channel": "tiktok",
+        "label": "TikTok (website)",
+        "spend_7d": 31675.59,
+        "share_of_spend_pct": 8.5,
+        "roas_7d": 3.52,
+        "marginal_roas": 1.35,
+        "ranked_on": "marginal_roas",
+        "rule_verdict": "raise",
+        "mode": "view",
+        "who_can_act": "David"
+      },
+      {
         "channel": "meta",
         "label": "Meta",
-        "spend_7d": 244202.22,
-        "share_of_spend_pct": 73.7,
+        "spend_7d": 278857.63,
+        "share_of_spend_pct": 74.7,
         "roas_7d": 1.94,
-        "marginal_roas": 1.38,
+        "marginal_roas": 1.43,
         "ranked_on": "marginal_roas",
         "rule_verdict": "cut",
         "mode": "frozen",
@@ -43,46 +55,22 @@
       {
         "channel": "x",
         "label": "X",
-        "spend_7d": 8188.24,
-        "share_of_spend_pct": 2.5,
-        "roas_7d": 1.22,
-        "marginal_roas": 1.52,
+        "spend_7d": 7549.23,
+        "share_of_spend_pct": 2.0,
+        "roas_7d": 1.26,
+        "marginal_roas": 1.47,
         "ranked_on": "marginal_roas",
         "rule_verdict": "cut",
         "mode": "auto",
         "who_can_act": "Grok"
       },
       {
-        "channel": "tiktok",
-        "label": "TikTok (website)",
-        "spend_7d": 30669.3,
-        "share_of_spend_pct": 9.3,
-        "roas_7d": 3.48,
-        "marginal_roas": 1.7,
-        "ranked_on": "marginal_roas",
-        "rule_verdict": "raise",
-        "mode": "view",
-        "who_can_act": "David"
-      },
-      {
-        "channel": "bing",
-        "label": "Bing",
-        "spend_7d": 1296.36,
-        "share_of_spend_pct": 0.4,
-        "roas_7d": 4.44,
-        "marginal_roas": null,
-        "ranked_on": "roas_7d",
-        "rule_verdict": "raise",
-        "mode": "auto",
-        "who_can_act": "Grok"
-      },
-      {
         "channel": "snapchat",
         "label": "Snapchat",
-        "spend_7d": 9946.63,
+        "spend_7d": 11233.69,
         "share_of_spend_pct": 3.0,
-        "roas_7d": 10.95,
-        "marginal_roas": 9.44,
+        "roas_7d": 11.67,
+        "marginal_roas": 10.62,
         "ranked_on": "marginal_roas",
         "rule_verdict": "raise",
         "mode": "auto",
@@ -93,13 +81,18 @@
     "unranked": [
       {
         "channel": "google",
-        "spend_7d": 31071.09,
+        "spend_7d": 34376.35,
         "why": "disputed read"
       },
       {
         "channel": "applovin",
-        "spend_7d": 6011.32,
+        "spend_7d": 8381.98,
         "why": "disputed read"
+      },
+      {
+        "channel": "bing",
+        "spend_7d": 1142.56,
+        "why": "no full 7-day read"
       }
     ],
     "basis": "Ordered by what the last added dollars returned (marginal block) where spend rose, else by 7-day platform ROAS; lowest first. Disputed and unread channels are left out, not guessed."
@@ -114,115 +107,112 @@
     "channels": {
       "meta": {
         "label": "Meta",
-        "window": "2026-11-23..2026-11-29",
-        "prior_window": "2026-11-16..2026-11-22",
-        "spend": 245267.69,
-        "spend_prior": 113585.54,
-        "revenue": 475920.98,
-        "revenue_prior": 293667.74,
+        "window": "2026-11-24..2026-11-30",
+        "prior_window": "2026-11-17..2026-11-23",
+        "spend": 279369.1,
+        "spend_prior": 122699.17,
+        "revenue": 540660.26,
+        "revenue_prior": 316445.19,
         "roas": 1.94,
-        "roas_prior": 2.59,
-        "marginal_roas": 1.38,
-        "spend_change": 131682.15,
-        "revenue_change": 182253.24,
-        "spend_change_pct": 115.9,
+        "roas_prior": 2.58,
+        "marginal_roas": 1.43,
+        "spend_change": 156669.93,
+        "revenue_change": 224215.07,
+        "spend_change_pct": 127.7,
         "read": "added_spend"
       },
       "google": {
         "label": "Google Ads",
-        "window": "2026-11-23..2026-11-29",
-        "prior_window": "2026-11-16..2026-11-22",
-        "spend": 31145.28,
-        "spend_prior": 16337.46,
-        "revenue": 54405.87,
-        "revenue_prior": 33176.56,
-        "roas": 1.75,
-        "roas_prior": 2.03,
-        "marginal_roas": 1.43,
-        "spend_change": 14807.82,
-        "revenue_change": 21229.31,
-        "spend_change_pct": 90.6,
+        "window": "2026-11-24..2026-11-30",
+        "prior_window": "2026-11-17..2026-11-23",
+        "spend": 34347.55,
+        "spend_prior": 18415.32,
+        "revenue": 59726.25,
+        "revenue_prior": 34699.45,
+        "roas": 1.74,
+        "roas_prior": 1.88,
+        "marginal_roas": 1.57,
+        "spend_change": 15932.23,
+        "revenue_change": 25026.8,
+        "spend_change_pct": 86.5,
         "read": "added_spend"
       },
       "tiktok": {
         "label": "TikTok (website)",
-        "window": "2026-11-23..2026-11-29",
-        "prior_window": "2026-11-16..2026-11-22",
-        "spend": 34623.02,
-        "spend_prior": 12252.63,
-        "revenue": 120652.05,
-        "revenue_prior": 82733.4,
-        "roas": 3.48,
-        "roas_prior": 6.75,
-        "marginal_roas": 1.7,
-        "spend_change": 22370.39,
-        "revenue_change": 37918.65,
-        "spend_change_pct": 182.6,
+        "window": "2026-11-24..2026-11-30",
+        "prior_window": "2026-11-17..2026-11-23",
+        "spend": 35882.18,
+        "spend_prior": 12654.75,
+        "revenue": 126328.38,
+        "revenue_prior": 94990.29,
+        "roas": 3.52,
+        "roas_prior": 7.51,
+        "marginal_roas": 1.35,
+        "spend_change": 23227.43,
+        "revenue_change": 31338.09,
+        "spend_change_pct": 183.5,
         "read": "added_spend"
       },
       "snapchat": {
         "label": "Snapchat",
-        "window": "2026-11-23..2026-11-29",
-        "prior_window": "2026-11-16..2026-11-22",
-        "spend": 9946.63,
-        "spend_prior": 5298.54,
-        "revenue": 108903.49,
-        "revenue_prior": 65041.11,
-        "roas": 10.95,
-        "roas_prior": 12.28,
-        "marginal_roas": 9.44,
-        "spend_change": 4648.09,
-        "revenue_change": 43862.38,
-        "spend_change_pct": 87.7,
+        "window": "2026-11-24..2026-11-30",
+        "prior_window": "2026-11-17..2026-11-23",
+        "spend": 11233.69,
+        "spend_prior": 5514.45,
+        "revenue": 131150.97,
+        "revenue_prior": 70394.88,
+        "roas": 11.67,
+        "roas_prior": 12.77,
+        "marginal_roas": 10.62,
+        "spend_change": 5719.24,
+        "revenue_change": 60756.09,
+        "spend_change_pct": 103.7,
         "read": "added_spend"
       },
       "applovin": {
         "label": "AppLovin",
-        "window": "2026-11-23..2026-11-29",
-        "prior_window": "2026-11-16..2026-11-22",
-        "spend": 6011.32,
-        "spend_prior": 994.21,
-        "revenue": 13966.35,
-        "revenue_prior": 4144.64,
-        "roas": 2.32,
-        "roas_prior": 4.17,
-        "marginal_roas": 1.96,
-        "spend_change": 5017.11,
-        "revenue_change": 9821.71,
-        "spend_change_pct": 504.6,
+        "window": "2026-11-24..2026-11-30",
+        "prior_window": "2026-11-17..2026-11-23",
+        "spend": 8381.98,
+        "spend_prior": 943.24,
+        "revenue": 21392.86,
+        "revenue_prior": 3956.88,
+        "roas": 2.55,
+        "roas_prior": 4.19,
+        "marginal_roas": 2.34,
+        "spend_change": 7438.74,
+        "revenue_change": 17435.98,
+        "spend_change_pct": 788.6,
         "read": "added_spend"
       },
       "bing": {
         "label": "Bing",
-        "window": "2026-11-23..2026-11-29",
-        "prior_window": "2026-11-16..2026-11-22",
-        "spend": 1296.36,
-        "spend_prior": 1199.38,
-        "revenue": 5751.47,
-        "revenue_prior": 4451.95,
-        "roas": 4.44,
-        "roas_prior": 3.71,
+        "window": "2026-11-24..2026-11-30",
+        "prior_window": "2026-11-17..2026-11-23",
+        "spend": 1142.56,
+        "spend_prior": 1139.63,
+        "revenue": 5106.96,
+        "revenue_prior": 4582.81,
+        "roas": null,
+        "roas_prior": 4.02,
         "marginal_roas": null,
-        "spend_change": 96.98,
-        "revenue_change": 1299.52,
-        "spend_change_pct": 8.1,
-        "read": "flat_spend",
-        "why": "spend moved +8.1%, under 10%: no margin to read"
+        "read": "insufficient",
+        "why": "needs a full 7-day platform read in both weeks (7/7, 6/7)"
       },
       "x": {
         "label": "X",
-        "window": "2026-11-23..2026-11-29",
-        "prior_window": "2026-11-16..2026-11-22",
-        "spend": 8188.24,
-        "spend_prior": 3226.12,
-        "revenue": 9970.83,
-        "revenue_prior": 2434.26,
-        "roas": 1.22,
-        "roas_prior": 0.75,
-        "marginal_roas": 1.52,
-        "spend_change": 4962.12,
-        "revenue_change": 7536.57,
-        "spend_change_pct": 153.8,
+        "window": "2026-11-24..2026-11-30",
+        "prior_window": "2026-11-17..2026-11-23",
+        "spend": 7549.23,
+        "spend_prior": 3976.24,
+        "revenue": 9527.01,
+        "revenue_prior": 4282.87,
+        "roas": 1.26,
+        "roas_prior": 1.08,
+        "marginal_roas": 1.47,
+        "spend_change": 3572.99,
+        "revenue_change": 5244.14,
+        "spend_change_pct": 89.9,
         "read": "added_spend"
       }
     }
@@ -232,7 +222,7 @@
     "as_of": "2026-11-10",
     "source": "ShopifyQL via the Shopify connector (net_sales, ex tax; Shopify-defined new / returning)",
     "now": {
-      "window": "2026-11-23..2026-11-29",
+      "window": "2026-11-24..2026-11-30",
       "days_with_customers": 0,
       "days_with_spend": 7,
       "new_customers": null,
@@ -240,12 +230,12 @@
       "returning_net_sales": null,
       "new_share_of_net_sales_pct": null,
       "first_order_value": null,
-      "d2c_ad_spend": 331385.16,
+      "d2c_ad_spend": 373217.03,
       "blended_ncac": null,
       "new_customer_mer": null
     },
     "prior": {
-      "window": "2026-11-16..2026-11-22",
+      "window": "2026-11-17..2026-11-23",
       "days_with_customers": 0,
       "days_with_spend": 7,
       "new_customers": null,
@@ -253,7 +243,7 @@
       "returning_net_sales": null,
       "new_share_of_net_sales_pct": null,
       "first_order_value": null,
-      "d2c_ad_spend": 149792.06,
+      "d2c_ad_spend": 161760.47,
       "blended_ncac": null,
       "new_customer_mer": null
     },
@@ -407,53 +397,53 @@
     "daily_inputs": {
       "shopify_analytics": {
         "first_day": "2026-09-28",
-        "last_day": "2026-11-29",
-        "days": 61
+        "last_day": "2026-11-30",
+        "days": 62
       },
       "meta": {
         "first_day": "2026-09-28",
-        "last_day": "2026-11-29",
-        "days": 62
+        "last_day": "2026-11-30",
+        "days": 63
       },
       "google_ads": {
         "first_day": "2026-09-30",
-        "last_day": "2026-11-29",
-        "days": 59
+        "last_day": "2026-11-30",
+        "days": 60
       },
       "tiktok_ads": {
         "first_day": "2026-09-28",
-        "last_day": "2026-11-29",
-        "days": 62
+        "last_day": "2026-11-30",
+        "days": 63
       },
       "applovin": {
         "first_day": "2026-07-31",
-        "last_day": "2026-11-29",
-        "days": 118
+        "last_day": "2026-11-30",
+        "days": 119
       },
       "snapchat_ads": {
         "first_day": "2026-10-01",
-        "last_day": "2026-11-29",
-        "days": 60
+        "last_day": "2026-11-30",
+        "days": 61
       },
       "pinterest_ads": {
         "first_day": "2026-10-01",
-        "last_day": "2026-11-29",
-        "days": 60
+        "last_day": "2026-11-30",
+        "days": 61
       },
       "reddit_ads": {
         "first_day": "2026-10-01",
-        "last_day": "2026-11-29",
-        "days": 56
+        "last_day": "2026-11-30",
+        "days": 57
       },
       "sellerboard": {
         "first_day": "2026-09-28",
-        "last_day": "2026-11-29",
-        "days": 61
+        "last_day": "2026-11-30",
+        "days": 62
       },
       "whatnot": {
         "first_day": "2026-09-28",
-        "last_day": "2026-11-29",
-        "days": 62
+        "last_day": "2026-11-30",
+        "days": 63
       }
     },
     "how": "ops/growth/ROUTINE.md \"History backfill\": per-channel spend from each platform, fill-holes only through store.put_input, never over a measured day."
@@ -461,56 +451,56 @@
   "halo": {
     "status": "ok",
     "d7": {
-      "window": "2026-11-23..2026-11-29",
+      "window": "2026-11-24..2026-11-30",
       "days_used": 7,
       "days_skipped": [],
       "revenue": {
-        "shopify": 619269.91,
-        "amazon": 223784.6,
-        "tiktok_shop": 192223.39,
-        "whatnot": 53324.8
+        "shopify": 706958.39,
+        "amazon": 253332.47,
+        "tiktok_shop": 180801.2,
+        "whatnot": 71142.5
       },
       "ad_spend": {
-        "d2c": 331385.16,
-        "amazon": 36362.69,
-        "tiktok_shop": 17827.75,
-        "whatnot": 5506.02
+        "d2c": 373217.03,
+        "amazon": 40785.61,
+        "tiktok_shop": 16476.45,
+        "whatnot": 5539.54
       },
-      "total_revenue": 1088602.7,
-      "total_ad_spend": 391081.62,
+      "total_revenue": 1212234.56,
+      "total_ad_spend": 436018.63,
       "total_mer": 2.78,
-      "d2c_mer": 1.87,
-      "amazon_tacos_pct": 16.2,
-      "amazon_share_of_revenue_pct": 20.6,
-      "d2c_ads_share_of_ad_spend_pct": 84.7
+      "d2c_mer": 1.89,
+      "amazon_tacos_pct": 16.1,
+      "amazon_share_of_revenue_pct": 20.9,
+      "d2c_ads_share_of_ad_spend_pct": 85.6
     },
     "d28": {
-      "window": "2026-11-02..2026-11-29",
+      "window": "2026-11-03..2026-11-30",
       "days_used": 28,
       "days_skipped": [],
       "revenue": {
-        "shopify": 1405950.83,
-        "amazon": 601798.96,
-        "tiktok_shop": 945604.74,
-        "whatnot": 220214.8
+        "shopify": 1524109.16,
+        "amazon": 637081.65,
+        "tiktok_shop": 937166.05,
+        "whatnot": 234281.5
       },
       "ad_spend": {
-        "d2c": 686825.65,
-        "amazon": 115263.71,
-        "tiktok_shop": 82685.12,
-        "whatnot": 24383.67
+        "d2c": 745845.96,
+        "amazon": 120744.03,
+        "tiktok_shop": 81932.79,
+        "whatnot": 23952.13
       },
-      "total_revenue": 3173569.33,
-      "total_ad_spend": 909158.15,
-      "total_mer": 3.49,
-      "d2c_mer": 2.05,
-      "amazon_tacos_pct": 19.2,
-      "amazon_share_of_revenue_pct": 19.0,
-      "d2c_ads_share_of_ad_spend_pct": 75.5
+      "total_revenue": 3332638.36,
+      "total_ad_spend": 972474.91,
+      "total_mer": 3.43,
+      "d2c_mer": 2.04,
+      "amazon_tacos_pct": 19.0,
+      "amazon_share_of_revenue_pct": 19.1,
+      "d2c_ads_share_of_ad_spend_pct": 76.7
     },
     "amazon_vs_d2c_spend": {
-      "correlation": 0.73,
-      "days": 58,
+      "correlation": 0.79,
+      "days": 59,
       "note": "Same-day correlation of Amazon revenue with D2C ad spend. It describes; it does not measure a halo. Promotions move both."
     },
     "halo_estimate": null,
@@ -524,127 +514,127 @@
       {
         "product_id": "8263285407976",
         "title": "COLDEST 46oz Limitless Ultra v8",
-        "units": 3184,
+        "units": 3317,
         "cost_basis": [
           "shopify_parent"
         ],
-        "revenue": 193604.35,
-        "cogs": 27350.56,
-        "fulfillment": 14615.67,
-        "payment_fees": 4608.49,
-        "contribution_before_ads": 147029.64,
-        "contribution_margin_pct": 75.9,
+        "revenue": 200133.37,
+        "cogs": 28493.03,
+        "fulfillment": 15101.83,
+        "payment_fees": 4769.33,
+        "contribution_before_ads": 151769.18,
+        "contribution_margin_pct": 75.8,
         "breakeven_roas": 1.32,
-        "revenue_share_pct": 13.6,
+        "revenue_share_pct": 13.0,
         "days_of_stock": 50.4,
         "stock_flag": null
       },
       {
         "product_id": "9177945178344",
         "title": "COLDEST Mystery Crate",
-        "units": 893,
+        "units": 941,
         "cost_basis": [
           "fallback",
           "free_item_default"
         ],
-        "revenue": 182870.54,
-        "cogs": 40253.48,
-        "fulfillment": 5326.65,
-        "payment_fees": 3630.55,
-        "contribution_before_ads": 133659.85,
+        "revenue": 192996.2,
+        "cogs": 42478.83,
+        "fulfillment": 5636.35,
+        "payment_fees": 3855.94,
+        "contribution_before_ads": 141025.08,
         "contribution_margin_pct": 73.1,
         "breakeven_roas": 1.37,
-        "revenue_share_pct": 12.9,
+        "revenue_share_pct": 12.5,
         "days_of_stock": null,
         "stock_flag": null
       },
       {
         "product_id": "9018145702120",
         "title": "COLDEST 36oz Limitless Ultra v8",
-        "units": 2917,
+        "units": 3031,
         "cost_basis": [
           "shopify_parent"
         ],
-        "revenue": 161640.24,
-        "cogs": 25057.03,
-        "fulfillment": 13226.44,
-        "payment_fees": 3980.09,
-        "contribution_before_ads": 119376.68,
-        "contribution_margin_pct": 73.9,
-        "breakeven_roas": 1.35,
-        "revenue_share_pct": 11.4,
+        "revenue": 167296.11,
+        "cogs": 26036.29,
+        "fulfillment": 13746.95,
+        "payment_fees": 4138.4,
+        "contribution_before_ads": 123374.47,
+        "contribution_margin_pct": 73.7,
+        "breakeven_roas": 1.36,
+        "revenue_share_pct": 10.9,
         "days_of_stock": 3.9,
         "stock_flag": "low"
       },
       {
         "product_id": "9519247851752",
         "title": "COLDEST 32oz Go Series Bottle",
-        "units": 2766,
+        "units": 2931,
         "cost_basis": [
           "manual_parent"
         ],
-        "revenue": 137148.23,
-        "cogs": 23511.0,
-        "fulfillment": 11031.56,
-        "payment_fees": 3342.02,
-        "contribution_before_ads": 99263.65,
-        "contribution_margin_pct": 72.4,
+        "revenue": 144361.79,
+        "cogs": 24913.5,
+        "fulfillment": 11627.58,
+        "payment_fees": 3525.89,
+        "contribution_before_ads": 104294.82,
+        "contribution_margin_pct": 72.2,
         "breakeven_roas": 1.38,
-        "revenue_share_pct": 9.7,
+        "revenue_share_pct": 9.4,
         "days_of_stock": 327.5,
+        "stock_flag": null
+      },
+      {
+        "product_id": "9209364873448",
+        "title": "COLDEST Limitless Gallon",
+        "units": 1867,
+        "cost_basis": [
+          "fallback",
+          "free_item_default"
+        ],
+        "revenue": 129524.06,
+        "cogs": 26273.36,
+        "fulfillment": 9665.71,
+        "payment_fees": 3146.43,
+        "contribution_before_ads": 90438.56,
+        "contribution_margin_pct": 69.8,
+        "breakeven_roas": 1.43,
+        "revenue_share_pct": 8.4,
+        "days_of_stock": 354.0,
         "stock_flag": null
       },
       {
         "product_id": "15368278278376",
         "title": "COLDEST Drive Thru",
-        "units": 2851,
+        "units": 3163,
         "cost_basis": [
           "fallback",
           "free_item_default"
         ],
-        "revenue": 115774.84,
-        "cogs": 22935.6,
-        "fulfillment": 11052.26,
-        "payment_fees": 2856.98,
-        "contribution_before_ads": 78930.0,
-        "contribution_margin_pct": 68.2,
+        "revenue": 125567.81,
+        "cogs": 24813.17,
+        "fulfillment": 12238.39,
+        "payment_fees": 3130.99,
+        "contribution_before_ads": 85385.25,
+        "contribution_margin_pct": 68.0,
         "breakeven_roas": 1.47,
         "revenue_share_pct": 8.2,
         "days_of_stock": 1058.6,
         "stock_flag": null
       },
       {
-        "product_id": "9209364873448",
-        "title": "COLDEST Limitless Gallon",
-        "units": 1545,
-        "cost_basis": [
-          "fallback",
-          "free_item_default"
-        ],
-        "revenue": 109784.52,
-        "cogs": 22289.3,
-        "fulfillment": 8048.25,
-        "payment_fees": 2648.91,
-        "contribution_before_ads": 76798.05,
-        "contribution_margin_pct": 70.0,
-        "breakeven_roas": 1.43,
-        "revenue_share_pct": 7.7,
-        "days_of_stock": 354.0,
-        "stock_flag": null
-      },
-      {
         "product_id": "9177311084776",
         "title": "COLDEST 24oz Limitless Ultra v8",
-        "units": 2222,
+        "units": 2443,
         "cost_basis": [
           "manual_parent"
         ],
-        "revenue": 101976.47,
-        "cogs": 18887.0,
-        "fulfillment": 8684.75,
-        "payment_fees": 2517.29,
-        "contribution_before_ads": 71887.43,
-        "contribution_margin_pct": 70.5,
+        "revenue": 110904.35,
+        "cogs": 20765.5,
+        "fulfillment": 9519.29,
+        "payment_fees": 2754.09,
+        "contribution_before_ads": 77865.48,
+        "contribution_margin_pct": 70.2,
         "breakeven_roas": 1.42,
         "revenue_share_pct": 7.2,
         "days_of_stock": 260.5,
@@ -653,16 +643,16 @@
       {
         "product_id": "9193941074152",
         "title": "COLDEST 15oz Limitless Ultra v8",
-        "units": 2558,
+        "units": 2765,
         "cost_basis": [
           "manual_parent"
         ],
-        "revenue": 100026.36,
-        "cogs": 18110.64,
-        "fulfillment": 10771.12,
-        "payment_fees": 2613.2,
-        "contribution_before_ads": 68531.41,
-        "contribution_margin_pct": 68.5,
+        "revenue": 107385.39,
+        "cogs": 19576.2,
+        "fulfillment": 11663.01,
+        "payment_fees": 2820.38,
+        "contribution_before_ads": 73325.8,
+        "contribution_margin_pct": 68.3,
         "breakeven_roas": 1.46,
         "revenue_share_pct": 7.0,
         "days_of_stock": 501.3,
@@ -671,144 +661,144 @@
       {
         "product_id": "8006465454312",
         "title": "Coldest 20 oz Tumbler v2",
-        "units": 3147,
+        "units": 3318,
         "cost_basis": [
           "shopify_parent"
         ],
-        "revenue": 71545.62,
-        "cogs": 16962.33,
-        "fulfillment": 7602.4,
-        "payment_fees": 1964.54,
-        "contribution_before_ads": 45016.34,
-        "contribution_margin_pct": 62.9,
-        "breakeven_roas": 1.59,
-        "revenue_share_pct": 5.0,
+        "revenue": 74770.66,
+        "cogs": 17884.02,
+        "fulfillment": 8060.07,
+        "payment_fees": 2050.88,
+        "contribution_before_ads": 46775.69,
+        "contribution_margin_pct": 62.6,
+        "breakeven_roas": 1.6,
+        "revenue_share_pct": 4.9,
         "days_of_stock": 393.8,
-        "stock_flag": null
-      },
-      {
-        "product_id": "8203235688680",
-        "title": "Coldest Paracord Handle",
-        "units": 2861,
-        "cost_basis": [
-          "fallback",
-          "free_item_default"
-        ],
-        "revenue": 27941.82,
-        "cogs": 6427.5,
-        "fulfillment": 2647.58,
-        "payment_fees": 693.84,
-        "contribution_before_ads": 18172.91,
-        "contribution_margin_pct": 65.0,
-        "breakeven_roas": 1.54,
-        "revenue_share_pct": 2.0,
-        "days_of_stock": 2596.1,
         "stock_flag": null
       },
       {
         "product_id": "9505970159848",
         "title": "Shipping protection",
-        "units": 10279,
+        "units": 11627,
         "cost_basis": [
           "fallback",
           "free_item_default"
         ],
-        "revenue": 26433.97,
-        "cogs": 5058.77,
-        "fulfillment": 3510.3,
-        "payment_fees": 732.59,
-        "contribution_before_ads": 17132.32,
-        "contribution_margin_pct": 64.8,
-        "breakeven_roas": 1.54,
-        "revenue_share_pct": 1.9,
+        "revenue": 30103.82,
+        "cogs": 5732.12,
+        "fulfillment": 4096.24,
+        "payment_fees": 841.28,
+        "contribution_before_ads": 19434.18,
+        "contribution_margin_pct": 64.6,
+        "breakeven_roas": 1.55,
+        "revenue_share_pct": 2.0,
         "days_of_stock": 44.7,
+        "stock_flag": null
+      },
+      {
+        "product_id": "8203235688680",
+        "title": "Coldest Paracord Handle",
+        "units": 3043,
+        "cost_basis": [
+          "fallback",
+          "free_item_default"
+        ],
+        "revenue": 28711.6,
+        "cogs": 7115.7,
+        "fulfillment": 2706.4,
+        "payment_fees": 715.43,
+        "contribution_before_ads": 18174.07,
+        "contribution_margin_pct": 63.3,
+        "breakeven_roas": 1.58,
+        "revenue_share_pct": 1.9,
+        "days_of_stock": 2596.1,
         "stock_flag": null
       },
       {
         "product_id": "9170646302952",
         "title": "Mystery Limitless 36oz Tumbler",
-        "units": 606,
+        "units": 617,
         "cost_basis": [
           "manual_parent"
         ],
-        "revenue": 20693.35,
-        "cogs": 4848.0,
-        "fulfillment": 2316.3,
-        "payment_fees": 607.41,
-        "contribution_before_ads": 12921.64,
-        "contribution_margin_pct": 62.4,
+        "revenue": 21119.83,
+        "cogs": 4936.0,
+        "fulfillment": 2342.86,
+        "payment_fees": 619.65,
+        "contribution_before_ads": 13221.33,
+        "contribution_margin_pct": 62.6,
         "breakeven_roas": 1.6,
-        "revenue_share_pct": 1.5,
+        "revenue_share_pct": 1.4,
         "days_of_stock": null,
         "stock_flag": "not_tracked"
       },
       {
+        "product_id": "9168292053224",
+        "title": "Mystery Limitless 46oz Tumbler",
+        "units": 607,
+        "cost_basis": [
+          "fallback",
+          "free_item_default"
+        ],
+        "revenue": 20978.82,
+        "cogs": 3841.81,
+        "fulfillment": 3282.07,
+        "payment_fees": 605.25,
+        "contribution_before_ads": 13249.7,
+        "contribution_margin_pct": 63.2,
+        "breakeven_roas": 1.58,
+        "revenue_share_pct": 1.4,
+        "days_of_stock": null,
+        "stock_flag": null
+      },
+      {
         "product_id": "9543017070824",
         "title": "COLDEST Hoodie",
-        "units": 257,
+        "units": 290,
         "cost_basis": [
           "manual_parent"
         ],
-        "revenue": 15652.27,
-        "cogs": 2441.5,
-        "fulfillment": 1022.55,
-        "payment_fees": 341.07,
-        "contribution_before_ads": 11847.15,
-        "contribution_margin_pct": 75.7,
+        "revenue": 17563.99,
+        "cogs": 2755.0,
+        "fulfillment": 1139.94,
+        "payment_fees": 390.59,
+        "contribution_before_ads": 13278.46,
+        "contribution_margin_pct": 75.6,
         "breakeven_roas": 1.32,
         "revenue_share_pct": 1.1,
         "days_of_stock": null,
         "stock_flag": null
       },
       {
-        "product_id": "8062312284392",
-        "title": "Personalize",
-        "units": 1115,
+        "product_id": "9512205713640",
+        "title": "Mystery Limitless Gallon",
+        "units": 454,
         "cost_basis": [
-          "fallback",
-          "free_item_default"
+          "fallback"
         ],
-        "revenue": 13130.7,
-        "cogs": 2691.19,
-        "fulfillment": 1022.15,
-        "payment_fees": 327.08,
-        "contribution_before_ads": 9090.28,
-        "contribution_margin_pct": 69.2,
-        "breakeven_roas": 1.44,
-        "revenue_share_pct": 0.9,
-        "days_of_stock": null,
-        "stock_flag": "not_tracked"
-      },
-      {
-        "product_id": "9450611638504",
-        "title": "Mystery 15oz Limitless Bottle",
-        "units": 500,
-        "cost_basis": [
-          "manual_parent"
-        ],
-        "revenue": 12448.96,
-        "cogs": 3540.0,
-        "fulfillment": 2342.9,
-        "payment_fees": 380.12,
-        "contribution_before_ads": 6185.94,
-        "contribution_margin_pct": 49.7,
-        "breakeven_roas": 2.01,
-        "revenue_share_pct": 0.9,
+        "revenue": 16493.62,
+        "cogs": 2908.84,
+        "fulfillment": 2737.53,
+        "payment_fees": 488.11,
+        "contribution_before_ads": 10359.14,
+        "contribution_margin_pct": 62.8,
+        "breakeven_roas": 1.59,
+        "revenue_share_pct": 1.1,
         "days_of_stock": null,
         "stock_flag": null
       }
     ],
     "blended": {
-      "revenue": 1419966.95,
-      "cogs": 273908.3,
-      "fulfillment": 123049.2,
-      "payment_fees": 35049.42,
-      "contribution_before_ads": 987960.03,
-      "contribution_margin_pct": 69.6,
-      "breakeven_roas": 1.44,
-      "orders": 16862,
-      "cogs_on_fallback_pct": 38.4,
-      "orders_without_actual_fee": 2063
+      "revenue": 1538288.24,
+      "cogs": 299916.45,
+      "fulfillment": 136313.04,
+      "payment_fees": 38298.71,
+      "contribution_before_ads": 1063760.04,
+      "contribution_margin_pct": 69.2,
+      "breakeven_roas": 1.45,
+      "orders": 18678,
+      "cogs_on_fallback_pct": 39.6,
+      "orders_without_actual_fee": 2165
     },
     "inventory": {
       "status": "ok",
@@ -983,7 +973,7 @@
       ],
       "note": "Shopify-reported units; the warehouse count is not in this feed."
     },
-    "window": "2026-11-02..2026-11-29",
+    "window": "2026-11-03..2026-11-30",
     "missing_order_days": [],
     "basis": "Shopify orders in the finance database: order revenue ex tax, product cost from the owner settings and Shopify unit costs, the flat fulfillment cost per shipped order, actual payment fees. Before ad spend and before overhead.",
     "settings_effective_from": "2026-10-30"
@@ -994,7 +984,7 @@
     "source": "Adnova insights by creative (Meta, last 7 days, platform-reported, 7-day click / 1-day view)",
     "winners": 8,
     "winner_spend_7d": 11932.23,
-    "winner_share_of_meta_spend_pct": 4.9,
+    "winner_share_of_meta_spend_pct": 4.3,
     "top_winner_share_of_winner_spend_pct": 22.8,
     "new_this_week": 0,
     "median_age_days": 65,
@@ -1049,23 +1039,23 @@
     "plan_file": "ops/plan/growth_plan.json",
     "target_annual_revenue": 100000000.0,
     "target_date": "2028-11-12",
-    "window": "2026-11-02..2026-11-29",
+    "window": "2026-11-03..2026-11-30",
     "days_used": 28,
     "days_skipped": [],
     "revenue_per_day": {
-      "shopify": 50212.53,
-      "amazon": 21492.82,
-      "tiktok_shop": 33771.6,
-      "whatnot": 7864.81
+      "shopify": 54432.47,
+      "amazon": 22752.92,
+      "tiktok_shop": 33470.22,
+      "whatnot": 8367.2
     },
-    "total_revenue_per_day": 113341.76,
-    "annual_run_rate": 41369743.0,
-    "d2c_annual_run_rate": 18327573.0,
+    "total_revenue_per_day": 119022.8,
+    "annual_run_rate": 43443321.0,
+    "d2c_annual_run_rate": 19867852.0,
     "basis": "Average daily revenue over the days used x 365. A run-rate, not a forecast: the window is not adjusted for season or promotions.",
-    "multiple_to_target": 2.42,
+    "multiple_to_target": 2.3,
     "revenue_per_day_at_target": 273972.6,
     "weeks_to_target_date": 101.7,
-    "weekly_growth_needed_pct": 0.87
+    "weekly_growth_needed_pct": 0.82
   },
   "autonomy": {
     "status": "ok",
@@ -1073,7 +1063,7 @@
       "meta": {
         "label": "Meta",
         "mode": "frozen",
-        "spend_7d": 244202.22,
+        "spend_7d": 278857.63,
         "score": "6/7",
         "checks": [
           {
@@ -1120,7 +1110,7 @@
       "google": {
         "label": "Google Ads",
         "mode": "auto",
-        "spend_7d": 31071.09,
+        "spend_7d": 34376.35,
         "score": "6/7",
         "checks": [
           {
@@ -1167,7 +1157,7 @@
       "tiktok": {
         "label": "TikTok (website)",
         "mode": "view",
-        "spend_7d": 30669.3,
+        "spend_7d": 31675.59,
         "score": "5/7",
         "checks": [
           {
@@ -1215,7 +1205,7 @@
       "snapchat": {
         "label": "Snapchat",
         "mode": "auto",
-        "spend_7d": 9946.63,
+        "spend_7d": 11233.69,
         "score": "7/7",
         "checks": [
           {
@@ -1246,12 +1236,12 @@
           {
             "id": "two_measured_changes",
             "pass": true,
-            "detail": "6 executed changes with a before / after read"
+            "detail": "7 executed changes with a before / after read"
           },
           {
             "id": "changes_not_mostly_worse",
             "pass": true,
-            "detail": "1 of 6 worse"
+            "detail": "1 of 7 worse"
           }
         ],
         "failing": [],
@@ -1260,7 +1250,7 @@
       "applovin": {
         "label": "AppLovin",
         "mode": "view",
-        "spend_7d": 6011.32,
+        "spend_7d": 8381.98,
         "score": "5/7",
         "checks": [
           {
@@ -1291,12 +1281,12 @@
           {
             "id": "two_measured_changes",
             "pass": true,
-            "detail": "3 executed changes with a before / after read"
+            "detail": "4 executed changes with a before / after read"
           },
           {
             "id": "changes_not_mostly_worse",
             "pass": true,
-            "detail": "0 of 3 worse"
+            "detail": "1 of 4 worse"
           }
         ],
         "failing": [
@@ -1308,18 +1298,18 @@
       "bing": {
         "label": "Bing",
         "mode": "auto",
-        "spend_7d": 1296.36,
-        "score": "7/7",
+        "spend_7d": 1142.56,
+        "score": "5/7",
         "checks": [
           {
             "id": "feed_14_of_14",
-            "pass": true,
-            "detail": "14-day strip ##############"
+            "pass": false,
+            "detail": "14-day strip #############."
           },
           {
             "id": "full_7d_read",
-            "pass": true,
-            "detail": "7/7 days with a platform read"
+            "pass": false,
+            "detail": "6/7 days with a platform read"
           },
           {
             "id": "tracking_ok",
@@ -1347,13 +1337,16 @@
             "detail": "0 of 2 worse"
           }
         ],
-        "failing": [],
-        "suggestion": "keep_auto"
+        "failing": [
+          "feed_14_of_14",
+          "full_7d_read"
+        ],
+        "suggestion": "review_auto"
       },
       "x": {
         "label": "X",
         "mode": "auto",
-        "spend_7d": 8188.24,
+        "spend_7d": 7549.23,
         "score": "7/7",
         "checks": [
           {
@@ -1396,7 +1389,7 @@
         "suggestion": "keep_auto"
       }
     },
-    "spend_ready_or_auto_pct": 5.9,
+    "spend_ready_or_auto_pct": 5.0,
     "note": "A suggestion, not a switch: mode in ads_throttle/settings.json stays David's and Grok's. Meta is frozen by David's carve-out whatever the score."
   },
   "grok_requests": {
@@ -1489,37 +1482,37 @@
     }
   ],
   "headline": {
-    "mer_7d": 1.8687,
+    "mer_7d": 1.8942,
     "mer_target": 3.24,
-    "breakeven_mer_before_overhead": 1.44,
+    "breakeven_mer_before_overhead": 1.45,
     "stance": "give_back",
     "rule_conflict": false,
     "target_scope": "total_company",
     "first_holdout_not_before": "2027-01-01",
     "first_to_give_back": [
+      "tiktok",
       "meta",
-      "x",
-      "tiktok"
+      "x"
     ],
     "blended_ncac": null,
     "first_order_value": null,
     "new_share_of_net_sales_pct": null,
     "revenue_per_customer_m2": 105.38,
     "paid_back_by": null,
-    "contribution_margin_pct": 69.6,
+    "contribution_margin_pct": 69.2,
     "low_stock": [
       "COLDEST 36oz Limitless Ultra v8"
     ],
-    "annual_run_rate": 41369743.0,
-    "multiple_to_target": 2.42,
+    "annual_run_rate": 43443321.0,
+    "multiple_to_target": 2.3,
     "total_mer_7d": 2.78,
     "usable_history_days": 34,
     "open_grok_requests": 1,
     "tests_running": 0
   },
   "intl_meta_budget_calls": {
-    "as_of": "2026-11-29",
-    "status": "PENDING_INPUT",
+    "as_of": "2026-11-30",
+    "status": "OK",
     "advisory": true,
     "lines": [
       {
@@ -1573,18 +1566,18 @@
       {
         "code": "US",
         "display_name": "Meta USA",
-        "action": "INSUFFICIENT_DATA",
-        "reason": "missing 7d spend, purchases or platform ROAS",
+        "action": "CUT_20",
+        "reason": "roas_7d 1.93x < 2.0",
         "advisory": true,
         "cooldown_until": null,
-        "roas_7d": null,
+        "roas_7d": 1.93,
         "roas_7d_source": "meta_platform_reported",
         "roas_shopify_total_7d": null,
         "roas_product_only_7d": null,
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": null
+        "spend_7d": 280052.82
       }
     ]
   }
