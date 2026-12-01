@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-29",
-  "computed_at": "2026-11-30T15:29:40Z",
+  "computed_at": "2026-12-01T06:43:05Z",
   "for": "Jarvis / Grok and the channel bots. Advisory: no budget is written from this file.",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -99,7 +99,7 @@
         "mode:frozen"
       ],
       "cautions": [
-        "tracking_health is 6 days old",
+        "tracking_health is 7 days old",
         "ROAS from daily_inputs.platform_roas, not the channel daily file"
       ],
       "spend_7d": 244202.22,
@@ -121,13 +121,13 @@
         "action": null
       },
       "grok": {
-        "as_of": "2026-11-23",
-        "roas_7d": 1.88,
-        "spend_7d": 113887.26,
+        "as_of": "2026-11-30",
+        "roas_7d": 2.24,
+        "spend_7d": 245948.73,
         "tier": "Lagging",
         "tier_label": "Lagging",
-        "tracking": "OK",
-        "roas_gap_pct": 3.1
+        "tracking": "OK (purchases 1,053 on 11/29; elevated post-BF demand, not a tracking issue)",
+        "roas_gap_pct": 13.4
       },
       "mmm_verdict": null
     },
@@ -142,7 +142,7 @@
         "roas_disputed"
       ],
       "cautions": [
-        "tracking_health is 6 days old",
+        "tracking_health is 7 days old",
         "ROAS from daily_inputs.platform_roas, not the channel daily file",
         "No data"
       ],
@@ -165,13 +165,13 @@
         "action": null
       },
       "grok": {
-        "as_of": "2026-11-23",
-        "roas_7d": 6.89,
-        "spend_7d": 16344.88,
+        "as_of": "2026-11-30",
+        "roas_7d": 8.59,
+        "spend_7d": 31152.27,
         "tier": "Lead",
         "tier_label": "Lead (disputed read)",
-        "tracking": "OK; Elevar ratio 1.799 (11/23), raises frozen",
-        "roas_gap_pct": 74.6
+        "tracking": "OK; Elevar ratio 1.604-1.657; click-date and CFO feed disagree",
+        "roas_gap_pct": 79.6
       },
       "mmm_verdict": null,
       "roas_basis": "platform_reported_conversion_date",
@@ -194,7 +194,7 @@
         "mode:view"
       ],
       "cautions": [
-        "tracking_health is 6 days old",
+        "tracking_health is 7 days old",
         "ROAS from daily_inputs.platform_roas, not the channel daily file"
       ],
       "spend_7d": 30669.3,
@@ -216,13 +216,12 @@
         "action": null
       },
       "grok": {
-        "as_of": "2026-11-23",
-        "roas_7d": 6.18,
-        "spend_7d": 12252.63,
-        "tier": "Steady",
-        "tier_label": "Steady (two value bases disagree)",
-        "tracking": "WARN: complete_payment_roas is ~1.55x the total_on_web_order_value basis (7d 6.61x, ex-drop 3.87x, prior 2.79x, 28d 3.59x)",
-        "roas_gap_pct": 43.7
+        "as_of": "2026-11-30",
+        "roas_7d": null,
+        "spend_7d": 30669.3,
+        "tier": null,
+        "tier_label": "Not enough verified data (TikTok for Business connector signed out; no ROAS re-pull)",
+        "tracking": "Not re-verified (connector signed out for the 4th run); last confirmed ACTIVE 11/27 AM; no pixel outage evidence"
       },
       "mmm_verdict": null
     },
@@ -235,7 +234,7 @@
       "actionable": true,
       "blockers": [],
       "cautions": [
-        "tracking_health is 6 days old"
+        "tracking_health is 7 days old"
       ],
       "spend_7d": 9946.63,
       "spend_days_measured": 7,
@@ -256,13 +255,13 @@
         "action": null
       },
       "grok": {
-        "as_of": "2026-11-23",
-        "roas_7d": 8.2,
-        "spend_7d": 5298.54,
+        "as_of": "2026-11-30",
+        "roas_7d": 10.6,
+        "spend_7d": 9946.63,
         "tier": "Lead",
-        "tier_label": "Lead (view-through dominated)",
-        "tracking": "OK; swipe-only 7d (Launch 1.79x, ex-11/19 1.08x) far below the blended 7-day swipe/1-day view read",
-        "roas_gap_pct": 25.1
+        "tier_label": "Lead (view-through dominated; swipe-only 0.82x)",
+        "tracking": "OK; swipe-only Launch 0.82x (0.75x 11/23-26, 0.87x 11/27-29); 92% of Launch value is view-through",
+        "roas_gap_pct": 3.2
       },
       "mmm_verdict": null
     },
@@ -297,13 +296,13 @@
         "action": null
       },
       "grok": {
-        "as_of": "2026-11-23",
-        "roas_7d": 3.63,
-        "spend_7d": 994.21,
+        "as_of": "2026-11-30",
+        "roas_7d": 4.11,
+        "spend_7d": 6011.32,
         "tier": "Steady",
-        "tier_label": "Steady (small spend, recovering)",
-        "tracking": "OK (basis agreed 11/15; bot reads 3.67x ex-11/19 on $851.45)",
-        "roas_gap_pct": 36.1
+        "tier_label": "Steady (small spend; scale-sensitive)",
+        "tracking": "OK (click, chka_usd_7d, UTC); attribution ratio 0.649",
+        "roas_gap_pct": 43.6
       },
       "mmm_verdict": null,
       "raise_above_roas_source": "David 10/29/2026 4:56 PM ET to Applovin Bot, AppLovin-specific: 'I wouldn't raise the budgets if you're only at 2 ROAS. If it goes above 3 ROAS you can raise the budgets.' Registered as a channel exception in ops/ad_rules.md. Hold 2.0-3.0, cut <2.0.",
@@ -320,7 +319,7 @@
       "actionable": true,
       "blockers": [],
       "cautions": [
-        "tracking_health is 6 days old"
+        "tracking_health is 7 days old"
       ],
       "spend_7d": 1296.36,
       "spend_days_measured": 7,
@@ -341,13 +340,13 @@
         "action": null
       },
       "grok": {
-        "as_of": "2026-11-23",
-        "roas_7d": 3.59,
-        "spend_7d": 1199.38,
+        "as_of": "2026-11-30",
+        "roas_7d": 4.58,
+        "spend_7d": 1296.36,
         "tier": "Steady",
         "tier_label": "Steady (brand-only, small spend)",
-        "tracking": "OK; feed by_date rows are original closed-day values, bot restatements (late conversions) applied in 7d and prior reads",
-        "roas_gap_pct": 19.1
+        "tracking": "OK",
+        "roas_gap_pct": 3.1
       },
       "mmm_verdict": null
     },
@@ -360,7 +359,7 @@
       "actionable": true,
       "blockers": [],
       "cautions": [
-        "tracking_health is 6 days old",
+        "tracking_health is 7 days old",
         "tracking WARN"
       ],
       "spend_7d": 8188.24,
@@ -382,13 +381,13 @@
         "action": null
       },
       "grok": {
-        "as_of": "2026-11-23",
-        "roas_7d": 0.92,
-        "spend_7d": 3226.12,
+        "as_of": "2026-11-30",
+        "roas_7d": 1.28,
+        "spend_7d": 8188.24,
         "tier": "Lagging",
-        "tier_label": "Lagging",
-        "tracking": "OK; raises frozen (Shopify UTM far below platform); C02 click-through only ~0.11x",
-        "roas_gap_pct": 24.6
+        "tier_label": "Lagging (credit-limited)",
+        "tracking": "OK per tracking_health 11/30 (tags firing; do not WARN on DORMANT read); CFO brief carries a WARN flag",
+        "roas_gap_pct": 4.7
       },
       "mmm_verdict": null
     },
@@ -403,7 +402,7 @@
         "mode:hold"
       ],
       "cautions": [
-        "tracking_health is 6 days old",
+        "tracking_health is 7 days old",
         "tracking WARN",
         "ROAS from daily_inputs.platform_roas, not the channel daily file"
       ],
@@ -423,7 +422,7 @@
       "last_measured_day": null,
       "last_change": null,
       "grok": {
-        "as_of": "2026-11-23",
+        "as_of": "2026-11-30",
         "roas_7d": null,
         "spend_7d": 0.0,
         "tier": "Closed",
@@ -443,7 +442,7 @@
         "mode:hold"
       ],
       "cautions": [
-        "tracking_health is 6 days old"
+        "tracking_health is 7 days old"
       ],
       "spend_7d": 0.0,
       "spend_days_measured": 7,
@@ -464,11 +463,11 @@
         "action": "kill_under_1x"
       },
       "grok": {
-        "as_of": "2026-11-23",
+        "as_of": "2026-11-30",
         "roas_7d": null,
         "spend_7d": 0.0,
         "tier": "Paused",
-        "tier_label": "Paused (since 10/31)",
+        "tier_label": "Paused (since 10/30)",
         "tracking": null
       },
       "mmm_verdict": null
@@ -484,7 +483,7 @@
         "mode:hold"
       ],
       "cautions": [
-        "tracking_health is 6 days old"
+        "tracking_health is 7 days old"
       ],
       "spend_7d": 0.0,
       "spend_days_measured": 7,
@@ -505,7 +504,7 @@
         "action": "kill_under_1x"
       },
       "grok": {
-        "as_of": "2026-11-23",
+        "as_of": "2026-11-30",
         "roas_7d": null,
         "spend_7d": 0.0,
         "tier": "Paused",
@@ -525,7 +524,7 @@
         "mode:hold"
       ],
       "cautions": [
-        "tracking_health is 6 days old",
+        "tracking_health is 7 days old",
         "tracking WARN"
       ],
       "spend_7d": 0.0,
@@ -547,11 +546,11 @@
         "action": "pause"
       },
       "grok": {
-        "as_of": "2026-11-23",
+        "as_of": "2026-11-30",
         "roas_7d": null,
         "spend_7d": 0.0,
         "tier": "Paused",
-        "tier_label": "Paused (since 11/4)",
+        "tier_label": "Paused since 11/4",
         "tracking": null
       },
       "mmm_verdict": null
@@ -581,7 +580,7 @@
       "last_measured_day": null,
       "last_change": null,
       "grok": {
-        "as_of": "2026-11-23",
+        "as_of": "2026-11-30",
         "roas_7d": null,
         "spend_7d": 0.0,
         "tier": "Not live",
@@ -626,10 +625,10 @@
       "severity": "high",
       "channel": null,
       "owner": "Jarvis (daily)",
-      "title": "ads_throttle/tracking_health.json is 6 days old",
+      "title": "ads_throttle/tracking_health.json is 7 days old",
       "detail": "Last written 2026-11-24T08:31:53-05:00; expected at most 2 days old (Jarvis (daily)). Hold - tracking down only fires from this file, so a stale OK can let a broken pixel be scaled.",
       "first_seen": "2026-11-27",
-      "age_days": 3,
+      "age_days": 4,
       "ack": {
         "status": "done",
         "note": "tracking_health.json refreshed 11/23 from the 8:35 AM ET checkout-signals run (as_of 2026-11-23T08:35:37-05:00).",
@@ -641,14 +640,14 @@
       "severity": "high",
       "channel": "applovin",
       "owner": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
-      "title": "AppLovin: CFO reads 2.32x, Grok reads 3.63x \u2014 the rule lands in different bands",
-      "detail": "CFO 7d platform ROAS 2.32x (channel daily file, 2026-11-23..2026-11-29) says hold; Grok ranking 2026-11-23 says 3.63x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
+      "title": "AppLovin: CFO reads 2.32x, Grok reads 4.11x \u2014 the rule lands in different bands",
+      "detail": "CFO 7d platform ROAS 2.32x (channel daily file, 2026-11-23..2026-11-29) says hold; Grok ranking 2026-11-30 says 4.11x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
       "first_seen": "2026-11-29",
-      "age_days": 1,
+      "age_days": 2,
       "evidence": {
         "cfo_roas_7d": 2.32,
-        "grok_roas_7d": 3.63,
-        "gap_pct": 36.1
+        "grok_roas_7d": 4.11,
+        "gap_pct": 43.6
       },
       "ack": {
         "status": "done",
@@ -661,14 +660,14 @@
       "severity": "high",
       "channel": "google",
       "owner": "Google \u00b7 Ads",
-      "title": "Google Ads: CFO reads 1.75x, Grok reads 6.89x \u2014 the rule lands in different bands",
-      "detail": "CFO 7d platform ROAS 1.75x (daily_inputs.platform_roas, 2026-11-23..2026-11-29) says cut; Grok ranking 2026-11-23 says 6.89x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
+      "title": "Google Ads: CFO reads 1.75x, Grok reads 8.59x \u2014 the rule lands in different bands",
+      "detail": "CFO 7d platform ROAS 1.75x (daily_inputs.platform_roas, 2026-11-23..2026-11-29) says cut; Grok ranking 2026-11-30 says 8.59x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
       "first_seen": "2026-11-09",
-      "age_days": 21,
+      "age_days": 22,
       "evidence": {
         "cfo_roas_7d": 1.75,
-        "grok_roas_7d": 6.89,
-        "gap_pct": 74.6
+        "grok_roas_7d": 8.59,
+        "gap_pct": 79.6
       },
       "ack": {
         "status": "done",
@@ -684,7 +683,7 @@
       "title": "8 winning Meta creative(s) not yet on any other channel",
       "detail": "\"best tumbler for gifting- Copy\" (3.52x on $2,718), \"David's email - New Drop | BFCMR SA03\" (3.91x on $2,546), \"New Sales Ad | BFCMR SA01\" (4.14x on $1,916), \"PENDING PERMISSIONS | T2#2 | @coldestsami08 | 7548496099791670559 | moms-school-runs | copy-proven\" (3.76x on $1,753), \"EV#2 - 16 - Copy\" (3.44x on $980). Rebuild each for the channels in `not_on` (the landing page and Meta ad id are in creatives.winners) and add one entry per launch to ads_throttle/creative_ports.json; a creative that does not fit a channel gets status \"rejected\" with a one-line note.",
       "first_seen": "2026-11-12",
-      "age_days": 18,
+      "age_days": 19,
       "evidence": {
         "creative_ids": [
           "21f428981646c9d1bdcc84f6dbb987c6",
@@ -708,10 +707,10 @@
       "severity": "medium",
       "channel": null,
       "owner": "CFO creative routine",
-      "title": "ads_throttle/creative_winners.json is 21 days old",
+      "title": "ads_throttle/creative_winners.json is 22 days old",
       "detail": "Last Adnova snapshot 2026-11-10T00:07:07.178Z. The daily creative routine (ops/creative/ROUTINE.md) did not run or could not push.",
       "first_seen": "2026-11-12",
-      "age_days": 18,
+      "age_days": 19,
       "ack": {
         "status": "working",
         "note": "Owner CFO creative routine; flagged for Builder, not routable from Jarvis.",
@@ -723,20 +722,20 @@
       "severity": "medium",
       "channel": null,
       "owner": "mmm-refit.yml (weekly)",
-      "title": "ads_throttle/mmm_recommendation.json is 26 days old",
+      "title": "ads_throttle/mmm_recommendation.json is 27 days old",
       "detail": "Last written 2026-11-04T16:05:21Z; expected at most 8 days old (mmm-refit.yml (weekly)). The dashboard is showing old data from it.",
       "first_seen": "2026-11-13",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "id": "file.shopify_attribution.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO box ShopifyQL sync (daily)",
-      "title": "shopify_attribution_daily.json is 31 days old",
+      "title": "shopify_attribution_daily.json is 32 days old",
       "detail": "Last written 2026-10-30; expected at most 2 days old (CFO box ShopifyQL sync (daily)). The dashboard is showing old data from it.",
       "first_seen": "2026-11-09",
-      "age_days": 21,
+      "age_days": 22,
       "ack": {
         "status": "working",
         "note": "Owner is CFO box ShopifyQL sync; not routable from Jarvis today, flagged for Builder fix.",
@@ -751,27 +750,27 @@
       "title": "Grok asked: Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta ca",
       "detail": "Asked 2026-11-14 by International Meta Bot. Answer it in ads_throttle/cfo_answers.json (and build the block with the new-brief-field skill if it should be read every morning).",
       "first_seen": "2026-11-15",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "id": "growth.inventory.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-      "title": "growth/shopify_inventory.json is 20 days old",
+      "title": "growth/shopify_inventory.json is 21 days old",
       "detail": "Run the Shopify inventory pull and ingest it with cfo_backend/growth_feeds.py.",
       "first_seen": "2026-11-14",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "id": "growth.new_customers.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-      "title": "growth/shopify_customers_daily.json is 20 days old",
+      "title": "growth/shopify_customers_daily.json is 21 days old",
       "detail": "Run the Shopify pull for new vs returning customers and ingest it with cfo_backend/growth_feeds.py.",
       "first_seen": "2026-11-13",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "id": "tracking.new_customer_utm_coverage",
@@ -781,7 +780,7 @@
       "title": "Only 49.5% of new-customer orders carry a UTM",
       "detail": "New-customer CAC per channel is withheld until coverage reaches 80%. Check that every paid channel's ads carry utm_source and utm_medium.",
       "first_seen": "2026-11-11",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "id": "history.backfill",
@@ -791,7 +790,7 @@
       "title": "Media-mix model has 34 of 180 usable days",
       "detail": "Without a backfill it is ready about 2027-03-28. Backfill per-channel spend back to 2026-05-07 (ops/growth/ROUTINE.md, History backfill).",
       "first_seen": "2026-11-11",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "id": "inventory.low_cover",
@@ -801,7 +800,7 @@
       "title": "1 selling product(s) under 21 days of stock: COLDEST 36oz Limitless Ultra v8",
       "detail": "Information, not a block (David 11/12: ads on a sold-out product are fine while they convert). Watch conversion on ads that land on these. Shopify-reported units; the warehouse count is not in this feed.",
       "first_seen": "2026-11-11",
-      "age_days": 19,
+      "age_days": 20,
       "evidence": {
         "products": [
           "COLDEST 36oz Limitless Ultra v8"
@@ -1522,7 +1521,7 @@
     "file": "ads_throttle/creative_winners.json",
     "as_of": "2026-11-09",
     "snapshot_at": "2026-11-10T00:07:07.178Z",
-    "age_days": 21,
+    "age_days": 22,
     "source": "Adnova insights by creative (Meta, last 7 days, platform-reported, 7-day click / 1-day view)",
     "rule": {
       "min_roas": 2.8,
