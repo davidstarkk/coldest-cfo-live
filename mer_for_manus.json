@@ -1,15 +1,15 @@
 {
   "as_of": "2026-12-01",
-  "computed_at": "2026-12-02T14:29:49.487788+00:00",
-  "github_sha": "b150c994524eadb1630cf6d4da33fdafeb37ee09",
-  "publish_run_id": "46903167260",
+  "computed_at": "2026-12-03T13:31:29.804664+00:00",
+  "github_sha": "eda3792f0da2e92f7d1ac92d59da78a51e8398c0",
+  "publish_run_id": null,
   "source": "daily_inputs",
   "db": "private_finance_data/data.db",
   "mer_7d_pooled": 1.8679,
   "mer_30d_pooled": 2.0153,
   "mer_target": 3.24,
   "mer_breakeven": null,
-  "status": "CURRENT_DAILY_INPUTS",
+  "status": "PARTIAL_DAILY_INPUTS",
   "delta_dod": -0.0238,
   "delta_wow": -0.6154,
   "rev_7d": 723443.61,
@@ -82,9 +82,9 @@
   "budget_recommendation": {
     "action": "MAINTAIN",
     "magnitude": "small",
-    "reason": "Rebuilt from daily_inputs through 2026-12-01. Closed reports_30days.json froze at 2026-09-27; do not scale from this feed until a closed 7-day window exists."
+    "reason": "Rebuilt from daily_inputs through 2026-12-01. Closed reports_30days.json froze at 2026-09-27; do not scale from this feed until a closed 7-day window exists. Missing finalized daily_inputs: none."
   },
-  "data_ready": true,
+  "data_ready": false,
   "missing_report_dates": [],
   "incomplete_fields": [
     {
@@ -30018,7 +30018,7 @@
           },
           {
             "id": "",
-            "name": "New Ad style - Ridg Style",
+            "name": "Coldest_ROAS",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -30028,7 +30028,7 @@
           },
           {
             "id": "",
-            "name": "Coldest_ROAS",
+            "name": "New Ad style - Ridg Style",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -30259,6 +30259,62 @@
       }
     },
     "2026-12-02": {
+      "applovin": {
+        "spend": 442.65,
+        "clicks": 266,
+        "conversions": 68,
+        "revenue": 4557.8,
+        "impressions": 3766,
+        "roas": 10.3,
+        "source": "AppLovin Reporting API (platform-reported, click)",
+        "live": true,
+        "spend_d2c": 442.65,
+        "spend_amazon": 0.0,
+        "destination": "d2c",
+        "complete": true,
+        "revenue_known": true,
+        "platform_revenue": 4557.8,
+        "platform_revenue_0d": 1737.81,
+        "platform_roas": 10.3,
+        "revenue_basis": "platform_reported (AppLovin chka_usd_7d, attribution_mode=click)",
+        "campaigns": [
+          {
+            "id": "",
+            "name": "Coldest_ROAS_Q4_2026",
+            "destination": "d2c",
+            "spend": 442.65,
+            "clicks": 266,
+            "conversions": 68,
+            "revenue": 4557.8,
+            "impressions": 3766
+          },
+          {
+            "id": "",
+            "name": "Coldest_ROAS",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "",
+            "name": "New Ad style - Ridg Style",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          }
+        ],
+        "display_state": "spend",
+        "display_amount": 442.65,
+        "last_confirmed_date": "2026-12-02",
+        "last_confirmed_amount": 442.65,
+        "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)"
+      },
       "bing_ads": {
         "spend": null,
         "clicks": null,
@@ -42616,12 +42672,12 @@
           "measured_spend": null
         },
         "applovin": {
-          "display_state": "pending_backfill",
-          "display_amount": null,
-          "last_confirmed_date": "2026-12-01",
-          "last_confirmed_amount": 2020.02,
+          "display_state": "spend",
+          "display_amount": 442.65,
+          "last_confirmed_date": "2026-12-02",
+          "last_confirmed_amount": 442.65,
           "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)",
-          "measured_spend": null
+          "measured_spend": 442.65
         },
         "x": {
           "display_state": "pending_backfill",
@@ -55247,7 +55303,7 @@
           },
           {
             "id": "",
-            "name": "New Ad style - Ridg Style",
+            "name": "Coldest_ROAS",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -55257,7 +55313,51 @@
           },
           {
             "id": "",
+            "name": "New Ad style - Ridg Style",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          }
+        ]
+      },
+      "2026-12-02": {
+        "spend": 442.65,
+        "spend_d2c": 442.65,
+        "spend_amazon": 0,
+        "clicks": 266,
+        "conversions": 68,
+        "revenue": 4557.8,
+        "impressions": 3766,
+        "roas": 10.3,
+        "destination": "d2c",
+        "live": true,
+        "campaigns": [
+          {
+            "id": "",
+            "name": "Coldest_ROAS_Q4_2026",
+            "destination": "d2c",
+            "spend": 442.65,
+            "clicks": 266,
+            "conversions": 68,
+            "revenue": 4557.8,
+            "impressions": 3766
+          },
+          {
+            "id": "",
             "name": "Coldest_ROAS",
+            "destination": "d2c",
+            "spend": 0.0,
+            "clicks": 0,
+            "conversions": 0,
+            "revenue": 0.0,
+            "impressions": 0
+          },
+          {
+            "id": "",
+            "name": "New Ad style - Ridg Style",
             "destination": "d2c",
             "spend": 0.0,
             "clicks": 0,
@@ -55849,71 +55949,71 @@
     "orchestrator": "Jarvis",
     "source": "daily_inputs + ads_throttle/settings.json + ads_throttle/changes.json + ads_throttle/tracking_health.json + ads_throttle/rankings.json + shopify_attribution_daily.json",
     "tracking_health": {
-      "as_of": "2026-11-24T08:31:53-05:00",
+      "as_of": "2026-12-02T08:45:32-05:00",
       "channels": {
         "meta": {
           "status": "OK",
-          "last_checkout_event": "2026-11-24 (47 InitiateCheckout so far today)",
-          "last_purchase_event": "2026-11-24 (42 purchases so far today)",
-          "purchases_24h": 447,
-          "purchases_7d_avg": 397.7,
-          "notes": "11/23: 447 purchases, 390 checkouts on $20,394.65 spend, above the 11/16-11/22 avg (397.7, which includes the 11/19 spike of 1,093); Shopify 570 was up 8.8% vs its 7d avg, so this is not a tracking WARN. Platform-reported account insights act_24723036. Daily purchases 11/16-11/24: 221/212/234/1093/343/246/435/447/42; checkouts 224/259/254/772/329/272/386/390/47; spend $11,345.61/$10,181.80/$10,640.59/$30,600.32/$21,794.10/$12,446.50/$16,915.81/$20,394.65/$2,640.59. 11/22 complete-day revisions vs the 11/23 read: spend $16,830.14\u2192$16,915.81, checkouts 380\u2192386 (purchases stayed 435). 11/21 spend $12,446.49\u2192$12,446.50 and checkouts 270\u2192272 (purchases stayed 246). Other prior-day checkout fills: 11/20 324\u2192329, 11/19 763\u2192772, 11/18 252\u2192254. Events flowing today (42 purchases / 47 checkouts / $2,640.59 so far). Dataset quality: Purchase EMQ 9.2, CAPI coverage 99.2% (real_time; CAPI was 98.8% on 11/23); InitiateCheckout EMQ 8.5, CAPI 95.0% (hourly; CAPI was 94.1% on 11/23). Pixel 562761383897004 last_fired_time field read 11/23 6:59:59 PM ET (may lag, same pattern as prior days); insights confirm live 11/24 activity. No duplicate event-name groups. purchases_7d_avg is the 11/16-11/22 mean (221/212/234/1093/343/246/435)."
+          "last_checkout_event": "2026-12-02 (50 InitiateCheckout so far today)",
+          "last_purchase_event": "2026-12-02 (36 purchases so far today)",
+          "purchases_24h": 911,
+          "purchases_7d_avg": 1086.6,
+          "notes": "12/1: 911 purchases, 893 checkouts on $33,359.76 spend, vs the 11/24-11/30 avg (1,086.6, which includes the 11/26-11/27 Thanksgiving/Black Friday spike of 1,084/1,645 and Cyber Monday 1,615). 911 is down 16.2% vs that avg, in line with Shopify 12/1 (1,183, down 15.6% vs its 7d avg), so this is post-Cyber Monday demand, not a tracking WARN. Platform-reported account insights act_24723036. Daily purchases 11/24-12/02: 544/461/1084/1645/1204/1053/1615/911/36; checkouts (omni_initiated_checkout) 476/529/1118/1742/1231/1184/1586/893/50; spend $22,505.03/$21,676.18/$30,170.29/$60,151.94/$49,150.58/$41,872.42/$54,720.70/$33,359.76/$3,411.19. 11/30 complete-day revisions vs the 12/1 read: spend $54,416.37\u2192$54,720.70, checkouts 1,509\u21921,586 (purchases stayed 1,615). 11/29 spend $41,871.22\u2192$41,872.42, checkouts 1,160\u21921,184 (purchases stayed 1,053). 11/28 checkouts 1,215\u21921,231 (purchases stayed 1,204). 11/27 checkouts 1,718\u21921,742 (purchases stayed 1,645). 11/26 checkouts 1,111\u21921,118 (purchases stayed 1,084). 11/25 checkouts 522\u2192529 (purchases stayed 461). Events flowing today (36 purchases / 50 checkouts / $3,411.19 so far). Dataset quality: Purchase EMQ 9.2, event coverage 98.8% (hourly); InitiateCheckout EMQ 8.8, event coverage 97.3% (hourly). Pixel 562761383897004 last_fired_time field read 12/1 6:59:59 PM ET (may lag, same pattern as prior days); insights confirm live 12/2 activity. purchases_7d_avg is the 11/24-11/30 mean (544/461/1084/1645/1204/1053/1615)."
         },
         "google": {
           "status": "OK",
-          "last_checkout_event": "2026-11-23 (138 Shopping App begin checkout, conversion date; may still grow)",
-          "last_purchase_event": "2026-11-23 (216 Shopping App purchases, conversion date; may still grow)",
-          "purchases_24h": 216,
-          "purchases_7d_avg": 244.6,
-          "notes": "Conversion-date rule (all_conversions_by_conversion_date from customer 5108535701). Shopping App Purchase 11/21 176 (47.2% of 373), 11/22 235 (42.3% of 556); Elevar server-side 11/21 130 (34.9%), 11/22 216 (38.8%). Both pairs are at least a day old and above the 25%/20% WARN floors. Earlier completed days are also well above the floors: Shopping App 48.5%/52.0%/41.7%/49.6%/42.3% of Shopify on 11/16-11/20, Elevar 40.3%/38.1%/32.6%/40.2%/34.4%. 11/23 216 Shopping App (37.9% of 570) and 204 Elevar (35.8%) may still grow \u2014 do not WARN on a still-filling yesterday alone; both are already above the floors. Earlier days also filled vs the 11/23 read, as expected for conversion-date: 11/22 Shopping 194\u2192235 / Elevar 192\u2192216; 11/21 Shopping 160\u2192176 / Elevar 129\u2192130; 11/19 Shopping 658\u2192675 (Elevar stayed 547); 11/20 Shopping 208\u2192205 (Elevar stayed 167). Begin checkout 62/124/145/341/168/149/176/138/10 (11/16-11/24). 11/24 so far: 15 Shopping App purchases / 12.8 Elevar / 10.2 begin checkout \u2014 early, not judged. Google Shopping App Purchase, Purchase (elevar server-side), and Google Shopping App Begin Checkout all ENABLED and recording. Never report all_conversions totals as Google ROAS. purchases_7d_avg is the 11/16-11/22 mean of Shopping App (142/146/133/675/205/176/235)."
+          "last_checkout_event": "2026-12-01 (196 Shopping App begin checkout, conversion date; may still grow)",
+          "last_purchase_event": "2026-12-01 (461 Shopping App purchases, conversion date; may still grow)",
+          "purchases_24h": 461,
+          "purchases_7d_avg": 627.5,
+          "notes": "Conversion-date rule (all_conversions_by_conversion_date from customer 5108535701). Shopping App Purchase 11/29 578.92 (42.9% of 1,350), 11/30 864.91 (41.1% of 2,104); Elevar server-side 11/29 519.81 (38.5%), 11/30 823 (39.1%). Both pairs are at least a day old and above the 25%/20% WARN floors. Earlier completed days are also well above the floors: Shopping App 46.0%/51.2%/43.3%/48.8%/44.0% of Shopify on 11/24-11/28, Elevar 39.4%/40.6%/40.7%/39.1%/36.0%. 12/1 461 Shopping App (39.0% of 1,183) and 442 Elevar (37.4%) may still grow \u2014 do not WARN on a still-filling yesterday alone; both are already above the floors. Earlier days also filled vs the 12/1 read, as expected for conversion-date: 11/30 Shopping 701\u2192864.91 / Elevar 738\u2192823 / begin checkout 408\u2192514; 11/29 Shopping 530\u2192578.92 / Elevar 510\u2192519.81 / begin checkout 292\u2192323; 11/28 Shopping 664\u2192674 / Elevar stayed 552 / begin checkout 290\u2192291; 11/27 Shopping 1004\u21921060 / Elevar stayed 848 / begin checkout 594\u2192611. Begin checkout 211/222/338/611/291/323/514/196/12 (11/24-12/02). 12/2 so far: 10 Shopping App purchases / 8 Elevar / 12 begin checkout \u2014 early, not judged. Google Shopping App Purchase (primary, ENABLED), Purchase (elevar server-side, ENABLED), and Google Shopping App Begin Checkout (ENABLED) all recording. Never report all_conversions totals as Google ROAS. purchases_7d_avg is the 11/24-11/30 mean of Shopping App (308/306/601/1060/674/578.92/864.91)."
         },
         "bing": {
           "status": "OK",
           "last_checkout_event": null,
-          "last_purchase_event": "2026-11-23 (5 conv $644.51; 0 conv so far today on $17.01 spend)",
-          "purchases_24h": 5,
-          "purchases_7d_avg": 8.0,
-          "notes": "11/23: 5 conv / $644.51 revenue on $153.80 spend (Brand Search 4 / $132.46 spend and the Brand+PMax conversion split is Brand 4 conv, PMax 1 conv on $21.34; NB Exact $0.00). 5 vs 11/16-11/22 avg 8.0 is not a tracking drop. Shopify 11/23 bing referring_channel is 4 orders / $596.29, close to the platform 5 / $644.51 \u2014 not a double count (GTM tag 250 still paused). Daily conv 11/16-11/24: 12/9/4/18/2/6/5/5/0. 11/22 stayed 5 / $361.60 on $98.90. Goal 'Grok Bot | Purchase (UET event, revenue)' Active, RecordingConversions on tag 134596770 (tag tracking_status Active); legacy ATC/Begin Checkout goals paused. ShopifyImport UET 211021853 remains Inactive and is not used. No begin-checkout goal. 11/24 so far: $17.01 spend (Brand $16.74 / 0 conv, PMax $0.27 / 0 conv) \u2014 early, not judged as a full day. Tag is Active and RecordingConversions. purchases_7d_avg is the 11/16-11/22 mean (12/9/4/18/2/6/5)."
+          "last_purchase_event": "not re-read this run (Pipeboard Microsoft Ads monthly 12-account cap now blocks account 141681759 until 2026-12-17); last full read 12/1 8:34 AM ET: 30 conv on 11/30, 1 conv already on 12/1 morning",
+          "purchases_24h": null,
+          "purchases_7d_avg": 18.1,
+          "notes": "Not re-read this run because the Pipeboard monthly 12-account cap now blocks Microsoft Ads account 141681759 (The Coldest Water) until 2026-12-17 \u2014 a tooling gap that began after the successful 12/1 8:34 AM ET read, not evidence of a UET outage, so status stays OK and is not newly alerted. Last full read 12/1: 11/30 30 conv / $2,392.48 revenue on $359.40 spend; goal 'Grok Bot | Purchase (UET event, revenue)' Active, RecordingConversions on tag 134596770 (tracking_status Active); ShopifyImport UET Inactive and unused; no begin-checkout goal. Daily conv from that 12/1 read 11/24-11/30: 8/7/17/21/20/24/30. purchases_7d_avg 18.1 is that stale 11/24-11/30 mean, and purchases_24h is null because 12/1 platform conversions were not re-read after that morning snapshot (1 conv / $14.67 spend so far at 8:34 AM ET). Shopify 12/1 referring_channel still shows 6 bing orders / $542.43 (16 / $1,316.26 on 11/30; 9 / $708.46 on 11/29; 0 so far 12/2) \u2014 website orders are still landing. GTM tag 250 remains paused in live v14, so this is not a return of the old double-count. Re-pick Pipeboard ad-account slots (or wait until 12/17) to restore the daily UET check."
         },
         "reddit": {
           "status": "WARN",
           "last_checkout_event": "n/a (Reddit has no standard checkout event)",
-          "last_purchase_event": "2026-11-09 ET (6 view purchases, unchanged vs the 11/23 read)",
+          "last_purchase_event": "2026-11-09 ET (key_conversion_total_count 6, unchanged vs the 12/1 read)",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "WARN unchanged (do not re-alert). t2_u2crtzyo. ET-bounded report (2026-11-09T05:00:00Z to 2026-11-25T05:00:00Z, America/New_York). David closed the Reddit ad channel indefinitely on 11/9 at 10:46 AM ET (retry ~May 2027). No report rows for 11/10-11/24 (dark, $0). 11/9 spent $48.99 that morning (32 clicks, 0 click + 6 view purchases / 14 purchase items) \u2014 spend and purchases unchanged from the 11/23 read. Pixel t2_u2crtzyo still listed. Zero purchases at zero spend is expected now that the channel is closed. WARN carried for known under-count risk (Shopify Reddit app fires to retired pixel a2, CAPI token 403 on t2; owner reddit bot) until that cleanup is verified, even while dark. a2_j3pu0ku22iae retired, not judged. Shopify 11/23 and 11/22 referring_channel: 0 reddit orders. purchases_7d_avg is 11/16-11/22 (all 0)."
+          "notes": "WARN unchanged (do not re-alert). t2_u2crtzyo. ET-bounded report (2026-11-09T05:00:00Z to 2026-12-03T05:00:00Z, America/New_York). David closed the Reddit ad channel indefinitely on 11/9 at 10:46 AM ET (retry ~May 2027). No report rows for 11/10-12/2 (dark, $0). 11/9 spent $48.99 that morning (32 clicks, key_conversion_total_count 6) \u2014 spend and purchases unchanged from the 12/1 read. Pixel t2_u2crtzyo still listed. Zero purchases at zero spend is expected now that the channel is closed. WARN carried for known under-count risk (Shopify Reddit app fires to retired pixel a2, CAPI token 403 on t2; owner reddit bot) until that cleanup is verified, even while dark. a2_j3pu0ku22iae retired, not judged. Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 reddit orders. purchases_7d_avg is 11/24-11/30 (all 0)."
         },
         "snapchat": {
           "status": "OK",
-          "last_checkout_event": "2026-11-24 ET (15 attributed START_CHECKOUT so far today; 63 on 11/23, 81 on 11/22)",
-          "last_purchase_event": "2026-11-24 ET (17 attributed purchases so far today; 72 on 11/23)",
-          "purchases_24h": 72,
-          "purchases_7d_avg": 76.4,
-          "notes": "7-day swipe / 1-day view on the two ACTIVE WEB_CONVERSION campaigns (Meta Winners 17ba5e2d + Hoodies b4333284). 11/23: 72 attributed purchases (Meta Winners 54 / Hoodies 18) and 63 start-checkout on $940.71 spend, near the 11/16-11/22 avg (76.4); 72 does not exceed 570 Shopify orders, and the dip vs avg is not a tracking WARN. Daily attributed purchases 11/16-11/24: 48/42/44/190/73/47/91/72/17; start-checkout 36/35/38/133/51/60/81/63/15; spend $724.80/$724.80/$748.65/$748.80/$783.51/$783.98/$784.00/$940.71/$155.14. purchases_7d_avg is the 11/16-11/22 mean (48/42/44/190/73/47/91). 11/22 complete day stayed 91 purchases; start-checkout filled 80\u219281. Other 2 accounts (DAVE RIBIERO LLC Self Service ea27a52a and Android In-App Promotions cae95517) $0 spend 11/16-11/24 (campaigns paused / none). Coldest Snap Pixel 8cf7328d ACTIVE; raw pixel purchases remain well above attributed (browser+server before dedup; not judged vs Shopify). Events flowing today (17 purchases / 15 checkouts / $155.14 so far). Shopify 11/23 referring_channel: 1 snapchat order / $30.23; 11/22: 0."
+          "last_checkout_event": "2026-12-02 ET (12 attributed START_CHECKOUT so far today; 176 on 12/1, 328 on 11/30)",
+          "last_purchase_event": "2026-12-02 ET (22 attributed purchases so far today; 218 on 12/1, 399 on 11/30)",
+          "purchases_24h": 218,
+          "purchases_7d_avg": 227.1,
+          "notes": "7-day swipe / 1-day view on the two ACTIVE WEB_CONVERSION campaigns (Meta Winners 17ba5e2d-8cd3-426b-94b6-fa634db9f6e3 + Hoodies b4333284-5130-4c67-afe9-8e052aef839b; both status ACTIVE / delivery VALID on account 65349ac1-2c7c-416e-9414-80b41cca9ac1). 12/1: 218 attributed purchases (Meta Winners 163 / Hoodies 55) and 176 start-checkout on $1,328.56 spend, vs the 11/24-11/30 avg (227.1, which includes the 11/26-11/27 spike of 218/351 and Cyber Monday 399). 218 is not a >50% drop (down 4.0%, in line with Shopify's 15.6% post-Cyber Monday dip) and does not exceed 1,183 Shopify orders. Daily attributed purchases 11/24-12/02: 77/91/218/351/204/250/399/218/22; start-checkout 76/83/206/323/189/229/328/176/12; spend $940.60/$939.25/$1,530.79/$1,865.14/$1,863.96/$1,866.18/$2,227.77/$1,328.56/$320.22. purchases_7d_avg is the 11/24-11/30 mean (77/91/218/351/204/250/399). 11/30 filled vs the 12/1 read: purchases 398\u2192399 (Hoodies 97\u219298), start-checkout 300\u2192328. 11/29 start-checkout filled 222\u2192229 (purchases stayed 250). 11/28 start-checkout filled 186\u2192189 (purchases stayed 204). Pixels 'The Coldest Water Self Service Pixel' and 'Coldest Snap Pixel' both ACTIVE. Never WARN Snap on raw pixel count vs Shopify; these are attributed/deduplicated campaign purchases. 12/2 so far: 22 purchases / 12 start-checkout / $320.22 \u2014 early, not judged as a full day. Shopify 12/1 referring_channel: 1 snapchat order / $83.98 (1 / $54.74 on 11/29; 1 / $49.93 so far 12/2; 0 on 11/30)."
         },
         "chatgpt": {
           "status": "OK",
-          "last_checkout_event": "not readable (API returns only last 15 min of events)",
-          "last_purchase_event": "none in 11/16-11/24 conversion-time window (0 click-through and 0 view-through)",
+          "last_checkout_event": "not re-read this run (Pipeboard OpenAI Ads monthly 12-account cap blocks until 2026-12-17); last full read 11/24",
+          "last_purchase_event": "not re-read this run (Pipeboard OpenAI Ads monthly 12-account cap blocks until 2026-12-17); last full read 11/24 (no conversions in the 11/16-11/24 conversion-time window)",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "Read 11/24: 0 conversions by conversion date 11/16-11/24 (conversion_time basis). All 10 campaigns paused (dark; reboot eligible 11/24, still paused as of this read). Account adacct_6a1b1659000481908159c4d783e1deec review approved. Conversion source 'Coldest Pixel' present. Not spending, so no tracking judgment. Shopify 11/23 referring_channel: 0 chatgpt orders; 11/22: 1 / $93.23."
+          "notes": "Not re-read this run because the Pipeboard monthly 12-account cap continues to block OpenAI Ads insights tools until 2026-12-17. Last full read was 11/24 (no conversions in the 11/16-11/24 conversion-time window; the conversion source / pixel was present on that last full read). Not spending, so no tracking judgment. Shopify 12/1 and 12/2-so-far referring_channel: 0 chatgpt orders; 11/30: 2 / $158.15 (not ad-spend evidence); 11/29: 0; 11/28: 1 / $95.37."
         },
         "pinterest": {
           "status": "OK",
           "last_checkout_event": "tag + Conversions API both present in 14d EQS (overall_status GOOD on TAG, FAIR on CONVERSIONS_API; checkout/initiate_checkout still populated)",
-          "last_purchase_event": "no new ad-attributed purchases (all campaigns paused); tag 2613877824208 last fired 11/24 8:28 AM ET (site-wide)",
+          "last_purchase_event": "no new ad-attributed purchases (all campaigns paused); tag 2613877824208 last fired 12/2 8:40 AM ET (site-wide)",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "All 8 campaigns PAUSED (7 PAUSED, 1 PAUSED/COMPLETED; confirmed 11/24). Dark since 10/30, reboot eligible 11/24, still paused. Tag 2613877824208 ACTIVE + CAPI still receiving site-wide checkout/initiate_checkout (14d EQS GOOD on TAG, FAIR on CONVERSIONS_API; last_fired_time_ms 1795526907884 = 11/24 8:28:27 AM ET). No spend, no new ad-attributed events to judge. Remaining quality gap from prior reads: click ID (epik) coverage still a known gap; AEM off. Owner: Pinterest Ads bot. Shopify 11/23 and 11/22 referring_channel: 0 pinterest orders."
+          "notes": "All 8 campaigns confirmed paused or completed (7 PAUSED, 1 COMPLETED) on 12/2. Dark since 10/30, reboot eligible 11/24, still paused. Tag 2613877824208 ACTIVE + CAPI still receiving site-wide checkout/initiate_checkout (14d EQS GOOD on TAG, FAIR on CONVERSIONS_API; last_fired_time_ms 1796218816914 = 12/2 8:40:16 AM ET). No spend, no new ad-attributed events to judge. Remaining quality gap from prior reads: click ID (epik) coverage still a known gap; AEM off. Owner: Pinterest Ads bot. Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 pinterest orders."
         },
         "tiktok": {
           "status": "OK",
-          "last_checkout_event": "2026-11-24 (27 initiate_checkout so far today; 330 on 11/23; checkout metric still reads 0 on all days)",
-          "last_purchase_event": "2026-11-24 (3 complete_payment so far today; 186 on 11/23; real_time_conversion already 51 today / 214 on 11/23)",
-          "purchases_24h": 186,
-          "purchases_7d_avg": 156.7,
-          "notes": "Advertiser 7376735830968287249, pixel CT0EA0JC77UB52N3D6VG (activity_status ACTIVE). Integrated BASIC advertiser-day report: conversion equals complete_payment on every day in this window. complete_payment 11/16-11/24: 129/46/210/305/120/96/191/186/3 on spend $3,224.10/$849.41/$1,356.82/$1,580.12/$1,490.49/$1,817.15/$1,934.54/$3,626.22/$1,112.22. 11/23 complete_payment 186 vs 11/16-11/22 avg 156.7 is not a tracking drop (spend also rose vs the prior weekdays). 11/22 filled vs the 11/23 read: 164\u2192191 (real_time stayed 231); also 11/21 91\u219296, 11/20 106\u2192120, 11/19 300\u2192305, 11/18 208\u2192210, 11/17 44\u219246. The generic checkout metric still reads 0 on all days, but INITIATE_ORDER/initiate_checkout is firing (222/77/347/522/271/217/322/330/27 on 11/16-11/24). TikTok 10/29 dip item already closed 11/4. Shopify 11/23 referring_channel: 4 tiktok / $415.51; 11/22: 3 / $297.06. 11/24 so far: 3 complete_payment / 27 initiate_checkout on $1,112.22 (real_time_conversion already 51) \u2014 early, not judged as a full day."
+          "last_checkout_event": "not re-read this run (TikTok for Business connector needsAuth); last full read 11/27 8:42 AM ET: 39 initiate_checkout already that morning, 715 on 11/26",
+          "last_purchase_event": "not re-read this run (TikTok for Business connector needsAuth); last full read 11/27 8:42 AM ET: 14 complete_payment already that morning, 312 on 11/26",
+          "purchases_24h": null,
+          "purchases_7d_avg": 216.7,
+          "notes": "Advertiser 7376735830968287249, pixel CT0EA0JC77UB52N3D6VG were last confirmed ACTIVE on the 11/27 8:42 AM ET read. This is the fifth consecutive run that could not re-pull the integrated advertiser-day report because the TikTok for Business connector is signed out (needsAuth; the provider ended the connection on its own schedule). That is a tooling gap, not evidence of a pixel outage, so status stays OK and is not newly alerted. Last confirmed complete_payment 11/19-11/27 (partial 11/27): 309/135/109/210/281/223/250/312/14 on spend $1,580.12/$1,490.49/$1,817.15/$1,934.54/$3,626.22/$5,124.55/$5,099.28/$8,287.15/$769.50; initiate_checkout 525/307/255/391/544/449/502/715/39. purchases_7d_avg 216.7 is the stale 11/19-11/25 mean from that last full read, not a fresh 11/24-11/30 figure. Shopify 12/1 referring_channel still shows 7 tiktok orders / $386.76 (2 / $61.75 on 11/30; 5 / $469.06 on 11/29; 7 / $439.53 on 11/28; 0 so far 12/2) \u2014 some website orders are still landing, but CT0E purchase counts for 11/27-12/1 were not verified. TikTok 10/29 dip item already closed 11/4. purchases_24h is null because 12/1 complete_payment was not re-read. Reconnect the TikTok for Business connector to restore the daily pixel check."
         },
         "taboola": {
           "status": "WARN",
@@ -55921,20 +56021,20 @@
           "last_purchase_event": "none since launch",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "WARN carried (first flagged 11/5): $506.68 spent 11/3-11/4 (11/3 $150.27, 11/4 $356.41) with 0 platform purchases, 0 taboola Shopify orders. No new taboola-bot report was readable this run (other-agent transcript is not open here); Shopify 11/23 and 11/22 referring_channel: 0 taboola orders. Dark since 11/4, reboot eligible 11/29 with postmortem c97c9211. Not worse, no new spend evidence, so not re-alerted; purchase tracking must be verified before any relaunch. Elevar 213 not checked (no read-only Elevar access here)."
+          "notes": "WARN carried (first flagged 11/5): $506.68 spent 11/3-11/4 (11/3 $150.27, 11/4 $356.41) with 0 platform purchases, 0 taboola Shopify orders. No new taboola-bot report was readable this run (other-agent transcript is not open here; last local heartbeat /workspace/ops/heartbeats/taboola.jsonl ended 11/11 when the paused-watch routine was ended, with campaigns 50792636/50792651/50792652 still PAUSED and 0 conversions). Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 taboola orders. Dark since 11/4; reboot eligible 11/29 with postmortem c97c9211, but no new spend or purchase evidence today, so not re-alerted. Purchase tracking must be verified before any relaunch. Elevar 213 not checked (no read-only Elevar access here)."
         },
         "x": {
-          "status": "WARN",
-          "last_checkout_event": "Begin Checkout tag 14yy8z DORMANT; last_tracked 2026-11-21 10:19 AM ET (2026-11-21T15:19:18Z) on every list/get read this morning",
-          "last_purchase_event": "Purchase tag 14yxvf TRACKING, last_tracked 2026-11-24 8:14 AM ET (2026-11-24T13:14:53Z); 21 attributed purchases on 11/23 ($793.58 spend), 0 so far today",
-          "purchases_24h": 21,
-          "purchases_7d_avg": 4.3,
-          "notes": "NEW WARN. Begin Checkout 14yy8z (website_tag rifyu) is DORMANT on every read this morning (list, get, and a second list/get), with last_tracked stuck at 2026-11-21T15:19:18Z (11/21 10:19 AM ET). Unlike 11/22-11/23, there was no TRACKING flicker with a later last-fire this morning. X spent $793.58 on 11/23 and $198.48 so far today with the checkout tag dark. This is the same X-side tag that flickered on 11/7, 11/10, 11/11, 11/21 and 11/22; purchase tracking itself is healthy, so this is WARN not DOWN. Purchase 14yxvf TRACKING (last fire 11/24 8:14 AM ET); typed ATC 14zy3w TRACKING (last fire 11/24 8:29 AM ET); Page View 14yxzx and View Item 14yy8y also TRACKING this morning. Old custom ATC 14yxzi still DORMANT (last fire 11/5 12:14 PM ET). 11/23 attributed purchases 21 vs 11/16-11/22 avg 4.3, and Shopify 11/23 had 11 x referring_channel orders / $1,239.44 (6 / $371.13 on 11/22). 11/23 spend $793.58 across all 3 campaigns (pkcye $377.87 / 18 purch, pkcwu $341.27 / 3 purch, pkcyg $74.44 / 0 purch), 1,526 custom-tag events (mix of custom tags, not a checkout count; checkouts_initiated still null because the checkout tag is custom). Daily attributed purchases 11/16-11/24: 1/0/0/2/11/9/7/21/0; purchases_7d_avg is the 11/16-11/22 mean (4.3). 11/24 so far: $198.48 spend (pkcye $105.07, pkcwu $84.17, pkcyg $9.24), 0 attributed purchases, 345 custom events \u2014 early, not judged; the purchase tag has already fired this morning. All 3 campaigns are ACTIVE/RUNNING/servable. Live since 11/4 night; first week ended ~11/11. Owner: x.com ads to investigate the checkout tag; Elevar for the open checkout CAPI ingestion path."
+          "status": "OK",
+          "last_checkout_event": "Begin Checkout tag 14yy8z DORMANT on first list (last_tracked 2026-11-11 6:55 PM ET / 2026-11-11T23:55:54Z), DORMANT on first get (same 11/11 last_tracked), still DORMANT on list+get re-reads a few minutes later, and on a third list+get pass ~5 minutes after the first read last_tracked rolled further back to 2026-08-12 10:15 PM ET / 2026-08-12T02:15:34Z; do not WARN on DORMANT or a last_tracked rollback alone",
+          "last_purchase_event": "Purchase tag 14yxvf TRACKING, last_tracked 2026-12-02 8:35 AM ET (2026-12-02T13:35:14Z, stable across list and gets); 20 attributed purchases on 11/30 ($154.57 spend), 4 on 12/1 after the 8:19 AM ET pause ($0 billed spend), 0 so far today",
+          "purchases_24h": 4,
+          "purchases_7d_avg": 20.3,
+          "notes": "Do not WARN on a DORMANT status read alone or a last_tracked rollback (11/24 rule). Begin Checkout 14yy8z (website_tag rifyu) was DORMANT on the first list, the first get, and later list+get re-reads, with last_tracked first reading 11/11 6:55 PM ET then rolling back to 8/11 10:15 PM ET \u2014 the known flaky status API, not a sister-tag outage. Sister tags are TRACKING and firing this morning across all reads: Purchase 14yxvf (last 8:35 AM ET, stable), typed ATC 14zy3w (last advanced 8:44 AM ET), Page View 14yxzx (last advanced 8:45 AM ET), View Item 14yy8y (last advanced 8:45 AM ET). Old custom ATC 14yxzi still DORMANT (last fire 11/5 12:14 PM ET). 12/1 attributed purchases 4 vs 11/24-11/30 avg 20.3 is a >50% drop, but billed spend was $0.00 after all 3 campaigns (pkcwu Drive-Thru, pkcye Limitless, pkcyg Hoodies) stayed PAUSED (updated_at 2026-12-01T13:19:45Z, reasons_not_servable PAUSED_BY_ADVERTISER) \u2014 a delivery pause, not a tag outage. The 4 purchases are residual click/view-window attributions; website tags kept TRACKING after the pause. 11/30 attributed purchases 20 vs 20.3 avg, not a >50% drop. Shopify 12/1 had 0 x referring_channel orders (2 / $202.99 on 11/30; 5 / $376.43 on 11/29; 0 so far 12/2). Custom-tag events 610 on 11/30 and 39 on 12/1 (mix of custom tags, not a checkout count; checkouts_initiated still null because the checkout tag is custom). Daily attributed purchases 11/24-12/02: 6/14/11/36/25/30/20/4/0; spend $750.20/$600.44/$1,340.43/$1,606.06/$1,603.71/$1,493.82/$154.57/$0.00/$0.00; custom events 1522/1006/1614/1278/1378/1517/610/39/2. 11/30 stayed 20 purchases / 608\u2192610 custom events / $154.57 (credit cap had bound ~11:59 PM ET 11/29). Live since 11/4 night; first week ended ~11/11. purchases_7d_avg is the 11/24-11/30 mean (6/14/11/36/25/30/20)."
         }
       },
       "file_status": "ok",
       "source": "ads_throttle/tracking_health.json",
-      "shopify_orders_yesterday": 570
+      "shopify_orders_yesterday": 1183
     },
     "rankings": {
       "date": "2026-11-30",
@@ -56452,11 +56552,11 @@
         "tracking_status": "OK",
         "tracking": {
           "status": "OK",
-          "last_checkout_event": "2026-11-24 (47 InitiateCheckout so far today)",
-          "last_purchase_event": "2026-11-24 (42 purchases so far today)",
-          "purchases_24h": 447,
-          "purchases_7d_avg": 397.7,
-          "notes": "11/23: 447 purchases, 390 checkouts on $20,394.65 spend, above the 11/16-11/22 avg (397.7, which includes the 11/19 spike of 1,093); Shopify 570 was up 8.8% vs its 7d avg, so this is not a tracking WARN. Platform-reported account insights act_24723036. Daily purchases 11/16-11/24: 221/212/234/1093/343/246/435/447/42; checkouts 224/259/254/772/329/272/386/390/47; spend $11,345.61/$10,181.80/$10,640.59/$30,600.32/$21,794.10/$12,446.50/$16,915.81/$20,394.65/$2,640.59. 11/22 complete-day revisions vs the 11/23 read: spend $16,830.14\u2192$16,915.81, checkouts 380\u2192386 (purchases stayed 435). 11/21 spend $12,446.49\u2192$12,446.50 and checkouts 270\u2192272 (purchases stayed 246). Other prior-day checkout fills: 11/20 324\u2192329, 11/19 763\u2192772, 11/18 252\u2192254. Events flowing today (42 purchases / 47 checkouts / $2,640.59 so far). Dataset quality: Purchase EMQ 9.2, CAPI coverage 99.2% (real_time; CAPI was 98.8% on 11/23); InitiateCheckout EMQ 8.5, CAPI 95.0% (hourly; CAPI was 94.1% on 11/23). Pixel 562761383897004 last_fired_time field read 11/23 6:59:59 PM ET (may lag, same pattern as prior days); insights confirm live 11/24 activity. No duplicate event-name groups. purchases_7d_avg is the 11/16-11/22 mean (221/212/234/1093/343/246/435)."
+          "last_checkout_event": "2026-12-02 (50 InitiateCheckout so far today)",
+          "last_purchase_event": "2026-12-02 (36 purchases so far today)",
+          "purchases_24h": 911,
+          "purchases_7d_avg": 1086.6,
+          "notes": "12/1: 911 purchases, 893 checkouts on $33,359.76 spend, vs the 11/24-11/30 avg (1,086.6, which includes the 11/26-11/27 Thanksgiving/Black Friday spike of 1,084/1,645 and Cyber Monday 1,615). 911 is down 16.2% vs that avg, in line with Shopify 12/1 (1,183, down 15.6% vs its 7d avg), so this is post-Cyber Monday demand, not a tracking WARN. Platform-reported account insights act_24723036. Daily purchases 11/24-12/02: 544/461/1084/1645/1204/1053/1615/911/36; checkouts (omni_initiated_checkout) 476/529/1118/1742/1231/1184/1586/893/50; spend $22,505.03/$21,676.18/$30,170.29/$60,151.94/$49,150.58/$41,872.42/$54,720.70/$33,359.76/$3,411.19. 11/30 complete-day revisions vs the 12/1 read: spend $54,416.37\u2192$54,720.70, checkouts 1,509\u21921,586 (purchases stayed 1,615). 11/29 spend $41,871.22\u2192$41,872.42, checkouts 1,160\u21921,184 (purchases stayed 1,053). 11/28 checkouts 1,215\u21921,231 (purchases stayed 1,204). 11/27 checkouts 1,718\u21921,742 (purchases stayed 1,645). 11/26 checkouts 1,111\u21921,118 (purchases stayed 1,084). 11/25 checkouts 522\u2192529 (purchases stayed 461). Events flowing today (36 purchases / 50 checkouts / $3,411.19 so far). Dataset quality: Purchase EMQ 9.2, event coverage 98.8% (hourly); InitiateCheckout EMQ 8.8, event coverage 97.3% (hourly). Pixel 562761383897004 last_fired_time field read 12/1 6:59:59 PM ET (may lag, same pattern as prior days); insights confirm live 12/2 activity. purchases_7d_avg is the 11/24-11/30 mean (544/461/1084/1645/1204/1053/1615)."
         },
         "rule_status": "Frozen - view only",
         "last_change_date": "2026-11-16",
@@ -56575,11 +56675,11 @@
         "tracking_status": "OK",
         "tracking": {
           "status": "OK",
-          "last_checkout_event": "2026-11-23 (138 Shopping App begin checkout, conversion date; may still grow)",
-          "last_purchase_event": "2026-11-23 (216 Shopping App purchases, conversion date; may still grow)",
-          "purchases_24h": 216,
-          "purchases_7d_avg": 244.6,
-          "notes": "Conversion-date rule (all_conversions_by_conversion_date from customer 5108535701). Shopping App Purchase 11/21 176 (47.2% of 373), 11/22 235 (42.3% of 556); Elevar server-side 11/21 130 (34.9%), 11/22 216 (38.8%). Both pairs are at least a day old and above the 25%/20% WARN floors. Earlier completed days are also well above the floors: Shopping App 48.5%/52.0%/41.7%/49.6%/42.3% of Shopify on 11/16-11/20, Elevar 40.3%/38.1%/32.6%/40.2%/34.4%. 11/23 216 Shopping App (37.9% of 570) and 204 Elevar (35.8%) may still grow \u2014 do not WARN on a still-filling yesterday alone; both are already above the floors. Earlier days also filled vs the 11/23 read, as expected for conversion-date: 11/22 Shopping 194\u2192235 / Elevar 192\u2192216; 11/21 Shopping 160\u2192176 / Elevar 129\u2192130; 11/19 Shopping 658\u2192675 (Elevar stayed 547); 11/20 Shopping 208\u2192205 (Elevar stayed 167). Begin checkout 62/124/145/341/168/149/176/138/10 (11/16-11/24). 11/24 so far: 15 Shopping App purchases / 12.8 Elevar / 10.2 begin checkout \u2014 early, not judged. Google Shopping App Purchase, Purchase (elevar server-side), and Google Shopping App Begin Checkout all ENABLED and recording. Never report all_conversions totals as Google ROAS. purchases_7d_avg is the 11/16-11/22 mean of Shopping App (142/146/133/675/205/176/235)."
+          "last_checkout_event": "2026-12-01 (196 Shopping App begin checkout, conversion date; may still grow)",
+          "last_purchase_event": "2026-12-01 (461 Shopping App purchases, conversion date; may still grow)",
+          "purchases_24h": 461,
+          "purchases_7d_avg": 627.5,
+          "notes": "Conversion-date rule (all_conversions_by_conversion_date from customer 5108535701). Shopping App Purchase 11/29 578.92 (42.9% of 1,350), 11/30 864.91 (41.1% of 2,104); Elevar server-side 11/29 519.81 (38.5%), 11/30 823 (39.1%). Both pairs are at least a day old and above the 25%/20% WARN floors. Earlier completed days are also well above the floors: Shopping App 46.0%/51.2%/43.3%/48.8%/44.0% of Shopify on 11/24-11/28, Elevar 39.4%/40.6%/40.7%/39.1%/36.0%. 12/1 461 Shopping App (39.0% of 1,183) and 442 Elevar (37.4%) may still grow \u2014 do not WARN on a still-filling yesterday alone; both are already above the floors. Earlier days also filled vs the 12/1 read, as expected for conversion-date: 11/30 Shopping 701\u2192864.91 / Elevar 738\u2192823 / begin checkout 408\u2192514; 11/29 Shopping 530\u2192578.92 / Elevar 510\u2192519.81 / begin checkout 292\u2192323; 11/28 Shopping 664\u2192674 / Elevar stayed 552 / begin checkout 290\u2192291; 11/27 Shopping 1004\u21921060 / Elevar stayed 848 / begin checkout 594\u2192611. Begin checkout 211/222/338/611/291/323/514/196/12 (11/24-12/02). 12/2 so far: 10 Shopping App purchases / 8 Elevar / 12 begin checkout \u2014 early, not judged. Google Shopping App Purchase (primary, ENABLED), Purchase (elevar server-side, ENABLED), and Google Shopping App Begin Checkout (ENABLED) all recording. Never report all_conversions totals as Google ROAS. purchases_7d_avg is the 11/24-11/30 mean of Shopping App (308/306/601/1060/674/578.92/864.91)."
         },
         "rule_status": "Not enough data",
         "last_change_date": "2026-11-16",
@@ -56701,10 +56801,10 @@
         "tracking": {
           "status": "OK",
           "last_checkout_event": null,
-          "last_purchase_event": "2026-11-23 (5 conv $644.51; 0 conv so far today on $17.01 spend)",
-          "purchases_24h": 5,
-          "purchases_7d_avg": 8.0,
-          "notes": "11/23: 5 conv / $644.51 revenue on $153.80 spend (Brand Search 4 / $132.46 spend and the Brand+PMax conversion split is Brand 4 conv, PMax 1 conv on $21.34; NB Exact $0.00). 5 vs 11/16-11/22 avg 8.0 is not a tracking drop. Shopify 11/23 bing referring_channel is 4 orders / $596.29, close to the platform 5 / $644.51 \u2014 not a double count (GTM tag 250 still paused). Daily conv 11/16-11/24: 12/9/4/18/2/6/5/5/0. 11/22 stayed 5 / $361.60 on $98.90. Goal 'Grok Bot | Purchase (UET event, revenue)' Active, RecordingConversions on tag 134596770 (tag tracking_status Active); legacy ATC/Begin Checkout goals paused. ShopifyImport UET 211021853 remains Inactive and is not used. No begin-checkout goal. 11/24 so far: $17.01 spend (Brand $16.74 / 0 conv, PMax $0.27 / 0 conv) \u2014 early, not judged as a full day. Tag is Active and RecordingConversions. purchases_7d_avg is the 11/16-11/22 mean (12/9/4/18/2/6/5)."
+          "last_purchase_event": "not re-read this run (Pipeboard Microsoft Ads monthly 12-account cap now blocks account 141681759 until 2026-12-17); last full read 12/1 8:34 AM ET: 30 conv on 11/30, 1 conv already on 12/1 morning",
+          "purchases_24h": null,
+          "purchases_7d_avg": 18.1,
+          "notes": "Not re-read this run because the Pipeboard monthly 12-account cap now blocks Microsoft Ads account 141681759 (The Coldest Water) until 2026-12-17 \u2014 a tooling gap that began after the successful 12/1 8:34 AM ET read, not evidence of a UET outage, so status stays OK and is not newly alerted. Last full read 12/1: 11/30 30 conv / $2,392.48 revenue on $359.40 spend; goal 'Grok Bot | Purchase (UET event, revenue)' Active, RecordingConversions on tag 134596770 (tracking_status Active); ShopifyImport UET Inactive and unused; no begin-checkout goal. Daily conv from that 12/1 read 11/24-11/30: 8/7/17/21/20/24/30. purchases_7d_avg 18.1 is that stale 11/24-11/30 mean, and purchases_24h is null because 12/1 platform conversions were not re-read after that morning snapshot (1 conv / $14.67 spend so far at 8:34 AM ET). Shopify 12/1 referring_channel still shows 6 bing orders / $542.43 (16 / $1,316.26 on 11/30; 9 / $708.46 on 11/29; 0 so far 12/2) \u2014 website orders are still landing. GTM tag 250 remains paused in live v14, so this is not a return of the old double-count. Re-pick Pipeboard ad-account slots (or wait until 12/17) to restore the daily UET check."
         },
         "rule_status": "Not enough data",
         "last_change_date": "2026-11-24",
@@ -56824,10 +56924,10 @@
         "tracking": {
           "status": "WARN",
           "last_checkout_event": "n/a (Reddit has no standard checkout event)",
-          "last_purchase_event": "2026-11-09 ET (6 view purchases, unchanged vs the 11/23 read)",
+          "last_purchase_event": "2026-11-09 ET (key_conversion_total_count 6, unchanged vs the 12/1 read)",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "WARN unchanged (do not re-alert). t2_u2crtzyo. ET-bounded report (2026-11-09T05:00:00Z to 2026-11-25T05:00:00Z, America/New_York). David closed the Reddit ad channel indefinitely on 11/9 at 10:46 AM ET (retry ~May 2027). No report rows for 11/10-11/24 (dark, $0). 11/9 spent $48.99 that morning (32 clicks, 0 click + 6 view purchases / 14 purchase items) \u2014 spend and purchases unchanged from the 11/23 read. Pixel t2_u2crtzyo still listed. Zero purchases at zero spend is expected now that the channel is closed. WARN carried for known under-count risk (Shopify Reddit app fires to retired pixel a2, CAPI token 403 on t2; owner reddit bot) until that cleanup is verified, even while dark. a2_j3pu0ku22iae retired, not judged. Shopify 11/23 and 11/22 referring_channel: 0 reddit orders. purchases_7d_avg is 11/16-11/22 (all 0)."
+          "notes": "WARN unchanged (do not re-alert). t2_u2crtzyo. ET-bounded report (2026-11-09T05:00:00Z to 2026-12-03T05:00:00Z, America/New_York). David closed the Reddit ad channel indefinitely on 11/9 at 10:46 AM ET (retry ~May 2027). No report rows for 11/10-12/2 (dark, $0). 11/9 spent $48.99 that morning (32 clicks, key_conversion_total_count 6) \u2014 spend and purchases unchanged from the 12/1 read. Pixel t2_u2crtzyo still listed. Zero purchases at zero spend is expected now that the channel is closed. WARN carried for known under-count risk (Shopify Reddit app fires to retired pixel a2, CAPI token 403 on t2; owner reddit bot) until that cleanup is verified, even while dark. a2_j3pu0ku22iae retired, not judged. Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 reddit orders. purchases_7d_avg is 11/24-11/30 (all 0)."
         },
         "rule_status": "Hold",
         "last_change_date": null,
@@ -56946,11 +57046,11 @@
         "tracking_status": "OK",
         "tracking": {
           "status": "OK",
-          "last_checkout_event": "2026-11-24 ET (15 attributed START_CHECKOUT so far today; 63 on 11/23, 81 on 11/22)",
-          "last_purchase_event": "2026-11-24 ET (17 attributed purchases so far today; 72 on 11/23)",
-          "purchases_24h": 72,
-          "purchases_7d_avg": 76.4,
-          "notes": "7-day swipe / 1-day view on the two ACTIVE WEB_CONVERSION campaigns (Meta Winners 17ba5e2d + Hoodies b4333284). 11/23: 72 attributed purchases (Meta Winners 54 / Hoodies 18) and 63 start-checkout on $940.71 spend, near the 11/16-11/22 avg (76.4); 72 does not exceed 570 Shopify orders, and the dip vs avg is not a tracking WARN. Daily attributed purchases 11/16-11/24: 48/42/44/190/73/47/91/72/17; start-checkout 36/35/38/133/51/60/81/63/15; spend $724.80/$724.80/$748.65/$748.80/$783.51/$783.98/$784.00/$940.71/$155.14. purchases_7d_avg is the 11/16-11/22 mean (48/42/44/190/73/47/91). 11/22 complete day stayed 91 purchases; start-checkout filled 80\u219281. Other 2 accounts (DAVE RIBIERO LLC Self Service ea27a52a and Android In-App Promotions cae95517) $0 spend 11/16-11/24 (campaigns paused / none). Coldest Snap Pixel 8cf7328d ACTIVE; raw pixel purchases remain well above attributed (browser+server before dedup; not judged vs Shopify). Events flowing today (17 purchases / 15 checkouts / $155.14 so far). Shopify 11/23 referring_channel: 1 snapchat order / $30.23; 11/22: 0."
+          "last_checkout_event": "2026-12-02 ET (12 attributed START_CHECKOUT so far today; 176 on 12/1, 328 on 11/30)",
+          "last_purchase_event": "2026-12-02 ET (22 attributed purchases so far today; 218 on 12/1, 399 on 11/30)",
+          "purchases_24h": 218,
+          "purchases_7d_avg": 227.1,
+          "notes": "7-day swipe / 1-day view on the two ACTIVE WEB_CONVERSION campaigns (Meta Winners 17ba5e2d-8cd3-426b-94b6-fa634db9f6e3 + Hoodies b4333284-5130-4c67-afe9-8e052aef839b; both status ACTIVE / delivery VALID on account 65349ac1-2c7c-416e-9414-80b41cca9ac1). 12/1: 218 attributed purchases (Meta Winners 163 / Hoodies 55) and 176 start-checkout on $1,328.56 spend, vs the 11/24-11/30 avg (227.1, which includes the 11/26-11/27 spike of 218/351 and Cyber Monday 399). 218 is not a >50% drop (down 4.0%, in line with Shopify's 15.6% post-Cyber Monday dip) and does not exceed 1,183 Shopify orders. Daily attributed purchases 11/24-12/02: 77/91/218/351/204/250/399/218/22; start-checkout 76/83/206/323/189/229/328/176/12; spend $940.60/$939.25/$1,530.79/$1,865.14/$1,863.96/$1,866.18/$2,227.77/$1,328.56/$320.22. purchases_7d_avg is the 11/24-11/30 mean (77/91/218/351/204/250/399). 11/30 filled vs the 12/1 read: purchases 398\u2192399 (Hoodies 97\u219298), start-checkout 300\u2192328. 11/29 start-checkout filled 222\u2192229 (purchases stayed 250). 11/28 start-checkout filled 186\u2192189 (purchases stayed 204). Pixels 'The Coldest Water Self Service Pixel' and 'Coldest Snap Pixel' both ACTIVE. Never WARN Snap on raw pixel count vs Shopify; these are attributed/deduplicated campaign purchases. 12/2 so far: 22 purchases / 12 start-checkout / $320.22 \u2014 early, not judged as a full day. Shopify 12/1 referring_channel: 1 snapchat order / $83.98 (1 / $54.74 on 11/29; 1 / $49.93 so far 12/2; 0 on 11/30)."
         },
         "rule_status": "Scale +20%",
         "last_change_date": "2026-11-23",
@@ -57069,11 +57169,11 @@
         "tracking_status": "OK",
         "tracking": {
           "status": "OK",
-          "last_checkout_event": "not readable (API returns only last 15 min of events)",
-          "last_purchase_event": "none in 11/16-11/24 conversion-time window (0 click-through and 0 view-through)",
+          "last_checkout_event": "not re-read this run (Pipeboard OpenAI Ads monthly 12-account cap blocks until 2026-12-17); last full read 11/24",
+          "last_purchase_event": "not re-read this run (Pipeboard OpenAI Ads monthly 12-account cap blocks until 2026-12-17); last full read 11/24 (no conversions in the 11/16-11/24 conversion-time window)",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "Read 11/24: 0 conversions by conversion date 11/16-11/24 (conversion_time basis). All 10 campaigns paused (dark; reboot eligible 11/24, still paused as of this read). Account adacct_6a1b1659000481908159c4d783e1deec review approved. Conversion source 'Coldest Pixel' present. Not spending, so no tracking judgment. Shopify 11/23 referring_channel: 0 chatgpt orders; 11/22: 1 / $93.23."
+          "notes": "Not re-read this run because the Pipeboard monthly 12-account cap continues to block OpenAI Ads insights tools until 2026-12-17. Last full read was 11/24 (no conversions in the 11/16-11/24 conversion-time window; the conversion source / pixel was present on that last full read). Not spending, so no tracking judgment. Shopify 12/1 and 12/2-so-far referring_channel: 0 chatgpt orders; 11/30: 2 / $158.15 (not ad-spend evidence); 11/29: 0; 11/28: 1 / $95.37."
         },
         "rule_status": "Hold",
         "last_change_date": "2026-10-30",
@@ -57192,11 +57292,11 @@
         "tracking_status": "OK",
         "tracking": {
           "status": "OK",
-          "last_checkout_event": "2026-11-24 (27 initiate_checkout so far today; 330 on 11/23; checkout metric still reads 0 on all days)",
-          "last_purchase_event": "2026-11-24 (3 complete_payment so far today; 186 on 11/23; real_time_conversion already 51 today / 214 on 11/23)",
-          "purchases_24h": 186,
-          "purchases_7d_avg": 156.7,
-          "notes": "Advertiser 7376735830968287249, pixel CT0EA0JC77UB52N3D6VG (activity_status ACTIVE). Integrated BASIC advertiser-day report: conversion equals complete_payment on every day in this window. complete_payment 11/16-11/24: 129/46/210/305/120/96/191/186/3 on spend $3,224.10/$849.41/$1,356.82/$1,580.12/$1,490.49/$1,817.15/$1,934.54/$3,626.22/$1,112.22. 11/23 complete_payment 186 vs 11/16-11/22 avg 156.7 is not a tracking drop (spend also rose vs the prior weekdays). 11/22 filled vs the 11/23 read: 164\u2192191 (real_time stayed 231); also 11/21 91\u219296, 11/20 106\u2192120, 11/19 300\u2192305, 11/18 208\u2192210, 11/17 44\u219246. The generic checkout metric still reads 0 on all days, but INITIATE_ORDER/initiate_checkout is firing (222/77/347/522/271/217/322/330/27 on 11/16-11/24). TikTok 10/29 dip item already closed 11/4. Shopify 11/23 referring_channel: 4 tiktok / $415.51; 11/22: 3 / $297.06. 11/24 so far: 3 complete_payment / 27 initiate_checkout on $1,112.22 (real_time_conversion already 51) \u2014 early, not judged as a full day."
+          "last_checkout_event": "not re-read this run (TikTok for Business connector needsAuth); last full read 11/27 8:42 AM ET: 39 initiate_checkout already that morning, 715 on 11/26",
+          "last_purchase_event": "not re-read this run (TikTok for Business connector needsAuth); last full read 11/27 8:42 AM ET: 14 complete_payment already that morning, 312 on 11/26",
+          "purchases_24h": null,
+          "purchases_7d_avg": 216.7,
+          "notes": "Advertiser 7376735830968287249, pixel CT0EA0JC77UB52N3D6VG were last confirmed ACTIVE on the 11/27 8:42 AM ET read. This is the fifth consecutive run that could not re-pull the integrated advertiser-day report because the TikTok for Business connector is signed out (needsAuth; the provider ended the connection on its own schedule). That is a tooling gap, not evidence of a pixel outage, so status stays OK and is not newly alerted. Last confirmed complete_payment 11/19-11/27 (partial 11/27): 309/135/109/210/281/223/250/312/14 on spend $1,580.12/$1,490.49/$1,817.15/$1,934.54/$3,626.22/$5,124.55/$5,099.28/$8,287.15/$769.50; initiate_checkout 525/307/255/391/544/449/502/715/39. purchases_7d_avg 216.7 is the stale 11/19-11/25 mean from that last full read, not a fresh 11/24-11/30 figure. Shopify 12/1 referring_channel still shows 7 tiktok orders / $386.76 (2 / $61.75 on 11/30; 5 / $469.06 on 11/29; 7 / $439.53 on 11/28; 0 so far 12/2) \u2014 some website orders are still landing, but CT0E purchase counts for 11/27-12/1 were not verified. TikTok 10/29 dip item already closed 11/4. purchases_24h is null because 12/1 complete_payment was not re-read. Reconnect the TikTok for Business connector to restore the daily pixel check."
         },
         "rule_status": "View only",
         "last_change_date": "2026-11-17",
@@ -57316,10 +57416,10 @@
         "tracking": {
           "status": "OK",
           "last_checkout_event": "tag + Conversions API both present in 14d EQS (overall_status GOOD on TAG, FAIR on CONVERSIONS_API; checkout/initiate_checkout still populated)",
-          "last_purchase_event": "no new ad-attributed purchases (all campaigns paused); tag 2613877824208 last fired 11/24 8:28 AM ET (site-wide)",
+          "last_purchase_event": "no new ad-attributed purchases (all campaigns paused); tag 2613877824208 last fired 12/2 8:40 AM ET (site-wide)",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "All 8 campaigns PAUSED (7 PAUSED, 1 PAUSED/COMPLETED; confirmed 11/24). Dark since 10/30, reboot eligible 11/24, still paused. Tag 2613877824208 ACTIVE + CAPI still receiving site-wide checkout/initiate_checkout (14d EQS GOOD on TAG, FAIR on CONVERSIONS_API; last_fired_time_ms 1795526907884 = 11/24 8:28:27 AM ET). No spend, no new ad-attributed events to judge. Remaining quality gap from prior reads: click ID (epik) coverage still a known gap; AEM off. Owner: Pinterest Ads bot. Shopify 11/23 and 11/22 referring_channel: 0 pinterest orders."
+          "notes": "All 8 campaigns confirmed paused or completed (7 PAUSED, 1 COMPLETED) on 12/2. Dark since 10/30, reboot eligible 11/24, still paused. Tag 2613877824208 ACTIVE + CAPI still receiving site-wide checkout/initiate_checkout (14d EQS GOOD on TAG, FAIR on CONVERSIONS_API; last_fired_time_ms 1796218816914 = 12/2 8:40:16 AM ET). No spend, no new ad-attributed events to judge. Remaining quality gap from prior reads: click ID (epik) coverage still a known gap; AEM off. Owner: Pinterest Ads bot. Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 pinterest orders."
         },
         "rule_status": "Hold",
         "last_change_date": "2026-10-29",
@@ -57565,7 +57665,7 @@
           "last_purchase_event": "none since launch",
           "purchases_24h": 0,
           "purchases_7d_avg": 0,
-          "notes": "WARN carried (first flagged 11/5): $506.68 spent 11/3-11/4 (11/3 $150.27, 11/4 $356.41) with 0 platform purchases, 0 taboola Shopify orders. No new taboola-bot report was readable this run (other-agent transcript is not open here); Shopify 11/23 and 11/22 referring_channel: 0 taboola orders. Dark since 11/4, reboot eligible 11/29 with postmortem c97c9211. Not worse, no new spend evidence, so not re-alerted; purchase tracking must be verified before any relaunch. Elevar 213 not checked (no read-only Elevar access here)."
+          "notes": "WARN carried (first flagged 11/5): $506.68 spent 11/3-11/4 (11/3 $150.27, 11/4 $356.41) with 0 platform purchases, 0 taboola Shopify orders. No new taboola-bot report was readable this run (other-agent transcript is not open here; last local heartbeat /workspace/ops/heartbeats/taboola.jsonl ended 11/11 when the paused-watch routine was ended, with campaigns 50792636/50792651/50792652 still PAUSED and 0 conversions). Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 taboola orders. Dark since 11/4; reboot eligible 11/29 with postmortem c97c9211, but no new spend or purchase evidence today, so not re-alerted. Purchase tracking must be verified before any relaunch. Elevar 213 not checked (no read-only Elevar access here)."
         },
         "rule_status": "Hold",
         "last_change_date": "2026-11-04",
@@ -57916,14 +58016,14 @@
           "shopify": 6799.03,
           "amazon": 0.0
         },
-        "tracking_status": "WARN",
+        "tracking_status": "OK",
         "tracking": {
-          "status": "WARN",
-          "last_checkout_event": "Begin Checkout tag 14yy8z DORMANT; last_tracked 2026-11-21 10:19 AM ET (2026-11-21T15:19:18Z) on every list/get read this morning",
-          "last_purchase_event": "Purchase tag 14yxvf TRACKING, last_tracked 2026-11-24 8:14 AM ET (2026-11-24T13:14:53Z); 21 attributed purchases on 11/23 ($793.58 spend), 0 so far today",
-          "purchases_24h": 21,
-          "purchases_7d_avg": 4.3,
-          "notes": "NEW WARN. Begin Checkout 14yy8z (website_tag rifyu) is DORMANT on every read this morning (list, get, and a second list/get), with last_tracked stuck at 2026-11-21T15:19:18Z (11/21 10:19 AM ET). Unlike 11/22-11/23, there was no TRACKING flicker with a later last-fire this morning. X spent $793.58 on 11/23 and $198.48 so far today with the checkout tag dark. This is the same X-side tag that flickered on 11/7, 11/10, 11/11, 11/21 and 11/22; purchase tracking itself is healthy, so this is WARN not DOWN. Purchase 14yxvf TRACKING (last fire 11/24 8:14 AM ET); typed ATC 14zy3w TRACKING (last fire 11/24 8:29 AM ET); Page View 14yxzx and View Item 14yy8y also TRACKING this morning. Old custom ATC 14yxzi still DORMANT (last fire 11/5 12:14 PM ET). 11/23 attributed purchases 21 vs 11/16-11/22 avg 4.3, and Shopify 11/23 had 11 x referring_channel orders / $1,239.44 (6 / $371.13 on 11/22). 11/23 spend $793.58 across all 3 campaigns (pkcye $377.87 / 18 purch, pkcwu $341.27 / 3 purch, pkcyg $74.44 / 0 purch), 1,526 custom-tag events (mix of custom tags, not a checkout count; checkouts_initiated still null because the checkout tag is custom). Daily attributed purchases 11/16-11/24: 1/0/0/2/11/9/7/21/0; purchases_7d_avg is the 11/16-11/22 mean (4.3). 11/24 so far: $198.48 spend (pkcye $105.07, pkcwu $84.17, pkcyg $9.24), 0 attributed purchases, 345 custom events \u2014 early, not judged; the purchase tag has already fired this morning. All 3 campaigns are ACTIVE/RUNNING/servable. Live since 11/4 night; first week ended ~11/11. Owner: x.com ads to investigate the checkout tag; Elevar for the open checkout CAPI ingestion path."
+          "status": "OK",
+          "last_checkout_event": "Begin Checkout tag 14yy8z DORMANT on first list (last_tracked 2026-11-11 6:55 PM ET / 2026-11-11T23:55:54Z), DORMANT on first get (same 11/11 last_tracked), still DORMANT on list+get re-reads a few minutes later, and on a third list+get pass ~5 minutes after the first read last_tracked rolled further back to 2026-08-12 10:15 PM ET / 2026-08-12T02:15:34Z; do not WARN on DORMANT or a last_tracked rollback alone",
+          "last_purchase_event": "Purchase tag 14yxvf TRACKING, last_tracked 2026-12-02 8:35 AM ET (2026-12-02T13:35:14Z, stable across list and gets); 20 attributed purchases on 11/30 ($154.57 spend), 4 on 12/1 after the 8:19 AM ET pause ($0 billed spend), 0 so far today",
+          "purchases_24h": 4,
+          "purchases_7d_avg": 20.3,
+          "notes": "Do not WARN on a DORMANT status read alone or a last_tracked rollback (11/24 rule). Begin Checkout 14yy8z (website_tag rifyu) was DORMANT on the first list, the first get, and later list+get re-reads, with last_tracked first reading 11/11 6:55 PM ET then rolling back to 8/11 10:15 PM ET \u2014 the known flaky status API, not a sister-tag outage. Sister tags are TRACKING and firing this morning across all reads: Purchase 14yxvf (last 8:35 AM ET, stable), typed ATC 14zy3w (last advanced 8:44 AM ET), Page View 14yxzx (last advanced 8:45 AM ET), View Item 14yy8y (last advanced 8:45 AM ET). Old custom ATC 14yxzi still DORMANT (last fire 11/5 12:14 PM ET). 12/1 attributed purchases 4 vs 11/24-11/30 avg 20.3 is a >50% drop, but billed spend was $0.00 after all 3 campaigns (pkcwu Drive-Thru, pkcye Limitless, pkcyg Hoodies) stayed PAUSED (updated_at 2026-12-01T13:19:45Z, reasons_not_servable PAUSED_BY_ADVERTISER) \u2014 a delivery pause, not a tag outage. The 4 purchases are residual click/view-window attributions; website tags kept TRACKING after the pause. 11/30 attributed purchases 20 vs 20.3 avg, not a >50% drop. Shopify 12/1 had 0 x referring_channel orders (2 / $202.99 on 11/30; 5 / $376.43 on 11/29; 0 so far 12/2). Custom-tag events 610 on 11/30 and 39 on 12/1 (mix of custom tags, not a checkout count; checkouts_initiated still null because the checkout tag is custom). Daily attributed purchases 11/24-12/02: 6/14/11/36/25/30/20/4/0; spend $750.20/$600.44/$1,340.43/$1,606.06/$1,603.71/$1,493.82/$154.57/$0.00/$0.00; custom events 1522/1006/1614/1278/1378/1517/610/39/2. 11/30 stayed 20 purchases / 608\u2192610 custom events / $154.57 (credit cap had bound ~11:59 PM ET 11/29). Live since 11/4 night; first week ended ~11/11. purchases_7d_avg is the 11/24-11/30 mean (6/14/11/36/25/30/20)."
         },
         "rule_status": "Cut -20% + new strategy",
         "last_change_date": "2026-11-17",
@@ -65797,71 +65897,71 @@
     ]
   },
   "tracking_health": {
-    "as_of": "2026-11-24T08:31:53-05:00",
+    "as_of": "2026-12-02T08:45:32-05:00",
     "channels": {
       "meta": {
         "status": "OK",
-        "last_checkout_event": "2026-11-24 (47 InitiateCheckout so far today)",
-        "last_purchase_event": "2026-11-24 (42 purchases so far today)",
-        "purchases_24h": 447,
-        "purchases_7d_avg": 397.7,
-        "notes": "11/23: 447 purchases, 390 checkouts on $20,394.65 spend, above the 11/16-11/22 avg (397.7, which includes the 11/19 spike of 1,093); Shopify 570 was up 8.8% vs its 7d avg, so this is not a tracking WARN. Platform-reported account insights act_24723036. Daily purchases 11/16-11/24: 221/212/234/1093/343/246/435/447/42; checkouts 224/259/254/772/329/272/386/390/47; spend $11,345.61/$10,181.80/$10,640.59/$30,600.32/$21,794.10/$12,446.50/$16,915.81/$20,394.65/$2,640.59. 11/22 complete-day revisions vs the 11/23 read: spend $16,830.14\u2192$16,915.81, checkouts 380\u2192386 (purchases stayed 435). 11/21 spend $12,446.49\u2192$12,446.50 and checkouts 270\u2192272 (purchases stayed 246). Other prior-day checkout fills: 11/20 324\u2192329, 11/19 763\u2192772, 11/18 252\u2192254. Events flowing today (42 purchases / 47 checkouts / $2,640.59 so far). Dataset quality: Purchase EMQ 9.2, CAPI coverage 99.2% (real_time; CAPI was 98.8% on 11/23); InitiateCheckout EMQ 8.5, CAPI 95.0% (hourly; CAPI was 94.1% on 11/23). Pixel 562761383897004 last_fired_time field read 11/23 6:59:59 PM ET (may lag, same pattern as prior days); insights confirm live 11/24 activity. No duplicate event-name groups. purchases_7d_avg is the 11/16-11/22 mean (221/212/234/1093/343/246/435)."
+        "last_checkout_event": "2026-12-02 (50 InitiateCheckout so far today)",
+        "last_purchase_event": "2026-12-02 (36 purchases so far today)",
+        "purchases_24h": 911,
+        "purchases_7d_avg": 1086.6,
+        "notes": "12/1: 911 purchases, 893 checkouts on $33,359.76 spend, vs the 11/24-11/30 avg (1,086.6, which includes the 11/26-11/27 Thanksgiving/Black Friday spike of 1,084/1,645 and Cyber Monday 1,615). 911 is down 16.2% vs that avg, in line with Shopify 12/1 (1,183, down 15.6% vs its 7d avg), so this is post-Cyber Monday demand, not a tracking WARN. Platform-reported account insights act_24723036. Daily purchases 11/24-12/02: 544/461/1084/1645/1204/1053/1615/911/36; checkouts (omni_initiated_checkout) 476/529/1118/1742/1231/1184/1586/893/50; spend $22,505.03/$21,676.18/$30,170.29/$60,151.94/$49,150.58/$41,872.42/$54,720.70/$33,359.76/$3,411.19. 11/30 complete-day revisions vs the 12/1 read: spend $54,416.37\u2192$54,720.70, checkouts 1,509\u21921,586 (purchases stayed 1,615). 11/29 spend $41,871.22\u2192$41,872.42, checkouts 1,160\u21921,184 (purchases stayed 1,053). 11/28 checkouts 1,215\u21921,231 (purchases stayed 1,204). 11/27 checkouts 1,718\u21921,742 (purchases stayed 1,645). 11/26 checkouts 1,111\u21921,118 (purchases stayed 1,084). 11/25 checkouts 522\u2192529 (purchases stayed 461). Events flowing today (36 purchases / 50 checkouts / $3,411.19 so far). Dataset quality: Purchase EMQ 9.2, event coverage 98.8% (hourly); InitiateCheckout EMQ 8.8, event coverage 97.3% (hourly). Pixel 562761383897004 last_fired_time field read 12/1 6:59:59 PM ET (may lag, same pattern as prior days); insights confirm live 12/2 activity. purchases_7d_avg is the 11/24-11/30 mean (544/461/1084/1645/1204/1053/1615)."
       },
       "google": {
         "status": "OK",
-        "last_checkout_event": "2026-11-23 (138 Shopping App begin checkout, conversion date; may still grow)",
-        "last_purchase_event": "2026-11-23 (216 Shopping App purchases, conversion date; may still grow)",
-        "purchases_24h": 216,
-        "purchases_7d_avg": 244.6,
-        "notes": "Conversion-date rule (all_conversions_by_conversion_date from customer 5108535701). Shopping App Purchase 11/21 176 (47.2% of 373), 11/22 235 (42.3% of 556); Elevar server-side 11/21 130 (34.9%), 11/22 216 (38.8%). Both pairs are at least a day old and above the 25%/20% WARN floors. Earlier completed days are also well above the floors: Shopping App 48.5%/52.0%/41.7%/49.6%/42.3% of Shopify on 11/16-11/20, Elevar 40.3%/38.1%/32.6%/40.2%/34.4%. 11/23 216 Shopping App (37.9% of 570) and 204 Elevar (35.8%) may still grow \u2014 do not WARN on a still-filling yesterday alone; both are already above the floors. Earlier days also filled vs the 11/23 read, as expected for conversion-date: 11/22 Shopping 194\u2192235 / Elevar 192\u2192216; 11/21 Shopping 160\u2192176 / Elevar 129\u2192130; 11/19 Shopping 658\u2192675 (Elevar stayed 547); 11/20 Shopping 208\u2192205 (Elevar stayed 167). Begin checkout 62/124/145/341/168/149/176/138/10 (11/16-11/24). 11/24 so far: 15 Shopping App purchases / 12.8 Elevar / 10.2 begin checkout \u2014 early, not judged. Google Shopping App Purchase, Purchase (elevar server-side), and Google Shopping App Begin Checkout all ENABLED and recording. Never report all_conversions totals as Google ROAS. purchases_7d_avg is the 11/16-11/22 mean of Shopping App (142/146/133/675/205/176/235)."
+        "last_checkout_event": "2026-12-01 (196 Shopping App begin checkout, conversion date; may still grow)",
+        "last_purchase_event": "2026-12-01 (461 Shopping App purchases, conversion date; may still grow)",
+        "purchases_24h": 461,
+        "purchases_7d_avg": 627.5,
+        "notes": "Conversion-date rule (all_conversions_by_conversion_date from customer 5108535701). Shopping App Purchase 11/29 578.92 (42.9% of 1,350), 11/30 864.91 (41.1% of 2,104); Elevar server-side 11/29 519.81 (38.5%), 11/30 823 (39.1%). Both pairs are at least a day old and above the 25%/20% WARN floors. Earlier completed days are also well above the floors: Shopping App 46.0%/51.2%/43.3%/48.8%/44.0% of Shopify on 11/24-11/28, Elevar 39.4%/40.6%/40.7%/39.1%/36.0%. 12/1 461 Shopping App (39.0% of 1,183) and 442 Elevar (37.4%) may still grow \u2014 do not WARN on a still-filling yesterday alone; both are already above the floors. Earlier days also filled vs the 12/1 read, as expected for conversion-date: 11/30 Shopping 701\u2192864.91 / Elevar 738\u2192823 / begin checkout 408\u2192514; 11/29 Shopping 530\u2192578.92 / Elevar 510\u2192519.81 / begin checkout 292\u2192323; 11/28 Shopping 664\u2192674 / Elevar stayed 552 / begin checkout 290\u2192291; 11/27 Shopping 1004\u21921060 / Elevar stayed 848 / begin checkout 594\u2192611. Begin checkout 211/222/338/611/291/323/514/196/12 (11/24-12/02). 12/2 so far: 10 Shopping App purchases / 8 Elevar / 12 begin checkout \u2014 early, not judged. Google Shopping App Purchase (primary, ENABLED), Purchase (elevar server-side, ENABLED), and Google Shopping App Begin Checkout (ENABLED) all recording. Never report all_conversions totals as Google ROAS. purchases_7d_avg is the 11/24-11/30 mean of Shopping App (308/306/601/1060/674/578.92/864.91)."
       },
       "bing": {
         "status": "OK",
         "last_checkout_event": null,
-        "last_purchase_event": "2026-11-23 (5 conv $644.51; 0 conv so far today on $17.01 spend)",
-        "purchases_24h": 5,
-        "purchases_7d_avg": 8.0,
-        "notes": "11/23: 5 conv / $644.51 revenue on $153.80 spend (Brand Search 4 / $132.46 spend and the Brand+PMax conversion split is Brand 4 conv, PMax 1 conv on $21.34; NB Exact $0.00). 5 vs 11/16-11/22 avg 8.0 is not a tracking drop. Shopify 11/23 bing referring_channel is 4 orders / $596.29, close to the platform 5 / $644.51 \u2014 not a double count (GTM tag 250 still paused). Daily conv 11/16-11/24: 12/9/4/18/2/6/5/5/0. 11/22 stayed 5 / $361.60 on $98.90. Goal 'Grok Bot | Purchase (UET event, revenue)' Active, RecordingConversions on tag 134596770 (tag tracking_status Active); legacy ATC/Begin Checkout goals paused. ShopifyImport UET 211021853 remains Inactive and is not used. No begin-checkout goal. 11/24 so far: $17.01 spend (Brand $16.74 / 0 conv, PMax $0.27 / 0 conv) \u2014 early, not judged as a full day. Tag is Active and RecordingConversions. purchases_7d_avg is the 11/16-11/22 mean (12/9/4/18/2/6/5)."
+        "last_purchase_event": "not re-read this run (Pipeboard Microsoft Ads monthly 12-account cap now blocks account 141681759 until 2026-12-17); last full read 12/1 8:34 AM ET: 30 conv on 11/30, 1 conv already on 12/1 morning",
+        "purchases_24h": null,
+        "purchases_7d_avg": 18.1,
+        "notes": "Not re-read this run because the Pipeboard monthly 12-account cap now blocks Microsoft Ads account 141681759 (The Coldest Water) until 2026-12-17 \u2014 a tooling gap that began after the successful 12/1 8:34 AM ET read, not evidence of a UET outage, so status stays OK and is not newly alerted. Last full read 12/1: 11/30 30 conv / $2,392.48 revenue on $359.40 spend; goal 'Grok Bot | Purchase (UET event, revenue)' Active, RecordingConversions on tag 134596770 (tracking_status Active); ShopifyImport UET Inactive and unused; no begin-checkout goal. Daily conv from that 12/1 read 11/24-11/30: 8/7/17/21/20/24/30. purchases_7d_avg 18.1 is that stale 11/24-11/30 mean, and purchases_24h is null because 12/1 platform conversions were not re-read after that morning snapshot (1 conv / $14.67 spend so far at 8:34 AM ET). Shopify 12/1 referring_channel still shows 6 bing orders / $542.43 (16 / $1,316.26 on 11/30; 9 / $708.46 on 11/29; 0 so far 12/2) \u2014 website orders are still landing. GTM tag 250 remains paused in live v14, so this is not a return of the old double-count. Re-pick Pipeboard ad-account slots (or wait until 12/17) to restore the daily UET check."
       },
       "reddit": {
         "status": "WARN",
         "last_checkout_event": "n/a (Reddit has no standard checkout event)",
-        "last_purchase_event": "2026-11-09 ET (6 view purchases, unchanged vs the 11/23 read)",
+        "last_purchase_event": "2026-11-09 ET (key_conversion_total_count 6, unchanged vs the 12/1 read)",
         "purchases_24h": 0,
         "purchases_7d_avg": 0,
-        "notes": "WARN unchanged (do not re-alert). t2_u2crtzyo. ET-bounded report (2026-11-09T05:00:00Z to 2026-11-25T05:00:00Z, America/New_York). David closed the Reddit ad channel indefinitely on 11/9 at 10:46 AM ET (retry ~May 2027). No report rows for 11/10-11/24 (dark, $0). 11/9 spent $48.99 that morning (32 clicks, 0 click + 6 view purchases / 14 purchase items) \u2014 spend and purchases unchanged from the 11/23 read. Pixel t2_u2crtzyo still listed. Zero purchases at zero spend is expected now that the channel is closed. WARN carried for known under-count risk (Shopify Reddit app fires to retired pixel a2, CAPI token 403 on t2; owner reddit bot) until that cleanup is verified, even while dark. a2_j3pu0ku22iae retired, not judged. Shopify 11/23 and 11/22 referring_channel: 0 reddit orders. purchases_7d_avg is 11/16-11/22 (all 0)."
+        "notes": "WARN unchanged (do not re-alert). t2_u2crtzyo. ET-bounded report (2026-11-09T05:00:00Z to 2026-12-03T05:00:00Z, America/New_York). David closed the Reddit ad channel indefinitely on 11/9 at 10:46 AM ET (retry ~May 2027). No report rows for 11/10-12/2 (dark, $0). 11/9 spent $48.99 that morning (32 clicks, key_conversion_total_count 6) \u2014 spend and purchases unchanged from the 12/1 read. Pixel t2_u2crtzyo still listed. Zero purchases at zero spend is expected now that the channel is closed. WARN carried for known under-count risk (Shopify Reddit app fires to retired pixel a2, CAPI token 403 on t2; owner reddit bot) until that cleanup is verified, even while dark. a2_j3pu0ku22iae retired, not judged. Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 reddit orders. purchases_7d_avg is 11/24-11/30 (all 0)."
       },
       "snapchat": {
         "status": "OK",
-        "last_checkout_event": "2026-11-24 ET (15 attributed START_CHECKOUT so far today; 63 on 11/23, 81 on 11/22)",
-        "last_purchase_event": "2026-11-24 ET (17 attributed purchases so far today; 72 on 11/23)",
-        "purchases_24h": 72,
-        "purchases_7d_avg": 76.4,
-        "notes": "7-day swipe / 1-day view on the two ACTIVE WEB_CONVERSION campaigns (Meta Winners 17ba5e2d + Hoodies b4333284). 11/23: 72 attributed purchases (Meta Winners 54 / Hoodies 18) and 63 start-checkout on $940.71 spend, near the 11/16-11/22 avg (76.4); 72 does not exceed 570 Shopify orders, and the dip vs avg is not a tracking WARN. Daily attributed purchases 11/16-11/24: 48/42/44/190/73/47/91/72/17; start-checkout 36/35/38/133/51/60/81/63/15; spend $724.80/$724.80/$748.65/$748.80/$783.51/$783.98/$784.00/$940.71/$155.14. purchases_7d_avg is the 11/16-11/22 mean (48/42/44/190/73/47/91). 11/22 complete day stayed 91 purchases; start-checkout filled 80\u219281. Other 2 accounts (DAVE RIBIERO LLC Self Service ea27a52a and Android In-App Promotions cae95517) $0 spend 11/16-11/24 (campaigns paused / none). Coldest Snap Pixel 8cf7328d ACTIVE; raw pixel purchases remain well above attributed (browser+server before dedup; not judged vs Shopify). Events flowing today (17 purchases / 15 checkouts / $155.14 so far). Shopify 11/23 referring_channel: 1 snapchat order / $30.23; 11/22: 0."
+        "last_checkout_event": "2026-12-02 ET (12 attributed START_CHECKOUT so far today; 176 on 12/1, 328 on 11/30)",
+        "last_purchase_event": "2026-12-02 ET (22 attributed purchases so far today; 218 on 12/1, 399 on 11/30)",
+        "purchases_24h": 218,
+        "purchases_7d_avg": 227.1,
+        "notes": "7-day swipe / 1-day view on the two ACTIVE WEB_CONVERSION campaigns (Meta Winners 17ba5e2d-8cd3-426b-94b6-fa634db9f6e3 + Hoodies b4333284-5130-4c67-afe9-8e052aef839b; both status ACTIVE / delivery VALID on account 65349ac1-2c7c-416e-9414-80b41cca9ac1). 12/1: 218 attributed purchases (Meta Winners 163 / Hoodies 55) and 176 start-checkout on $1,328.56 spend, vs the 11/24-11/30 avg (227.1, which includes the 11/26-11/27 spike of 218/351 and Cyber Monday 399). 218 is not a >50% drop (down 4.0%, in line with Shopify's 15.6% post-Cyber Monday dip) and does not exceed 1,183 Shopify orders. Daily attributed purchases 11/24-12/02: 77/91/218/351/204/250/399/218/22; start-checkout 76/83/206/323/189/229/328/176/12; spend $940.60/$939.25/$1,530.79/$1,865.14/$1,863.96/$1,866.18/$2,227.77/$1,328.56/$320.22. purchases_7d_avg is the 11/24-11/30 mean (77/91/218/351/204/250/399). 11/30 filled vs the 12/1 read: purchases 398\u2192399 (Hoodies 97\u219298), start-checkout 300\u2192328. 11/29 start-checkout filled 222\u2192229 (purchases stayed 250). 11/28 start-checkout filled 186\u2192189 (purchases stayed 204). Pixels 'The Coldest Water Self Service Pixel' and 'Coldest Snap Pixel' both ACTIVE. Never WARN Snap on raw pixel count vs Shopify; these are attributed/deduplicated campaign purchases. 12/2 so far: 22 purchases / 12 start-checkout / $320.22 \u2014 early, not judged as a full day. Shopify 12/1 referring_channel: 1 snapchat order / $83.98 (1 / $54.74 on 11/29; 1 / $49.93 so far 12/2; 0 on 11/30)."
       },
       "chatgpt": {
         "status": "OK",
-        "last_checkout_event": "not readable (API returns only last 15 min of events)",
-        "last_purchase_event": "none in 11/16-11/24 conversion-time window (0 click-through and 0 view-through)",
+        "last_checkout_event": "not re-read this run (Pipeboard OpenAI Ads monthly 12-account cap blocks until 2026-12-17); last full read 11/24",
+        "last_purchase_event": "not re-read this run (Pipeboard OpenAI Ads monthly 12-account cap blocks until 2026-12-17); last full read 11/24 (no conversions in the 11/16-11/24 conversion-time window)",
         "purchases_24h": 0,
         "purchases_7d_avg": 0,
-        "notes": "Read 11/24: 0 conversions by conversion date 11/16-11/24 (conversion_time basis). All 10 campaigns paused (dark; reboot eligible 11/24, still paused as of this read). Account adacct_6a1b1659000481908159c4d783e1deec review approved. Conversion source 'Coldest Pixel' present. Not spending, so no tracking judgment. Shopify 11/23 referring_channel: 0 chatgpt orders; 11/22: 1 / $93.23."
+        "notes": "Not re-read this run because the Pipeboard monthly 12-account cap continues to block OpenAI Ads insights tools until 2026-12-17. Last full read was 11/24 (no conversions in the 11/16-11/24 conversion-time window; the conversion source / pixel was present on that last full read). Not spending, so no tracking judgment. Shopify 12/1 and 12/2-so-far referring_channel: 0 chatgpt orders; 11/30: 2 / $158.15 (not ad-spend evidence); 11/29: 0; 11/28: 1 / $95.37."
       },
       "pinterest": {
         "status": "OK",
         "last_checkout_event": "tag + Conversions API both present in 14d EQS (overall_status GOOD on TAG, FAIR on CONVERSIONS_API; checkout/initiate_checkout still populated)",
-        "last_purchase_event": "no new ad-attributed purchases (all campaigns paused); tag 2613877824208 last fired 11/24 8:28 AM ET (site-wide)",
+        "last_purchase_event": "no new ad-attributed purchases (all campaigns paused); tag 2613877824208 last fired 12/2 8:40 AM ET (site-wide)",
         "purchases_24h": 0,
         "purchases_7d_avg": 0,
-        "notes": "All 8 campaigns PAUSED (7 PAUSED, 1 PAUSED/COMPLETED; confirmed 11/24). Dark since 10/30, reboot eligible 11/24, still paused. Tag 2613877824208 ACTIVE + CAPI still receiving site-wide checkout/initiate_checkout (14d EQS GOOD on TAG, FAIR on CONVERSIONS_API; last_fired_time_ms 1795526907884 = 11/24 8:28:27 AM ET). No spend, no new ad-attributed events to judge. Remaining quality gap from prior reads: click ID (epik) coverage still a known gap; AEM off. Owner: Pinterest Ads bot. Shopify 11/23 and 11/22 referring_channel: 0 pinterest orders."
+        "notes": "All 8 campaigns confirmed paused or completed (7 PAUSED, 1 COMPLETED) on 12/2. Dark since 10/30, reboot eligible 11/24, still paused. Tag 2613877824208 ACTIVE + CAPI still receiving site-wide checkout/initiate_checkout (14d EQS GOOD on TAG, FAIR on CONVERSIONS_API; last_fired_time_ms 1796218816914 = 12/2 8:40:16 AM ET). No spend, no new ad-attributed events to judge. Remaining quality gap from prior reads: click ID (epik) coverage still a known gap; AEM off. Owner: Pinterest Ads bot. Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 pinterest orders."
       },
       "tiktok": {
         "status": "OK",
-        "last_checkout_event": "2026-11-24 (27 initiate_checkout so far today; 330 on 11/23; checkout metric still reads 0 on all days)",
-        "last_purchase_event": "2026-11-24 (3 complete_payment so far today; 186 on 11/23; real_time_conversion already 51 today / 214 on 11/23)",
-        "purchases_24h": 186,
-        "purchases_7d_avg": 156.7,
-        "notes": "Advertiser 7376735830968287249, pixel CT0EA0JC77UB52N3D6VG (activity_status ACTIVE). Integrated BASIC advertiser-day report: conversion equals complete_payment on every day in this window. complete_payment 11/16-11/24: 129/46/210/305/120/96/191/186/3 on spend $3,224.10/$849.41/$1,356.82/$1,580.12/$1,490.49/$1,817.15/$1,934.54/$3,626.22/$1,112.22. 11/23 complete_payment 186 vs 11/16-11/22 avg 156.7 is not a tracking drop (spend also rose vs the prior weekdays). 11/22 filled vs the 11/23 read: 164\u2192191 (real_time stayed 231); also 11/21 91\u219296, 11/20 106\u2192120, 11/19 300\u2192305, 11/18 208\u2192210, 11/17 44\u219246. The generic checkout metric still reads 0 on all days, but INITIATE_ORDER/initiate_checkout is firing (222/77/347/522/271/217/322/330/27 on 11/16-11/24). TikTok 10/29 dip item already closed 11/4. Shopify 11/23 referring_channel: 4 tiktok / $415.51; 11/22: 3 / $297.06. 11/24 so far: 3 complete_payment / 27 initiate_checkout on $1,112.22 (real_time_conversion already 51) \u2014 early, not judged as a full day."
+        "last_checkout_event": "not re-read this run (TikTok for Business connector needsAuth); last full read 11/27 8:42 AM ET: 39 initiate_checkout already that morning, 715 on 11/26",
+        "last_purchase_event": "not re-read this run (TikTok for Business connector needsAuth); last full read 11/27 8:42 AM ET: 14 complete_payment already that morning, 312 on 11/26",
+        "purchases_24h": null,
+        "purchases_7d_avg": 216.7,
+        "notes": "Advertiser 7376735830968287249, pixel CT0EA0JC77UB52N3D6VG were last confirmed ACTIVE on the 11/27 8:42 AM ET read. This is the fifth consecutive run that could not re-pull the integrated advertiser-day report because the TikTok for Business connector is signed out (needsAuth; the provider ended the connection on its own schedule). That is a tooling gap, not evidence of a pixel outage, so status stays OK and is not newly alerted. Last confirmed complete_payment 11/19-11/27 (partial 11/27): 309/135/109/210/281/223/250/312/14 on spend $1,580.12/$1,490.49/$1,817.15/$1,934.54/$3,626.22/$5,124.55/$5,099.28/$8,287.15/$769.50; initiate_checkout 525/307/255/391/544/449/502/715/39. purchases_7d_avg 216.7 is the stale 11/19-11/25 mean from that last full read, not a fresh 11/24-11/30 figure. Shopify 12/1 referring_channel still shows 7 tiktok orders / $386.76 (2 / $61.75 on 11/30; 5 / $469.06 on 11/29; 7 / $439.53 on 11/28; 0 so far 12/2) \u2014 some website orders are still landing, but CT0E purchase counts for 11/27-12/1 were not verified. TikTok 10/29 dip item already closed 11/4. purchases_24h is null because 12/1 complete_payment was not re-read. Reconnect the TikTok for Business connector to restore the daily pixel check."
       },
       "taboola": {
         "status": "WARN",
@@ -65869,20 +65969,20 @@
         "last_purchase_event": "none since launch",
         "purchases_24h": 0,
         "purchases_7d_avg": 0,
-        "notes": "WARN carried (first flagged 11/5): $506.68 spent 11/3-11/4 (11/3 $150.27, 11/4 $356.41) with 0 platform purchases, 0 taboola Shopify orders. No new taboola-bot report was readable this run (other-agent transcript is not open here); Shopify 11/23 and 11/22 referring_channel: 0 taboola orders. Dark since 11/4, reboot eligible 11/29 with postmortem c97c9211. Not worse, no new spend evidence, so not re-alerted; purchase tracking must be verified before any relaunch. Elevar 213 not checked (no read-only Elevar access here)."
+        "notes": "WARN carried (first flagged 11/5): $506.68 spent 11/3-11/4 (11/3 $150.27, 11/4 $356.41) with 0 platform purchases, 0 taboola Shopify orders. No new taboola-bot report was readable this run (other-agent transcript is not open here; last local heartbeat /workspace/ops/heartbeats/taboola.jsonl ended 11/11 when the paused-watch routine was ended, with campaigns 50792636/50792651/50792652 still PAUSED and 0 conversions). Shopify 12/1, 11/30, 11/29 and 12/2-so-far referring_channel: 0 taboola orders. Dark since 11/4; reboot eligible 11/29 with postmortem c97c9211, but no new spend or purchase evidence today, so not re-alerted. Purchase tracking must be verified before any relaunch. Elevar 213 not checked (no read-only Elevar access here)."
       },
       "x": {
-        "status": "WARN",
-        "last_checkout_event": "Begin Checkout tag 14yy8z DORMANT; last_tracked 2026-11-21 10:19 AM ET (2026-11-21T15:19:18Z) on every list/get read this morning",
-        "last_purchase_event": "Purchase tag 14yxvf TRACKING, last_tracked 2026-11-24 8:14 AM ET (2026-11-24T13:14:53Z); 21 attributed purchases on 11/23 ($793.58 spend), 0 so far today",
-        "purchases_24h": 21,
-        "purchases_7d_avg": 4.3,
-        "notes": "NEW WARN. Begin Checkout 14yy8z (website_tag rifyu) is DORMANT on every read this morning (list, get, and a second list/get), with last_tracked stuck at 2026-11-21T15:19:18Z (11/21 10:19 AM ET). Unlike 11/22-11/23, there was no TRACKING flicker with a later last-fire this morning. X spent $793.58 on 11/23 and $198.48 so far today with the checkout tag dark. This is the same X-side tag that flickered on 11/7, 11/10, 11/11, 11/21 and 11/22; purchase tracking itself is healthy, so this is WARN not DOWN. Purchase 14yxvf TRACKING (last fire 11/24 8:14 AM ET); typed ATC 14zy3w TRACKING (last fire 11/24 8:29 AM ET); Page View 14yxzx and View Item 14yy8y also TRACKING this morning. Old custom ATC 14yxzi still DORMANT (last fire 11/5 12:14 PM ET). 11/23 attributed purchases 21 vs 11/16-11/22 avg 4.3, and Shopify 11/23 had 11 x referring_channel orders / $1,239.44 (6 / $371.13 on 11/22). 11/23 spend $793.58 across all 3 campaigns (pkcye $377.87 / 18 purch, pkcwu $341.27 / 3 purch, pkcyg $74.44 / 0 purch), 1,526 custom-tag events (mix of custom tags, not a checkout count; checkouts_initiated still null because the checkout tag is custom). Daily attributed purchases 11/16-11/24: 1/0/0/2/11/9/7/21/0; purchases_7d_avg is the 11/16-11/22 mean (4.3). 11/24 so far: $198.48 spend (pkcye $105.07, pkcwu $84.17, pkcyg $9.24), 0 attributed purchases, 345 custom events \u2014 early, not judged; the purchase tag has already fired this morning. All 3 campaigns are ACTIVE/RUNNING/servable. Live since 11/4 night; first week ended ~11/11. Owner: x.com ads to investigate the checkout tag; Elevar for the open checkout CAPI ingestion path."
+        "status": "OK",
+        "last_checkout_event": "Begin Checkout tag 14yy8z DORMANT on first list (last_tracked 2026-11-11 6:55 PM ET / 2026-11-11T23:55:54Z), DORMANT on first get (same 11/11 last_tracked), still DORMANT on list+get re-reads a few minutes later, and on a third list+get pass ~5 minutes after the first read last_tracked rolled further back to 2026-08-12 10:15 PM ET / 2026-08-12T02:15:34Z; do not WARN on DORMANT or a last_tracked rollback alone",
+        "last_purchase_event": "Purchase tag 14yxvf TRACKING, last_tracked 2026-12-02 8:35 AM ET (2026-12-02T13:35:14Z, stable across list and gets); 20 attributed purchases on 11/30 ($154.57 spend), 4 on 12/1 after the 8:19 AM ET pause ($0 billed spend), 0 so far today",
+        "purchases_24h": 4,
+        "purchases_7d_avg": 20.3,
+        "notes": "Do not WARN on a DORMANT status read alone or a last_tracked rollback (11/24 rule). Begin Checkout 14yy8z (website_tag rifyu) was DORMANT on the first list, the first get, and later list+get re-reads, with last_tracked first reading 11/11 6:55 PM ET then rolling back to 8/11 10:15 PM ET \u2014 the known flaky status API, not a sister-tag outage. Sister tags are TRACKING and firing this morning across all reads: Purchase 14yxvf (last 8:35 AM ET, stable), typed ATC 14zy3w (last advanced 8:44 AM ET), Page View 14yxzx (last advanced 8:45 AM ET), View Item 14yy8y (last advanced 8:45 AM ET). Old custom ATC 14yxzi still DORMANT (last fire 11/5 12:14 PM ET). 12/1 attributed purchases 4 vs 11/24-11/30 avg 20.3 is a >50% drop, but billed spend was $0.00 after all 3 campaigns (pkcwu Drive-Thru, pkcye Limitless, pkcyg Hoodies) stayed PAUSED (updated_at 2026-12-01T13:19:45Z, reasons_not_servable PAUSED_BY_ADVERTISER) \u2014 a delivery pause, not a tag outage. The 4 purchases are residual click/view-window attributions; website tags kept TRACKING after the pause. 11/30 attributed purchases 20 vs 20.3 avg, not a >50% drop. Shopify 12/1 had 0 x referring_channel orders (2 / $202.99 on 11/30; 5 / $376.43 on 11/29; 0 so far 12/2). Custom-tag events 610 on 11/30 and 39 on 12/1 (mix of custom tags, not a checkout count; checkouts_initiated still null because the checkout tag is custom). Daily attributed purchases 11/24-12/02: 6/14/11/36/25/30/20/4/0; spend $750.20/$600.44/$1,340.43/$1,606.06/$1,603.71/$1,493.82/$154.57/$0.00/$0.00; custom events 1522/1006/1614/1278/1378/1517/610/39/2. 11/30 stayed 20 purchases / 608\u2192610 custom events / $154.57 (credit cap had bound ~11:59 PM ET 11/29). Live since 11/4 night; first week ended ~11/11. purchases_7d_avg is the 11/24-11/30 mean (6/14/11/36/25/30/20)."
       }
     },
     "file_status": "ok",
     "source": "ads_throttle/tracking_health.json",
-    "shopify_orders_yesterday": 570
+    "shopify_orders_yesterday": 1183
   },
   "attribution": {
     "as_of": "2026-12-01",
@@ -65900,10 +66000,10 @@
   "feed_health": {
     "schema_version": 1,
     "as_of": "2026-12-01",
-    "computed_at": "2026-12-02T14:29:49Z",
+    "computed_at": "2026-12-03T13:31:29Z",
     "summary": {
       "status": "degraded",
-      "as_of_lag_days": 0,
+      "as_of_lag_days": 1,
       "channels_fresh": [
         "applovin",
         "google",
@@ -65925,8 +66025,7 @@
       ],
       "grok_files_stale": [
         "mmm_recommendation",
-        "shopify_attribution",
-        "tracking_health"
+        "shopify_attribution"
       ]
     },
     "channels": {
@@ -66105,16 +66204,16 @@
     "files": {
       "tracking_health": {
         "file": "ads_throttle/tracking_health.json",
-        "as_of": "2026-11-24T08:31:53-05:00",
-        "age_days": 8,
+        "as_of": "2026-12-02T08:45:32-05:00",
+        "age_days": 1,
         "max_age_days": 2,
-        "status": "stale",
+        "status": "fresh",
         "writer": "Jarvis (daily)"
       },
       "rankings": {
         "file": "ads_throttle/rankings.json",
         "as_of": "2026-11-30",
-        "age_days": 2,
+        "age_days": 3,
         "max_age_days": 8,
         "status": "fresh",
         "writer": "Jarvis (Mondays)"
@@ -66122,7 +66221,7 @@
       "shopify_attribution": {
         "file": "shopify_attribution_daily.json",
         "as_of": "2026-10-30",
-        "age_days": 33,
+        "age_days": 34,
         "max_age_days": 2,
         "status": "stale",
         "writer": "CFO box ShopifyQL sync (daily)"
@@ -66130,7 +66229,7 @@
       "mmm_recommendation": {
         "file": "ads_throttle/mmm_recommendation.json",
         "as_of": "2026-11-04T16:05:21Z",
-        "age_days": 28,
+        "age_days": 29,
         "max_age_days": 8,
         "status": "stale",
         "writer": "mmm-refit.yml (weekly)"
@@ -66138,19 +66237,19 @@
       "settings": {
         "file": "ads_throttle/settings.json",
         "as_of": "2026-11-23T12:05:00-05:00",
-        "age_days": 9,
+        "age_days": 10,
         "status": "info"
       },
       "grok_ack": {
         "file": "ads_throttle/grok_ack.json",
-        "as_of": "2026-11-24T09:48:08-05:00",
-        "age_days": 8,
+        "as_of": "2026-12-02T09:54:57-05:00",
+        "age_days": 1,
         "status": "info"
       },
       "changes": {
         "file": "ads_throttle/changes.json",
         "as_of": "2026-11-24",
-        "age_days": 8,
+        "age_days": 9,
         "entries": 75,
         "status": "info"
       }
@@ -66163,7 +66262,7 @@
   "cfo_brief": {
     "schema_version": 1,
     "as_of": "2026-12-01",
-    "computed_at": "2026-12-02T14:29:49Z",
+    "computed_at": "2026-12-03T13:31:29Z",
     "for": "Jarvis / Grok and the channel bots. Advisory: no budget is written from this file.",
     "action_exclusions": {
       "file": "ops/plan/action_exclusions.json",
@@ -66265,7 +66364,6 @@
           "mode:frozen"
         ],
         "cautions": [
-          "tracking_health is 8 days old",
           "ROAS from daily_inputs.platform_roas, not the channel daily file"
         ],
         "spend_7d": 290303.29,
@@ -66308,7 +66406,6 @@
           "roas_disputed"
         ],
         "cautions": [
-          "tracking_health is 8 days old",
           "ROAS from daily_inputs.platform_roas, not the channel daily file",
           "No data"
         ],
@@ -66360,7 +66457,6 @@
           "mode:view"
         ],
         "cautions": [
-          "tracking_health is 8 days old",
           "ROAS from daily_inputs.platform_roas, not the channel daily file"
         ],
         "spend_7d": 33133.49,
@@ -66399,9 +66495,7 @@
         "rule_says": "Scale +20%",
         "actionable": true,
         "blockers": [],
-        "cautions": [
-          "tracking_health is 8 days old"
-        ],
+        "cautions": [],
         "spend_7d": 11621.65,
         "spend_days_measured": 7,
         "roas_7d": 11.81,
@@ -66486,9 +66580,7 @@
         "blockers": [
           "feed_gap:6/7 days measured"
         ],
-        "cautions": [
-          "tracking_health is 8 days old"
-        ],
+        "cautions": [],
         "spend_7d": 1337.35,
         "spend_days_measured": 6,
         "roas_7d": null,
@@ -66525,10 +66617,7 @@
         "rule_says": "Cut -20% + new strategy",
         "actionable": true,
         "blockers": [],
-        "cautions": [
-          "tracking_health is 8 days old",
-          "tracking WARN"
-        ],
+        "cautions": [],
         "spend_7d": 6799.03,
         "spend_days_measured": 7,
         "roas_7d": 1.36,
@@ -66540,7 +66629,7 @@
         "raise_above_roas": 2.8,
         "cut_below_roas": 2.0,
         "band_source": "global",
-        "tracking_status": "WARN",
+        "tracking_status": "OK",
         "feed_status": "fresh",
         "last_measured_day": "2026-12-01",
         "last_change": {
@@ -66569,7 +66658,6 @@
           "mode:hold"
         ],
         "cautions": [
-          "tracking_health is 8 days old",
           "tracking WARN",
           "ROAS from daily_inputs.platform_roas, not the channel daily file"
         ],
@@ -66608,9 +66696,7 @@
         "blockers": [
           "mode:hold"
         ],
-        "cautions": [
-          "tracking_health is 8 days old"
-        ],
+        "cautions": [],
         "spend_7d": 0.0,
         "spend_days_measured": 7,
         "roas_7d": null,
@@ -66649,9 +66735,7 @@
         "blockers": [
           "mode:hold"
         ],
-        "cautions": [
-          "tracking_health is 8 days old"
-        ],
+        "cautions": [],
         "spend_7d": 0.0,
         "spend_days_measured": 7,
         "roas_7d": null,
@@ -66691,7 +66775,6 @@
           "mode:hold"
         ],
         "cautions": [
-          "tracking_health is 8 days old",
           "tracking WARN"
         ],
         "spend_7d": 0.0,
@@ -66795,7 +66878,7 @@
         "title": "Bing: no measured row since 2026-11-30",
         "detail": "bing_ads_daily.json has no measured row for 2026-12-01. Write one row per closed Eastern day (spend, platform purchase value, complete / closed_day). A paused channel still needs its measured $0 row.",
         "first_seen": "2026-12-02",
-        "age_days": 0,
+        "age_days": 1,
         "evidence": {
           "missing_days": [
             "2026-12-01"
@@ -66809,21 +66892,6 @@
         }
       },
       {
-        "id": "file.tracking_health.stale",
-        "severity": "high",
-        "channel": null,
-        "owner": "Jarvis (daily)",
-        "title": "ads_throttle/tracking_health.json is 8 days old",
-        "detail": "Last written 2026-11-24T08:31:53-05:00; expected at most 2 days old (Jarvis (daily)). Hold - tracking down only fires from this file, so a stale OK can let a broken pixel be scaled.",
-        "first_seen": "2026-11-27",
-        "age_days": 5,
-        "ack": {
-          "status": "done",
-          "note": "tracking_health.json refreshed 11/23 from the 8:35 AM ET checkout-signals run (as_of 2026-11-23T08:35:37-05:00).",
-          "at": "2026-11-23T10:10:00-05:00"
-        }
-      },
-      {
         "id": "roas.applovin.disputed",
         "severity": "high",
         "channel": "applovin",
@@ -66831,7 +66899,7 @@
         "title": "AppLovin: CFO reads 2.40x, Grok reads 4.11x \u2014 the rule lands in different bands",
         "detail": "CFO 7d platform ROAS 2.40x (channel daily file, 2026-11-25..2026-12-01) says hold; Grok ranking 2026-11-30 says 4.11x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
         "first_seen": "2026-11-29",
-        "age_days": 3,
+        "age_days": 4,
         "evidence": {
           "cfo_roas_7d": 2.4,
           "grok_roas_7d": 4.11,
@@ -66851,7 +66919,7 @@
         "title": "Google Ads: CFO reads 1.79x, Grok reads 8.59x \u2014 the rule lands in different bands",
         "detail": "CFO 7d platform ROAS 1.79x (daily_inputs.platform_roas, 2026-11-25..2026-12-01) says cut; Grok ranking 2026-11-30 says 8.59x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
         "first_seen": "2026-11-09",
-        "age_days": 23,
+        "age_days": 24,
         "evidence": {
           "cfo_roas_7d": 1.79,
           "grok_roas_7d": 8.59,
@@ -66871,7 +66939,7 @@
         "title": "8 winning Meta creative(s) not yet on any other channel",
         "detail": "\"best tumbler for gifting- Copy\" (3.52x on $2,718), \"David's email - New Drop | BFCMR SA03\" (3.91x on $2,546), \"New Sales Ad | BFCMR SA01\" (4.14x on $1,916), \"PENDING PERMISSIONS | T2#2 | @coldestsami08 | 7548496099791670559 | moms-school-runs | copy-proven\" (3.76x on $1,753), \"EV#2 - 16 - Copy\" (3.44x on $980). Rebuild each for the channels in `not_on` (the landing page and Meta ad id are in creatives.winners) and add one entry per launch to ads_throttle/creative_ports.json; a creative that does not fit a channel gets status \"rejected\" with a one-line note.",
         "first_seen": "2026-11-12",
-        "age_days": 20,
+        "age_days": 21,
         "evidence": {
           "creative_ids": [
             "21f428981646c9d1bdcc84f6dbb987c6",
@@ -66895,10 +66963,10 @@
         "severity": "medium",
         "channel": null,
         "owner": "CFO creative routine",
-        "title": "ads_throttle/creative_winners.json is 23 days old",
+        "title": "ads_throttle/creative_winners.json is 24 days old",
         "detail": "Last Adnova snapshot 2026-11-10T00:07:07.178Z. The daily creative routine (ops/creative/ROUTINE.md) did not run or could not push.",
         "first_seen": "2026-11-12",
-        "age_days": 20,
+        "age_days": 21,
         "ack": {
           "status": "working",
           "note": "Owner CFO creative routine; flagged for Builder, not routable from Jarvis.",
@@ -66910,20 +66978,20 @@
         "severity": "medium",
         "channel": null,
         "owner": "mmm-refit.yml (weekly)",
-        "title": "ads_throttle/mmm_recommendation.json is 28 days old",
+        "title": "ads_throttle/mmm_recommendation.json is 29 days old",
         "detail": "Last written 2026-11-04T16:05:21Z; expected at most 8 days old (mmm-refit.yml (weekly)). The dashboard is showing old data from it.",
         "first_seen": "2026-11-13",
-        "age_days": 19
+        "age_days": 20
       },
       {
         "id": "file.shopify_attribution.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO box ShopifyQL sync (daily)",
-        "title": "shopify_attribution_daily.json is 33 days old",
+        "title": "shopify_attribution_daily.json is 34 days old",
         "detail": "Last written 2026-10-30; expected at most 2 days old (CFO box ShopifyQL sync (daily)). The dashboard is showing old data from it.",
         "first_seen": "2026-11-09",
-        "age_days": 23,
+        "age_days": 24,
         "ack": {
           "status": "working",
           "note": "Owner is CFO box ShopifyQL sync; not routable from Jarvis today, flagged for Builder fix.",
@@ -66938,27 +67006,27 @@
         "title": "Grok asked: Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta ca",
         "detail": "Asked 2026-11-14 by International Meta Bot. Answer it in ads_throttle/cfo_answers.json (and build the block with the new-brief-field skill if it should be read every morning).",
         "first_seen": "2026-11-15",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "growth.inventory.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_inventory.json is 22 days old",
+        "title": "growth/shopify_inventory.json is 23 days old",
         "detail": "Run the Shopify inventory pull and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-14",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "growth.new_customers.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_customers_daily.json is 22 days old",
+        "title": "growth/shopify_customers_daily.json is 23 days old",
         "detail": "Run the Shopify pull for new vs returning customers and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-13",
-        "age_days": 19
+        "age_days": 20
       },
       {
         "id": "tracking.new_customer_utm_coverage",
@@ -66968,7 +67036,7 @@
         "title": "Only 49.5% of new-customer orders carry a UTM",
         "detail": "New-customer CAC per channel is withheld until coverage reaches 80%. Check that every paid channel's ads carry utm_source and utm_medium.",
         "first_seen": "2026-11-11",
-        "age_days": 21
+        "age_days": 22
       },
       {
         "id": "history.backfill",
@@ -66978,7 +67046,7 @@
         "title": "Media-mix model has 34 of 180 usable days",
         "detail": "Without a backfill it is ready about 2027-03-28. Backfill per-channel spend back to 2026-05-07 (ops/growth/ROUTINE.md, History backfill).",
         "first_seen": "2026-11-11",
-        "age_days": 21
+        "age_days": 22
       },
       {
         "id": "inventory.low_cover",
@@ -66988,7 +67056,7 @@
         "title": "1 selling product(s) under 21 days of stock: COLDEST 36oz Limitless Ultra v8",
         "detail": "Information, not a block (David 11/12: ads on a sold-out product are fine while they convert). Watch conversion on ads that land on these. Shopify-reported units; the warehouse count is not in this feed.",
         "first_seen": "2026-11-11",
-        "age_days": 21,
+        "age_days": 22,
         "evidence": {
           "products": [
             "COLDEST 36oz Limitless Ultra v8"
@@ -67731,7 +67799,7 @@
       "file": "ads_throttle/creative_winners.json",
       "as_of": "2026-11-09",
       "snapshot_at": "2026-11-10T00:07:07.178Z",
-      "age_days": 23,
+      "age_days": 24,
       "source": "Adnova insights by creative (Meta, last 7 days, platform-reported, 7-day click / 1-day view)",
       "rule": {
         "min_roas": 2.8,
@@ -68008,7 +68076,7 @@
     },
     "intl_meta_budget_calls": {
       "as_of": "2026-12-01",
-      "status": "OK",
+      "status": "PENDING_INPUT",
       "advisory": true,
       "lines": [
         {
@@ -68062,26 +68130,37 @@
         {
           "code": "US",
           "display_name": "Meta USA",
-          "action": "CUT_20",
-          "reason": "roas_7d 1.88x < 2.0",
+          "action": "INSUFFICIENT_DATA",
+          "reason": "missing 7d spend, purchases or platform ROAS",
           "advisory": true,
           "cooldown_until": null,
-          "roas_7d": 1.88,
+          "roas_7d": null,
           "roas_7d_source": "meta_platform_reported",
           "roas_shopify_total_7d": null,
           "roas_product_only_7d": null,
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 291139.18
+          "spend_7d": null
         }
       ]
-    }
+    },
+    "flags": [
+      {
+        "id": "intl_meta.pending_input",
+        "severity": "high",
+        "status": "PENDING_INPUT",
+        "advisory": true,
+        "title": "International Meta input feed is missing; dollars are null, not $0",
+        "ok": null,
+        "date": "2026-12-01"
+      }
+    ]
   },
   "growth_brief": {
     "schema_version": 1,
     "as_of": "2026-12-01",
-    "computed_at": "2026-12-02T14:29:49Z",
+    "computed_at": "2026-12-03T13:31:29Z",
     "for": "Jarvis / Grok and David. Advisory: no budget is written from this file and no channel verdict is issued here (ads_throttle/cfo_brief.json holds the rule).",
     "action_exclusions": {
       "file": "ops/plan/action_exclusions.json",
@@ -69067,8 +69146,8 @@
       "winner_share_of_meta_spend_pct": 4.1,
       "top_winner_share_of_winner_spend_pct": 22.8,
       "new_this_week": 0,
-      "median_age_days": 66,
-      "oldest_age_days": 301,
+      "median_age_days": 67,
+      "oldest_age_days": 302,
       "formats": {
         "video": 3,
         "image": 5
@@ -69134,7 +69213,7 @@
       "basis": "Average daily revenue over the days used x 365. A run-rate, not a forecast: the window is not adjusted for season or promotions.",
       "multiple_to_target": 2.28,
       "revenue_per_day_at_target": 273972.6,
-      "weeks_to_target_date": 101.6,
+      "weeks_to_target_date": 101.4,
       "weekly_growth_needed_pct": 0.81
     },
     "autonomy": {
@@ -69442,7 +69521,7 @@
             {
               "id": "tracking_ok",
               "pass": true,
-              "detail": "tracking WARN"
+              "detail": "tracking OK"
             },
             {
               "id": "no_dispute",
@@ -69486,7 +69565,7 @@
           "creative_id": null,
           "ask": "Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta campaigns are being built paused for Canada, the UK and Australia only, at a discussed envelope of about $650 per country and about $2,000 total. David has not yet confirmed whether the $650 is daily or a test total, and has not yet acknowledged the Meta hold (7-day D2C MER about 1.97 vs a 3.24 target, as of 11/13). Please add rows that can accept spend and revenue once those campaigns go live, without treating paused $0 days as a missing feed.",
           "status": "open",
-          "age_days": 18,
+          "age_days": 19,
           "answer": null,
           "answered_on": null,
           "where": null
@@ -69503,27 +69582,27 @@
         "title": "Grok asked: Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta ca",
         "detail": "Asked 2026-11-14 by International Meta Bot. Answer it in ads_throttle/cfo_answers.json (and build the block with the new-brief-field skill if it should be read every morning).",
         "first_seen": "2026-11-15",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "growth.inventory.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_inventory.json is 22 days old",
+        "title": "growth/shopify_inventory.json is 23 days old",
         "detail": "Run the Shopify inventory pull and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-14",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "growth.new_customers.stale",
         "severity": "medium",
         "channel": null,
         "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-        "title": "growth/shopify_customers_daily.json is 22 days old",
+        "title": "growth/shopify_customers_daily.json is 23 days old",
         "detail": "Run the Shopify pull for new vs returning customers and ingest it with cfo_backend/growth_feeds.py.",
         "first_seen": "2026-11-13",
-        "age_days": 19
+        "age_days": 20
       },
       {
         "id": "tracking.new_customer_utm_coverage",
@@ -69533,7 +69612,7 @@
         "title": "Only 49.5% of new-customer orders carry a UTM",
         "detail": "New-customer CAC per channel is withheld until coverage reaches 80%. Check that every paid channel's ads carry utm_source and utm_medium.",
         "first_seen": "2026-11-11",
-        "age_days": 21
+        "age_days": 22
       },
       {
         "id": "history.backfill",
@@ -69543,7 +69622,7 @@
         "title": "Media-mix model has 34 of 180 usable days",
         "detail": "Without a backfill it is ready about 2027-03-28. Backfill per-channel spend back to 2026-05-07 (ops/growth/ROUTINE.md, History backfill).",
         "first_seen": "2026-11-11",
-        "age_days": 21
+        "age_days": 22
       },
       {
         "id": "inventory.low_cover",
@@ -69553,7 +69632,7 @@
         "title": "1 selling product(s) under 21 days of stock: COLDEST 36oz Limitless Ultra v8",
         "detail": "Information, not a block (David 11/12: ads on a sold-out product are fine while they convert). Watch conversion on ads that land on these. Shopify-reported units; the warehouse count is not in this feed.",
         "first_seen": "2026-11-11",
-        "age_days": 21,
+        "age_days": 22,
         "evidence": {
           "products": [
             "COLDEST 36oz Limitless Ultra v8"
@@ -69592,7 +69671,7 @@
     },
     "intl_meta_budget_calls": {
       "as_of": "2026-12-01",
-      "status": "OK",
+      "status": "PENDING_INPUT",
       "advisory": true,
       "lines": [
         {
@@ -69646,18 +69725,18 @@
         {
           "code": "US",
           "display_name": "Meta USA",
-          "action": "CUT_20",
-          "reason": "roas_7d 1.88x < 2.0",
+          "action": "INSUFFICIENT_DATA",
+          "reason": "missing 7d spend, purchases or platform ROAS",
           "advisory": true,
           "cooldown_until": null,
-          "roas_7d": 1.88,
+          "roas_7d": null,
           "roas_7d_source": "meta_platform_reported",
           "roas_shopify_total_7d": null,
           "roas_product_only_7d": null,
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "spend_7d": 291139.18
+          "spend_7d": null
         }
       ]
     }
@@ -69665,11 +69744,11 @@
   "intl_meta": {
     "schema_version": "intl_meta.v1",
     "as_of": "2026-12-01",
-    "computed_at": "2026-12-02T14:29:50Z",
-    "github_sha": "b150c994524eadb1630cf6d4da33fdafeb37ee09",
+    "computed_at": "2026-12-03T13:31:30Z",
+    "github_sha": "eda3792f0da2e92f7d1ac92d59da78a51e8398c0",
     "currency": "USD",
     "account_id": "act_24723036",
-    "status": "OK",
+    "status": "PENDING_INPUT",
     "windows": {
       "trend_days": 7,
       "compare_days": 7
@@ -69688,8 +69767,8 @@
         "display_state": "pending_backfill",
         "display_amount": null,
         "measured_spend": null,
-        "last_confirmed_date": "2026-11-23",
-        "last_confirmed_amount": 0.0,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
         "spend_1d": null,
         "purchases_1d": null,
         "revenue_1d": null,
@@ -69747,8 +69826,8 @@
         "display_state": "pending_backfill",
         "display_amount": null,
         "measured_spend": null,
-        "last_confirmed_date": "2026-11-23",
-        "last_confirmed_amount": 0.0,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
         "spend_1d": null,
         "purchases_1d": null,
         "revenue_1d": null,
@@ -69806,8 +69885,8 @@
         "display_state": "pending_backfill",
         "display_amount": null,
         "measured_spend": null,
-        "last_confirmed_date": "2026-11-22",
-        "last_confirmed_amount": 0.0,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
         "spend_1d": null,
         "purchases_1d": null,
         "revenue_1d": null,
@@ -69859,20 +69938,20 @@
         "status": "on",
         "residual": true,
         "meta_campaign_ids": [],
-        "display_state": "spend",
-        "display_amount": 33397.07,
-        "measured_spend": 33397.07,
-        "last_confirmed_date": "2026-12-01",
-        "last_confirmed_amount": 33397.07,
-        "spend_1d": 33397.07,
-        "purchases_1d": 911,
-        "revenue_1d": 56417.72,
-        "roas_1d": 1.69,
-        "spend_7d": 291139.18,
-        "revenue_7d": 547643.66,
-        "purchases_7d": 7974,
-        "cpp_7d": 36.51,
-        "roas_7d": 1.88,
+        "display_state": "pending_backfill",
+        "display_amount": null,
+        "measured_spend": null,
+        "last_confirmed_date": null,
+        "last_confirmed_amount": null,
+        "spend_1d": null,
+        "purchases_1d": null,
+        "revenue_1d": null,
+        "roas_1d": null,
+        "spend_7d": null,
+        "revenue_7d": null,
+        "purchases_7d": null,
+        "cpp_7d": null,
+        "roas_7d": null,
         "revenue_source": "meta_platform_reported",
         "roas_7d_label": "Meta platform-reported ROAS (purchase_value / spend)",
         "shopify_revenue_7d": null,
@@ -69892,14 +69971,14 @@
         "trend": {
           "metric": "roas_7d",
           "window_days": 7,
-          "prior_value": 2.57,
-          "delta_pct": -26.8,
-          "direction": "down",
-          "arrow": "\u25bc"
+          "prior_value": null,
+          "delta_pct": null,
+          "direction": "insufficient_data",
+          "arrow": "\u2014"
         },
         "budget_call": {
-          "action": "CUT_20",
-          "reason": "roas_7d 1.88x < 2.0",
+          "action": "INSUFFICIENT_DATA",
+          "reason": "missing 7d spend, purchases or platform ROAS",
           "advisory": true,
           "cooldown_until": null
         },
@@ -69910,276 +69989,41 @@
       }
     },
     "totals": {
-      "spend_1d": 33397.07,
-      "spend_7d": 291139.18,
+      "spend_1d": null,
+      "spend_7d": null,
       "note": "Lines sum to Meta account act_24723036. Do not add them to d2c_ad_spend / blended MER."
     },
     "reconciliation": {
       "date": "2026-12-01",
-      "account_spend": 33397.07,
-      "lines_spend": 33397.07,
-      "account_purchase_value": 56417.73,
-      "lines_purchase_value": 56417.72,
-      "account_purchases": 911,
-      "lines_purchases": 911,
-      "delta": 0.0,
-      "ok": true,
-      "pending_input": false,
+      "account_spend": null,
+      "lines_spend": null,
+      "account_purchase_value": null,
+      "lines_purchase_value": null,
+      "account_purchases": null,
+      "lines_purchases": null,
+      "delta": null,
+      "ok": null,
+      "pending_input": true,
       "duplicate_campaign_ids": []
     },
-    "reconciliation_days": [
-      {
-        "date": "2026-11-14",
-        "account_spend": 9411.07,
-        "lines_spend": 9411.07,
-        "account_purchase_value": 18533.8,
-        "lines_purchase_value": 18533.8,
-        "account_purchases": 229,
-        "lines_purchases": 229,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-15",
-        "account_spend": 14248.37,
-        "lines_spend": 14248.37,
-        "account_purchase_value": 21040.42,
-        "lines_purchase_value": 21040.43,
-        "account_purchases": 272,
-        "lines_purchases": 272,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-16",
-        "account_spend": 11345.61,
-        "lines_spend": 11345.61,
-        "account_purchase_value": 19033.32,
-        "lines_purchase_value": 19033.31,
-        "account_purchases": 221,
-        "lines_purchases": 221,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-17",
-        "account_spend": 10181.8,
-        "lines_spend": 10181.8,
-        "account_purchase_value": 17060.31,
-        "lines_purchase_value": 17060.31,
-        "account_purchases": 213,
-        "lines_purchases": 213,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-18",
-        "account_spend": 10640.59,
-        "lines_spend": 10640.59,
-        "account_purchase_value": 22246.76,
-        "lines_purchase_value": 22246.76,
-        "account_purchases": 234,
-        "lines_purchases": 234,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-19",
-        "account_spend": 30600.32,
-        "lines_spend": 30600.32,
-        "account_purchase_value": 137233.8,
-        "lines_purchase_value": 137233.8,
-        "account_purchases": 1093,
-        "lines_purchases": 1093,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-20",
-        "account_spend": 21794.1,
-        "lines_spend": 21794.1,
-        "account_purchase_value": 34408.1,
-        "lines_purchase_value": 34408.1,
-        "account_purchases": 343,
-        "lines_purchases": 343,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-21",
-        "account_spend": 12446.5,
-        "lines_spend": 12446.5,
-        "account_purchase_value": 20647.54,
-        "lines_purchase_value": 20647.54,
-        "account_purchases": 246,
-        "lines_purchases": 246,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-22",
-        "account_spend": 16916.14,
-        "lines_spend": 16916.14,
-        "account_purchase_value": 43037.91,
-        "lines_purchase_value": 43037.91,
-        "account_purchases": 435,
-        "lines_purchases": 435,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-23",
-        "account_spend": 20495.62,
-        "lines_spend": 20495.62,
-        "account_purchase_value": 41810.77,
-        "lines_purchase_value": 41810.77,
-        "account_purchases": 447,
-        "lines_purchases": 447,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-24",
-        "account_spend": 22505.03,
-        "lines_spend": 22505.03,
-        "account_purchase_value": 49434.34,
-        "lines_purchase_value": 49434.34,
-        "account_purchases": 544,
-        "lines_purchases": 544,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-25",
-        "account_spend": 21676.18,
-        "lines_spend": 21676.18,
-        "account_purchase_value": 38734.58,
-        "lines_purchase_value": 38734.58,
-        "account_purchases": 461,
-        "lines_purchases": 461,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-26",
-        "account_spend": 30170.29,
-        "lines_spend": 30170.29,
-        "account_purchase_value": 82641.9,
-        "lines_purchase_value": 82641.9,
-        "account_purchases": 1084,
-        "lines_purchases": 1084,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-27",
-        "account_spend": 60151.94,
-        "lines_spend": 60151.94,
-        "account_purchase_value": 115717.09,
-        "lines_purchase_value": 115717.1,
-        "account_purchases": 1645,
-        "lines_purchases": 1645,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-28",
-        "account_spend": 49150.58,
-        "lines_spend": 49150.58,
-        "account_purchase_value": 74944.73,
-        "lines_purchase_value": 74944.74,
-        "account_purchases": 1204,
-        "lines_purchases": 1204,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-29",
-        "account_spend": 41872.42,
-        "lines_spend": 41872.42,
-        "account_purchase_value": 72637.57,
-        "lines_purchase_value": 72637.57,
-        "account_purchases": 1054,
-        "lines_purchases": 1054,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-11-30",
-        "account_spend": 54720.7,
-        "lines_spend": 54720.7,
-        "account_purchase_value": 106550.05,
-        "lines_purchase_value": 106550.05,
-        "account_purchases": 1615,
-        "lines_purchases": 1615,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      },
-      {
-        "date": "2026-12-01",
-        "account_spend": 33397.07,
-        "lines_spend": 33397.07,
-        "account_purchase_value": 56417.73,
-        "lines_purchase_value": 56417.72,
-        "account_purchases": 911,
-        "lines_purchases": 911,
-        "delta": 0.0,
-        "ok": true,
-        "pending_input": false,
-        "duplicate_campaign_ids": []
-      }
-    ],
+    "reconciliation_days": [],
     "daily_report": {
       "meta_lines": [
         {
           "display_name": "Meta USA",
-          "spend_1d": 33397.07,
-          "purchases_1d": 911,
-          "roas_1d": 1.69,
-          "roas_7d": 1.88,
+          "spend_1d": null,
+          "purchases_1d": null,
+          "roas_1d": null,
+          "roas_7d": null,
           "roas_7d_source": "meta_platform_reported",
           "roas_shopify_total_7d": null,
           "roas_product_only_7d": null,
           "shopify_total_revenue_7d": null,
           "shopify_product_revenue_7d": null,
           "shipping_duties_share_pct": null,
-          "trend_arrow": "\u25bc",
+          "trend_arrow": "\u2014",
           "budget_call": {
-            "action": "CUT_20"
+            "action": "INSUFFICIENT_DATA"
           }
         },
         {
@@ -70239,7 +70083,8 @@
       "Breakdown of Meta act_24723036. Not a second D2C spend line.",
       "US is residual (account campaigns minus every registry campaign, catalogs included).",
       "Shopify country revenue is diagnostic (shipping, else billing) and does not change blended MER.",
-      "roas_product_only_7d / roas_shopify_total_7d are diagnostic Shopify/Meta-spend ratios. budget_call stays on meta_platform_reported roas_7d."
+      "roas_product_only_7d / roas_shopify_total_7d are diagnostic Shopify/Meta-spend ratios. budget_call stays on meta_platform_reported roas_7d.",
+      "PENDING_INPUT: private_finance_data/intl_meta_daily.json has no as-of day. Missing is never $0. Puller is cfo_backend/intl_meta_sync.py (META_SYSTEM_USER_TOKEN)."
     ]
   }
 }
