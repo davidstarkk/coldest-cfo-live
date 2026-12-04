@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-02",
-  "computed_at": "2026-12-03T18:02:30Z",
+  "computed_at": "2026-12-04T03:31:37Z",
   "for": "Jarvis / Grok and the channel bots. Advisory: no budget is written from this file.",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -37,28 +37,24 @@
     }
   },
   "portfolio": {
-    "mer_7d": 1.835,
-    "mer_30d": 1.9855,
+    "mer_7d": 1.8329,
+    "mer_30d": 1.9844,
     "mer_target": 3.24,
     "mer_gap": -1.41,
     "stance": "below_target",
     "d2c_revenue_7d": 708769.69,
-    "d2c_spend_7d": 386247.63,
-    "channel_spend_7d": 386247.63,
-    "spend_judged_pct": 88.6,
-    "spend_in_auto_mode_pct": 13.3,
-    "excluded_from_d2c_spend": [
-      {
-        "channel": "bing",
-        "reason": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0"
-      }
-    ],
+    "d2c_spend_7d": 386697.65,
+    "channel_spend_7d": 386697.65,
+    "spend_judged_pct": 88.9,
+    "spend_in_auto_mode_pct": 13.4,
+    "excluded_from_d2c_spend": [],
     "mer_target_scope": "total_company",
     "total_company_mer_7d": 2.69,
     "stance_on_target_scope": "give_back"
   },
   "summary": {
     "act_now": [
+      "bing",
       "snapchat"
     ],
     "by_verdict": {
@@ -70,7 +66,6 @@
         "google"
       ],
       "insufficient": [
-        "bing",
         "chatgpt",
         "pinterest",
         "reddit",
@@ -84,12 +79,13 @@
         "x"
       ],
       "raise": [
+        "bing",
         "snapchat",
         "tiktok"
       ]
     },
-    "open_asks": 11,
-    "open_asks_high": 1,
+    "open_asks": 10,
+    "open_asks_high": 0,
     "feed_status": "degraded"
   },
   "channels": {
@@ -314,27 +310,25 @@
       "label": "Bing",
       "mode": "auto",
       "owner_bot": "Bing Ads bot",
-      "verdict": "insufficient",
-      "rule_says": "Not enough data",
-      "actionable": false,
-      "blockers": [
-        "feed_gap:5/7 days measured"
-      ],
+      "verdict": "raise",
+      "rule_says": "Scale +20%",
+      "actionable": true,
+      "blockers": [],
       "cautions": [],
-      "spend_7d": 1195.42,
-      "spend_days_measured": 5,
-      "roas_7d": null,
-      "roas_days": 5,
+      "spend_7d": 1645.44,
+      "spend_days_measured": 7,
+      "roas_7d": 4.48,
+      "roas_days": 7,
       "roas_source": "channel daily file",
-      "platform_revenue_7d": null,
+      "platform_revenue_7d": 7378.81,
       "roas_prior_7d": 4.66,
       "spend_prior_7d": 1094.56,
       "raise_above_roas": 2.8,
       "cut_below_roas": 2.0,
       "band_source": "global",
       "tracking_status": "OK",
-      "feed_status": "stale",
-      "last_measured_day": "2026-11-30",
+      "feed_status": "fresh",
+      "last_measured_day": "2026-12-02",
       "last_change": {
         "date": "2026-11-24",
         "action": null
@@ -345,7 +339,8 @@
         "spend_7d": 1296.36,
         "tier": "Steady",
         "tier_label": "Steady (brand-only, small spend)",
-        "tracking": "OK"
+        "tracking": "OK",
+        "roas_gap_pct": 2.2
       },
       "mmm_verdict": null
     },
@@ -615,28 +610,6 @@
   },
   "asks": [
     {
-      "id": "feed.bing",
-      "severity": "high",
-      "channel": "bing",
-      "owner": "Bing Ads bot",
-      "title": "Bing: no measured row since 2026-11-30",
-      "detail": "bing_ads_daily.json has no measured row for 2026-12-01, 2026-12-02. Write one row per closed Eastern day (spend, platform purchase value, complete / closed_day). A paused channel still needs its measured $0 row.",
-      "first_seen": "2026-12-02",
-      "age_days": 1,
-      "evidence": {
-        "missing_days": [
-          "2026-12-01",
-          "2026-12-02"
-        ],
-        "last_measured_day": "2026-11-30"
-      },
-      "ack": {
-        "status": "working",
-        "note": "11/23 closed-day row requested from BING ADS 11/24.",
-        "at": "2026-11-24T09:46:58-05:00"
-      }
-    },
-    {
       "id": "roas.applovin.disputed",
       "severity": "high",
       "channel": "applovin",
@@ -847,14 +820,13 @@
       },
       "after": {
         "window": "2026-11-25..2026-12-01",
-        "spend": 1337.35,
-        "roas": 5.27,
-        "roas_days": 6
+        "spend": 1545.61,
+        "roas": 4.91,
+        "roas_days": 7
       },
-      "roas_change_pct": 31.1,
+      "roas_change_pct": 22.1,
       "outcome": "improved",
-      "partial_window": true,
-      "spend_change_pct": 17.3
+      "spend_change_pct": 35.6
     },
     {
       "date": "2026-11-23",
@@ -1799,7 +1771,7 @@
   "growth": {
     "file": "ads_throttle/growth_brief.json",
     "headline": {
-      "mer_7d": 1.835,
+      "mer_7d": 1.8329,
       "mer_target": 3.24,
       "breakeven_mer_before_overhead": 1.46,
       "stance": "give_back",
@@ -1809,7 +1781,7 @@
       "first_to_give_back": [
         "tiktok",
         "meta",
-        "snapchat"
+        "bing"
       ],
       "blended_ncac": null,
       "first_order_value": null,

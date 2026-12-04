@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-02",
-  "computed_at": "2026-12-03T14:29:35Z",
+  "computed_at": "2026-12-04T03:31:37Z",
   "for": "Jarvis / Grok and David. Advisory: no budget is written from this file and no channel verdict is issued here (ads_throttle/cfo_brief.json holds the rule).",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -14,18 +14,18 @@
     "compared_mer_7d": 2.69,
     "adopted": false,
     "adopted_note": "Advisory until David sets global.portfolio_governor in ads_throttle/settings.json. It orders channels; it does not change any channel's rule verdict.",
-    "mer_7d": 1.8384,
+    "mer_7d": 1.8329,
     "mer_target": 3.24,
     "stance": "give_back",
     "d2c_revenue_7d": 708769.69,
-    "d2c_spend_7d": 385532.21,
+    "d2c_spend_7d": 386697.65,
     "spend_the_target_supports_at_this_revenue": 218756.08,
-    "spend_above_that": 166776.13,
+    "spend_above_that": 167941.57,
     "total_company_mer_7d": 2.69,
     "target_scope_note": "David 11/12: 3.24 is a total-company target, he believes \u2014 where the company is making money, not just breaking even. Shopify D2C MER is read against D2C break-even instead.",
     "breakeven_mer_before_overhead": 1.46,
-    "mer_vs_breakeven": 0.38,
-    "spend_reading_hold_or_raise_pct": 19.9,
+    "mer_vs_breakeven": 0.37,
+    "spend_reading_hold_or_raise_pct": 23.3,
     "rule_conflict": false,
     "give_back_order": [
       {
@@ -44,13 +44,37 @@
         "channel": "meta",
         "label": "Meta",
         "spend_7d": 291990.15,
-        "share_of_spend_pct": 77.0,
+        "share_of_spend_pct": 76.7,
         "roas_7d": 1.83,
         "marginal_roas": 1.15,
         "ranked_on": "marginal_roas",
         "rule_verdict": "cut",
         "mode": "frozen",
         "who_can_act": "David"
+      },
+      {
+        "channel": "bing",
+        "label": "Bing",
+        "spend_7d": 1645.44,
+        "share_of_spend_pct": 0.4,
+        "roas_7d": 4.48,
+        "marginal_roas": 4.14,
+        "ranked_on": "marginal_roas",
+        "rule_verdict": "raise",
+        "mode": "auto",
+        "who_can_act": "Grok"
+      },
+      {
+        "channel": "snapchat",
+        "label": "Snapchat",
+        "spend_7d": 11397.82,
+        "share_of_spend_pct": 3.0,
+        "roas_7d": 11.79,
+        "marginal_roas": 9.89,
+        "ranked_on": "marginal_roas",
+        "rule_verdict": "raise",
+        "mode": "auto",
+        "who_can_act": "Grok"
       }
     ],
     "add_order": [],
@@ -61,19 +85,9 @@
         "why": "disputed read"
       },
       {
-        "channel": "snapchat",
-        "spend_7d": 10682.4,
-        "why": "no full 7-day read"
-      },
-      {
         "channel": "applovin",
         "spend_7d": 10528.04,
         "why": "disputed read"
-      },
-      {
-        "channel": "bing",
-        "spend_7d": 1195.42,
-        "why": "no full 7-day read"
       }
     ],
     "basis": "Ordered by what the last added dollars returned (marginal block) where spend rose, else by 7-day platform ROAS; lowest first. Disputed and unread channels are left out, not guessed."
@@ -140,13 +154,13 @@
         "prior_window": "2026-11-19..2026-11-25",
         "spend": 11397.82,
         "spend_prior": 5920.85,
-        "revenue": 135374.21,
+        "revenue": 134402.11,
         "revenue_prior": 80217.32,
-        "roas": 11.88,
+        "roas": 11.79,
         "roas_prior": 13.55,
-        "marginal_roas": 10.07,
+        "marginal_roas": 9.89,
         "spend_change": 5476.97,
-        "revenue_change": 55156.89,
+        "revenue_change": 54184.79,
         "spend_change_pct": 92.5,
         "read": "added_spend"
       },
@@ -170,15 +184,17 @@
         "label": "Bing",
         "window": "2026-11-26..2026-12-02",
         "prior_window": "2026-11-19..2026-11-25",
-        "spend": 1195.42,
+        "spend": 1645.44,
         "spend_prior": 1094.56,
-        "revenue": 6406.7,
+        "revenue": 7378.81,
         "revenue_prior": 5100.3,
-        "roas": null,
+        "roas": 4.48,
         "roas_prior": 4.66,
-        "marginal_roas": null,
-        "read": "insufficient",
-        "why": "needs a full 7-day platform read in both weeks (7/7, 5/7)"
+        "marginal_roas": 4.14,
+        "spend_change": 550.88,
+        "revenue_change": 2278.51,
+        "spend_change_pct": 50.3,
+        "read": "added_spend"
       },
       "x": {
         "label": "X",
@@ -225,7 +241,7 @@
       "returning_net_sales": null,
       "new_share_of_net_sales_pct": null,
       "first_order_value": null,
-      "d2c_ad_spend": 385532.21,
+      "d2c_ad_spend": 386697.65,
       "blended_ncac": null,
       "new_customer_mer": null
     },
@@ -456,15 +472,15 @@
         "whatnot": 81853.34
       },
       "ad_spend": {
-        "d2c": 385532.21,
+        "d2c": 386697.65,
         "amazon": 36532.33,
         "tiktok_shop": 14247.72,
         "whatnot": 4537.52
       },
       "total_revenue": 1187163.22,
-      "total_ad_spend": 440849.78,
+      "total_ad_spend": 442015.22,
       "total_mer": 2.69,
-      "d2c_mer": 1.84,
+      "d2c_mer": 1.83,
       "amazon_tacos_pct": 15.5,
       "amazon_share_of_revenue_pct": 19.8,
       "d2c_ads_share_of_ad_spend_pct": 87.5
@@ -480,18 +496,18 @@
         "whatnot": 248849.89
       },
       "ad_spend": {
-        "d2c": 795181.81,
+        "d2c": 796347.25,
         "amazon": 119326.96,
         "tiktok_shop": 81167.46,
         "whatnot": 23359.67
       },
       "total_revenue": 3378196.31,
-      "total_ad_spend": 1019035.9,
-      "total_mer": 3.32,
+      "total_ad_spend": 1020201.34,
+      "total_mer": 3.31,
       "d2c_mer": 1.98,
       "amazon_tacos_pct": 18.7,
       "amazon_share_of_revenue_pct": 18.9,
-      "d2c_ads_share_of_ad_spend_pct": 78.0
+      "d2c_ads_share_of_ad_spend_pct": 78.1
     },
     "amazon_vs_d2c_spend": {
       "correlation": 0.75,
@@ -1200,17 +1216,17 @@
       "snapchat": {
         "label": "Snapchat",
         "mode": "auto",
-        "spend_7d": 10682.4,
-        "score": "5/7",
+        "spend_7d": 11397.82,
+        "score": "7/7",
         "checks": [
           {
             "id": "feed_14_of_14",
-            "pass": false,
-            "detail": "14-day strip #############."
+            "pass": true,
+            "detail": "14-day strip ##############"
           },
           {
             "id": "full_7d_read",
-            "pass": false,
+            "pass": true,
             "detail": "7/7 days with a platform read"
           },
           {
@@ -1239,11 +1255,8 @@
             "detail": "1 of 7 worse"
           }
         ],
-        "failing": [
-          "feed_14_of_14",
-          "full_7d_read"
-        ],
-        "suggestion": "review_auto"
+        "failing": [],
+        "suggestion": "keep_auto"
       },
       "applovin": {
         "label": "AppLovin",
@@ -1296,18 +1309,18 @@
       "bing": {
         "label": "Bing",
         "mode": "auto",
-        "spend_7d": 1195.42,
-        "score": "5/7",
+        "spend_7d": 1645.44,
+        "score": "7/7",
         "checks": [
           {
             "id": "feed_14_of_14",
-            "pass": false,
-            "detail": "14-day strip ############.."
+            "pass": true,
+            "detail": "14-day strip ##############"
           },
           {
             "id": "full_7d_read",
-            "pass": false,
-            "detail": "5/7 days with a platform read"
+            "pass": true,
+            "detail": "7/7 days with a platform read"
           },
           {
             "id": "tracking_ok",
@@ -1335,14 +1348,11 @@
             "detail": "0 of 3 worse"
           }
         ],
-        "failing": [
-          "feed_14_of_14",
-          "full_7d_read"
-        ],
-        "suggestion": "review_auto"
+        "failing": [],
+        "suggestion": "keep_auto"
       }
     },
-    "spend_ready_or_auto_pct": 0.0,
+    "spend_ready_or_auto_pct": 3.4,
     "note": "A suggestion, not a switch: mode in ads_throttle/settings.json stays David's and Grok's. Meta is frozen by David's carve-out whatever the score."
   },
   "grok_requests": {
@@ -1435,7 +1445,7 @@
     }
   ],
   "headline": {
-    "mer_7d": 1.8384,
+    "mer_7d": 1.8329,
     "mer_target": 3.24,
     "breakeven_mer_before_overhead": 1.46,
     "stance": "give_back",
@@ -1444,7 +1454,8 @@
     "first_holdout_not_before": "2027-01-01",
     "first_to_give_back": [
       "tiktok",
-      "meta"
+      "meta",
+      "bing"
     ],
     "blended_ncac": null,
     "first_order_value": null,
@@ -1464,7 +1475,7 @@
   },
   "intl_meta_budget_calls": {
     "as_of": "2026-12-02",
-    "status": "OK",
+    "status": "PENDING_INPUT",
     "advisory": true,
     "lines": [
       {
@@ -1518,18 +1529,18 @@
       {
         "code": "US",
         "display_name": "Meta USA",
-        "action": "CUT_20",
-        "reason": "roas_7d 1.83x < 2.0",
+        "action": "INSUFFICIENT_DATA",
+        "reason": "missing 7d spend, purchases or platform ROAS",
         "advisory": true,
         "cooldown_until": null,
-        "roas_7d": 1.83,
+        "roas_7d": null,
         "roas_7d_source": "meta_platform_reported",
         "roas_shopify_total_7d": null,
         "roas_product_only_7d": null,
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 291720.73
+        "spend_7d": null
       }
     ]
   }
