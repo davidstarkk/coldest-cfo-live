@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "source": "daily_inputs",
   "note": "Per-day advertising_sources for the public mirror. display_state is registry-first (off|zero|spend|pending_backfill). google_ads/meta/tiktok_ads/whatnot from data.db; applovin from applovin_ads_daily.json with data.db fallback; bing/reddit/snapchat/chatgpt/pinterest/taboola/outbrain/spotify from durable daily files; x_ads from x_ads_daily.json (spend = platform billed, spend_d2c = platform spend, cash_cost missing unless billed in the source). Carry-forward is display-only.",
   "by_date": {
@@ -30070,7 +30070,7 @@
     },
     "2026-12-02": {
       "meta": {
-        "spend": 23216.4,
+        "spend": 23244.16,
         "clicks": null,
         "conversions": null,
         "revenue": null,
@@ -30080,13 +30080,13 @@
         "live": true,
         "complete": true,
         "closed_day": true,
-        "updated_at": "2026-12-03T14:28:02.460718+00:00",
+        "updated_at": "2026-12-03T20:48:05.506111+00:00",
         "platform_revenue": null,
         "platform_roas_status": "unavailable_spend_only",
         "display_state": "spend",
-        "display_amount": 23216.4,
+        "display_amount": 23244.16,
         "last_confirmed_date": "2026-12-02",
-        "last_confirmed_amount": 23216.4,
+        "last_confirmed_amount": 23244.16,
         "owner_bot": "Meta \u00b7 Ad Buyer"
       },
       "google_ads": {
@@ -30408,6 +30408,72 @@
       }
     },
     "2026-12-03": {
+      "meta": {
+        "spend": 13662.9,
+        "clicks": null,
+        "conversions": null,
+        "revenue": null,
+        "impressions": null,
+        "roas": null,
+        "source": "daily_inputs.meta",
+        "live": true,
+        "complete": true,
+        "closed_day": true,
+        "updated_at": "2026-12-04T14:27:37.964357+00:00",
+        "platform_revenue": null,
+        "platform_roas_status": "unavailable_spend_only",
+        "display_state": "spend",
+        "display_amount": 13662.9,
+        "last_confirmed_date": "2026-12-03",
+        "last_confirmed_amount": 13662.9,
+        "owner_bot": "Meta \u00b7 Ad Buyer"
+      },
+      "google_ads": {
+        "spend": 1549.58,
+        "clicks": null,
+        "conversions": null,
+        "revenue": 1583.04,
+        "impressions": null,
+        "roas": 1.03,
+        "source": "daily_inputs.google_ads",
+        "live": true,
+        "complete": true,
+        "closed_day": true,
+        "updated_at": "2026-12-04T14:26:00.375349+00:00",
+        "platform_revenue": 1583.04,
+        "platform_roas": 1.03,
+        "platform_roas_status": "verified",
+        "revenue_basis": "platform_reported_conversion_date",
+        "roas_label": "platform-reported",
+        "value_conversion_date": 1583.04,
+        "value_click_date": null,
+        "roas_click_date": null,
+        "roas_elevar_adjusted": null,
+        "elevar_ratio": 1.657,
+        "elevar_status": "ok",
+        "matured": null,
+        "pulled_at": null,
+        "display_state": "spend",
+        "display_amount": 1549.58,
+        "last_confirmed_date": "2026-12-03",
+        "last_confirmed_amount": 1549.58,
+        "owner_bot": "Google \u00b7 Ads"
+      },
+      "tiktok_ads": {
+        "spend": 2688.57,
+        "shopify_spend": 1500.42,
+        "shop_spend": 985.36,
+        "unallocated_spend": 202.79,
+        "complete": false,
+        "closed_day": true,
+        "source": "Pipeboard TikTok Ads MCP; standard + GMV Max, hourly aligned",
+        "coverage_status": null,
+        "display_state": "spend",
+        "display_amount": 2688.57,
+        "last_confirmed_date": "2026-12-03",
+        "last_confirmed_amount": 2688.57,
+        "owner_bot": null
+      },
       "applovin": {
         "spend": 129.54,
         "clicks": 95,
@@ -30426,6 +30492,7 @@
         "platform_revenue_0d": 340.7,
         "platform_roas": 6.37,
         "revenue_basis": "platform_reported (AppLovin chka_usd_7d, attribution_mode=click)",
+        "spend_daily_inputs": 129.54,
         "campaigns": [
           {
             "id": "",
@@ -30463,6 +30530,17 @@
         "last_confirmed_date": "2026-12-03",
         "last_confirmed_amount": 129.54,
         "owner_bot": "Applovin Bot (71ef12e8-05c1-4425-aeac-3f3281b78d40)"
+      },
+      "whatnot": {
+        "spend": 1177.06,
+        "revenue": 12951.65,
+        "complete": true,
+        "source": "daily_inputs.whatnot",
+        "display_state": "spend",
+        "display_amount": 1177.06,
+        "last_confirmed_date": "2026-12-03",
+        "last_confirmed_amount": 1177.06,
+        "owner_bot": null
       },
       "bing_ads": {
         "spend": null,
