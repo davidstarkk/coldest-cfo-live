@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-03",
-  "computed_at": "2026-12-04T14:29:17Z",
+  "computed_at": "2026-12-04T14:50:33Z",
   "for": "Jarvis / Grok and the channel bots. Advisory: no budget is written from this file.",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -37,24 +37,20 @@
     }
   },
   "portfolio": {
-    "mer_7d": 1.7478,
-    "mer_30d": 1.9632,
+    "mer_7d": 1.7463,
+    "mer_30d": 1.9625,
     "mer_target": 3.24,
     "mer_gap": -1.49,
     "stance": "below_target",
     "d2c_revenue_7d": 627784.85,
-    "d2c_spend_7d": 359185.73,
-    "channel_spend_7d": 359185.73,
-    "spend_judged_pct": 85.6,
-    "spend_in_auto_mode_pct": 12.8,
+    "d2c_spend_7d": 359485.67,
+    "channel_spend_7d": 359485.67,
+    "spend_judged_pct": 88.4,
+    "spend_in_auto_mode_pct": 12.9,
     "excluded_from_d2c_spend": [
       {
         "channel": "bing",
         "reason": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0"
-      },
-      {
-        "channel": "snapchat",
-        "reason": "snapchat_ads_daily.json has no row (not pulled / unverified) - missing, not $0"
       }
     ],
     "mer_target_scope": "total_company",
@@ -62,7 +58,9 @@
     "stance_on_target_scope": "give_back"
   },
   "summary": {
-    "act_now": [],
+    "act_now": [
+      "snapchat"
+    ],
     "by_verdict": {
       "cut": [
         "meta"
@@ -76,7 +74,6 @@
         "chatgpt",
         "pinterest",
         "reddit",
-        "snapchat",
         "spotify"
       ],
       "not_launched": [
@@ -87,6 +84,7 @@
         "x"
       ],
       "raise": [
+        "snapchat",
         "tiktok"
       ]
     },
@@ -233,29 +231,25 @@
       "label": "Snapchat",
       "mode": "auto",
       "owner_bot": "snapchat ads bot",
-      "verdict": "insufficient",
-      "rule_says": "Not enough data",
-      "actionable": false,
-      "blockers": [
-        "feed_gap:6/7 days measured"
-      ],
-      "cautions": [
-        "ROAS from daily_inputs.platform_roas, not the channel daily file"
-      ],
-      "spend_7d": 9867.03,
-      "spend_days_measured": 6,
-      "roas_7d": null,
+      "verdict": "raise",
+      "rule_says": "Scale +20%",
+      "actionable": true,
+      "blockers": [],
+      "cautions": [],
+      "spend_7d": 10166.97,
+      "spend_days_measured": 7,
+      "roas_7d": 11.65,
       "roas_days": 7,
-      "roas_source": "channel daily file + daily_inputs.platform_roas",
-      "platform_revenue_7d": null,
+      "roas_source": "channel daily file",
+      "platform_revenue_7d": 118447.71,
       "roas_prior_7d": 10.4,
       "spend_prior_7d": 6702.84,
       "raise_above_roas": 2.8,
       "cut_below_roas": 2.0,
       "band_source": "global",
       "tracking_status": "OK",
-      "feed_status": "stale",
-      "last_measured_day": "2026-12-02",
+      "feed_status": "fresh",
+      "last_measured_day": "2026-12-03",
       "last_change": {
         "date": "2026-11-23",
         "action": null
@@ -266,7 +260,8 @@
         "spend_7d": 9946.63,
         "tier": "Lead",
         "tier_label": "Lead (view-through dominated; swipe-only 0.82x)",
-        "tracking": "OK; swipe-only Launch 0.82x (0.75x 11/23-26, 0.87x 11/27-29); 92% of Launch value is view-through"
+        "tracking": "OK; swipe-only Launch 0.82x (0.75x 11/23-26, 0.87x 11/27-29); 92% of Launch value is view-through",
+        "roas_gap_pct": 9.0
       },
       "mmm_verdict": null
     },
@@ -638,27 +633,6 @@
         "status": "working",
         "note": "11/23 closed-day row requested from BING ADS 11/24.",
         "at": "2026-11-24T09:46:58-05:00"
-      }
-    },
-    {
-      "id": "feed.snapchat",
-      "severity": "high",
-      "channel": "snapchat",
-      "owner": "snapchat ads bot",
-      "title": "Snapchat: no measured row since 2026-12-02",
-      "detail": "snapchat_ads_daily.json has no measured row for 2026-12-03. The platform reported spend on 2026-12-03 ($299.94). Write one row per closed Eastern day (spend, platform purchase value, complete / closed_day). A paused channel still needs its measured $0 row.",
-      "first_seen": "2026-12-04",
-      "age_days": 0,
-      "evidence": {
-        "missing_days": [
-          "2026-12-03"
-        ],
-        "last_measured_day": "2026-12-02"
-      },
-      "ack": {
-        "status": "done",
-        "note": "12/3: 12/2 measured row backfilled by Snapchat Ads bot, commit 9624cc0d",
-        "at": "2026-12-03T10:15:50-05:00"
       }
     },
     {
@@ -1823,7 +1797,7 @@
   "growth": {
     "file": "ads_throttle/growth_brief.json",
     "headline": {
-      "mer_7d": 1.7478,
+      "mer_7d": 1.7463,
       "mer_target": 3.24,
       "breakeven_mer_before_overhead": 1.46,
       "stance": "give_back",
@@ -1832,7 +1806,8 @@
       "first_holdout_not_before": "2027-01-01",
       "first_to_give_back": [
         "meta",
-        "tiktok"
+        "tiktok",
+        "snapchat"
       ],
       "blended_ncac": null,
       "first_order_value": null,
@@ -1853,7 +1828,7 @@
   },
   "intl_meta_budget_calls": {
     "as_of": "2026-12-03",
-    "status": "OK",
+    "status": "PENDING_INPUT",
     "advisory": true,
     "lines": [
       {
@@ -1907,19 +1882,30 @@
       {
         "code": "US",
         "display_name": "Meta USA",
-        "action": "CUT_20",
-        "reason": "roas_7d 1.70x < 2.0",
+        "action": "INSUFFICIENT_DATA",
+        "reason": "missing 7d spend, purchases or platform ROAS",
         "advisory": true,
         "cooldown_until": null,
-        "roas_7d": 1.7,
+        "roas_7d": null,
         "roas_7d_source": "meta_platform_reported",
         "roas_shopify_total_7d": null,
         "roas_product_only_7d": null,
         "shopify_total_revenue_7d": null,
         "shopify_product_revenue_7d": null,
         "shipping_duties_share_pct": null,
-        "spend_7d": 274918.87
+        "spend_7d": null
       }
     ]
-  }
+  },
+  "flags": [
+    {
+      "id": "intl_meta.pending_input",
+      "severity": "high",
+      "status": "PENDING_INPUT",
+      "advisory": true,
+      "title": "International Meta input feed is missing; dollars are null, not $0",
+      "ok": null,
+      "date": "2026-12-03"
+    }
+  ]
 }
