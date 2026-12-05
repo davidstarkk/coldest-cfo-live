@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-03",
-  "computed_at": "2026-12-04T14:50:33Z",
+  "computed_at": "2026-12-04T15:34:20Z",
   "for": "Jarvis / Grok and David. Advisory: no budget is written from this file and no channel verdict is issued here (ads_throttle/cfo_brief.json holds the rule).",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -14,18 +14,18 @@
     "compared_mer_7d": 2.7,
     "adopted": false,
     "adopted_note": "Advisory until David sets global.portfolio_governor in ads_throttle/settings.json. It orders channels; it does not change any channel's rule verdict.",
-    "mer_7d": 1.7463,
+    "mer_7d": 1.7452,
     "mer_target": 3.24,
     "stance": "give_back",
     "d2c_revenue_7d": 627784.85,
-    "d2c_spend_7d": 359485.67,
+    "d2c_spend_7d": 359715.76,
     "spend_the_target_supports_at_this_revenue": 193760.76,
-    "spend_above_that": 165724.91,
+    "spend_above_that": 165955.0,
     "total_company_mer_7d": 2.7,
     "target_scope_note": "David 11/12: 3.24 is a total-company target, he believes \u2014 where the company is making money, not just breaking even. Shopify D2C MER is read against D2C break-even instead.",
     "breakeven_mer_before_overhead": 1.46,
     "mer_vs_breakeven": 0.29,
-    "spend_reading_hold_or_raise_pct": 21.7,
+    "spend_reading_hold_or_raise_pct": 22.1,
     "rule_conflict": false,
     "give_back_order": [
       {
@@ -44,13 +44,25 @@
         "channel": "tiktok",
         "label": "TikTok (website)",
         "spend_7d": 26424.09,
-        "share_of_spend_pct": 7.5,
+        "share_of_spend_pct": 7.4,
         "roas_7d": 3.36,
         "marginal_roas": 1.71,
         "ranked_on": "marginal_roas",
         "rule_verdict": "raise",
         "mode": "view",
         "who_can_act": "David"
+      },
+      {
+        "channel": "bing",
+        "label": "Bing",
+        "spend_7d": 1676.68,
+        "share_of_spend_pct": 0.5,
+        "roas_7d": 4.27,
+        "marginal_roas": 5.55,
+        "ranked_on": "marginal_roas",
+        "rule_verdict": "raise",
+        "mode": "auto",
+        "who_can_act": "Grok"
       },
       {
         "channel": "snapchat",
@@ -76,11 +88,6 @@
         "channel": "applovin",
         "spend_7d": 10460.97,
         "why": "disputed read"
-      },
-      {
-        "channel": "bing",
-        "spend_7d": 1446.59,
-        "why": "no full 7-day read"
       }
     ],
     "basis": "Ordered by what the last added dollars returned (marginal block) where spend rose, else by 7-day platform ROAS; lowest first. Disputed and unread channels are left out, not guessed."
@@ -177,15 +184,17 @@
         "label": "Bing",
         "window": "2026-11-27..2026-12-03",
         "prior_window": "2026-11-20..2026-11-26",
-        "spend": 1446.59,
+        "spend": 1676.68,
         "spend_prior": 1020.52,
-        "revenue": 6705.94,
+        "revenue": 7157.55,
         "revenue_prior": 3515.62,
-        "roas": null,
+        "roas": 4.27,
         "roas_prior": 3.44,
-        "marginal_roas": null,
-        "read": "insufficient",
-        "why": "needs a full 7-day platform read in both weeks (7/7, 6/7)"
+        "marginal_roas": 5.55,
+        "spend_change": 656.16,
+        "revenue_change": 3641.93,
+        "spend_change_pct": 64.3,
+        "read": "added_spend"
       },
       "x": {
         "label": "X",
@@ -232,7 +241,7 @@
       "returning_net_sales": null,
       "new_share_of_net_sales_pct": null,
       "first_order_value": null,
-      "d2c_ad_spend": 359485.67,
+      "d2c_ad_spend": 359715.76,
       "blended_ncac": null,
       "new_customer_mer": null
     },
@@ -463,13 +472,13 @@
         "whatnot": 94804.99
       },
       "ad_spend": {
-        "d2c": 359485.67,
+        "d2c": 359715.76,
         "amazon": 36061.77,
         "tiktok_shop": 11845.0,
         "whatnot": 5714.58
       },
       "total_revenue": 1115133.3,
-      "total_ad_spend": 413107.02,
+      "total_ad_spend": 413337.11,
       "total_mer": 2.7,
       "d2c_mer": 1.75,
       "amazon_tacos_pct": 15.6,
@@ -487,13 +496,13 @@
         "whatnot": 255281.54
       },
       "ad_spend": {
-        "d2c": 799640.33,
+        "d2c": 799870.42,
         "amazon": 119682.31,
         "tiktok_shop": 80541.56,
         "whatnot": 23906.83
       },
       "total_revenue": 3375292.03,
-      "total_ad_spend": 1023771.03,
+      "total_ad_spend": 1024001.12,
       "total_mer": 3.3,
       "d2c_mer": 1.96,
       "amazon_tacos_pct": 18.6,
@@ -1300,18 +1309,18 @@
       "bing": {
         "label": "Bing",
         "mode": "auto",
-        "spend_7d": 1446.59,
-        "score": "5/7",
+        "spend_7d": 1676.68,
+        "score": "7/7",
         "checks": [
           {
             "id": "feed_14_of_14",
-            "pass": false,
-            "detail": "14-day strip #############."
+            "pass": true,
+            "detail": "14-day strip ##############"
           },
           {
             "id": "full_7d_read",
-            "pass": false,
-            "detail": "6/7 days with a platform read"
+            "pass": true,
+            "detail": "7/7 days with a platform read"
           },
           {
             "id": "tracking_ok",
@@ -1339,14 +1348,11 @@
             "detail": "0 of 3 worse"
           }
         ],
-        "failing": [
-          "feed_14_of_14",
-          "full_7d_read"
-        ],
-        "suggestion": "review_auto"
+        "failing": [],
+        "suggestion": "keep_auto"
       }
     },
-    "spend_ready_or_auto_pct": 2.9,
+    "spend_ready_or_auto_pct": 3.3,
     "note": "A suggestion, not a switch: mode in ads_throttle/settings.json stays David's and Grok's. Meta is frozen by David's carve-out whatever the score."
   },
   "grok_requests": {
@@ -1439,7 +1445,7 @@
     }
   ],
   "headline": {
-    "mer_7d": 1.7463,
+    "mer_7d": 1.7452,
     "mer_target": 3.24,
     "breakeven_mer_before_overhead": 1.46,
     "stance": "give_back",
@@ -1449,7 +1455,7 @@
     "first_to_give_back": [
       "meta",
       "tiktok",
-      "snapchat"
+      "bing"
     ],
     "blended_ncac": null,
     "first_order_value": null,

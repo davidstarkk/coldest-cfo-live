@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-03",
-  "computed_at": "2026-12-04T14:50:33Z",
+  "computed_at": "2026-12-05T13:50:56Z",
   "for": "Jarvis / Grok and the channel bots. Advisory: no budget is written from this file.",
   "action_exclusions": {
     "file": "ops/plan/action_exclusions.json",
@@ -37,28 +37,24 @@
     }
   },
   "portfolio": {
-    "mer_7d": 1.7463,
-    "mer_30d": 1.9625,
+    "mer_7d": 1.7452,
+    "mer_30d": 1.962,
     "mer_target": 3.24,
     "mer_gap": -1.49,
     "stance": "below_target",
     "d2c_revenue_7d": 627784.85,
-    "d2c_spend_7d": 359485.67,
-    "channel_spend_7d": 359485.67,
-    "spend_judged_pct": 88.4,
+    "d2c_spend_7d": 359715.76,
+    "channel_spend_7d": 359715.76,
+    "spend_judged_pct": 88.8,
     "spend_in_auto_mode_pct": 12.9,
-    "excluded_from_d2c_spend": [
-      {
-        "channel": "bing",
-        "reason": "bing_ads_daily.json has no row (not pulled / unverified) - missing, not $0"
-      }
-    ],
+    "excluded_from_d2c_spend": [],
     "mer_target_scope": "total_company",
     "total_company_mer_7d": 2.7,
     "stance_on_target_scope": "give_back"
   },
   "summary": {
     "act_now": [
+      "bing",
       "snapchat"
     ],
     "by_verdict": {
@@ -70,7 +66,6 @@
         "google"
       ],
       "insufficient": [
-        "bing",
         "chatgpt",
         "pinterest",
         "reddit",
@@ -84,12 +79,13 @@
         "x"
       ],
       "raise": [
+        "bing",
         "snapchat",
         "tiktok"
       ]
     },
-    "open_asks": 11,
-    "open_asks_high": 1,
+    "open_asks": 10,
+    "open_asks_high": 0,
     "feed_status": "degraded"
   },
   "channels": {
@@ -314,27 +310,25 @@
       "label": "Bing",
       "mode": "auto",
       "owner_bot": "Bing Ads bot",
-      "verdict": "insufficient",
-      "rule_says": "Not enough data",
-      "actionable": false,
-      "blockers": [
-        "feed_gap:6/7 days measured"
-      ],
+      "verdict": "raise",
+      "rule_says": "Scale +20%",
+      "actionable": true,
+      "blockers": [],
       "cautions": [],
-      "spend_7d": 1446.59,
-      "spend_days_measured": 6,
-      "roas_7d": null,
-      "roas_days": 6,
+      "spend_7d": 1676.68,
+      "spend_days_measured": 7,
+      "roas_7d": 4.27,
+      "roas_days": 7,
       "roas_source": "channel daily file",
-      "platform_revenue_7d": null,
+      "platform_revenue_7d": 7157.55,
       "roas_prior_7d": 3.44,
       "spend_prior_7d": 1020.52,
       "raise_above_roas": 2.8,
       "cut_below_roas": 2.0,
       "band_source": "global",
       "tracking_status": "OK",
-      "feed_status": "stale",
-      "last_measured_day": "2026-12-02",
+      "feed_status": "fresh",
+      "last_measured_day": "2026-12-03",
       "last_change": {
         "date": "2026-11-24",
         "action": null
@@ -345,7 +339,8 @@
         "spend_7d": 1296.36,
         "tier": "Steady",
         "tier_label": "Steady (brand-only, small spend)",
-        "tracking": "OK"
+        "tracking": "OK",
+        "roas_gap_pct": 6.8
       },
       "mmm_verdict": null
     },
@@ -615,27 +610,6 @@
   },
   "asks": [
     {
-      "id": "feed.bing",
-      "severity": "high",
-      "channel": "bing",
-      "owner": "Bing Ads bot",
-      "title": "Bing: no measured row since 2026-12-02",
-      "detail": "bing_ads_daily.json has no measured row for 2026-12-03. Write one row per closed Eastern day (spend, platform purchase value, complete / closed_day). A paused channel still needs its measured $0 row.",
-      "first_seen": "2026-12-04",
-      "age_days": 0,
-      "evidence": {
-        "missing_days": [
-          "2026-12-03"
-        ],
-        "last_measured_day": "2026-12-02"
-      },
-      "ack": {
-        "status": "working",
-        "note": "11/23 closed-day row requested from BING ADS 11/24.",
-        "at": "2026-11-24T09:46:58-05:00"
-      }
-    },
-    {
       "id": "roas.applovin.disputed",
       "severity": "high",
       "channel": "applovin",
@@ -643,7 +617,7 @@
       "title": "AppLovin: CFO reads 2.72x, Grok reads 4.11x \u2014 the rule lands in different bands",
       "detail": "CFO 7d platform ROAS 2.72x (channel daily file, 2026-11-27..2026-12-03) says hold; Grok ranking 2026-11-30 says 4.11x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
       "first_seen": "2026-11-29",
-      "age_days": 5,
+      "age_days": 6,
       "evidence": {
         "cfo_roas_7d": 2.72,
         "grok_roas_7d": 4.11,
@@ -663,7 +637,7 @@
       "title": "Google Ads: CFO reads 1.71x, Grok reads 8.59x \u2014 the rule lands in different bands",
       "detail": "CFO 7d platform ROAS 1.71x (daily_inputs.platform_roas, 2026-11-27..2026-12-03) says cut; Grok ranking 2026-11-30 says 8.59x (raise). Agree one basis (conversion date vs click date, primary conversions, campaign scope) and write it to settings.json channels.<channel>.notes; no raise or cut until then.",
       "first_seen": "2026-11-09",
-      "age_days": 25,
+      "age_days": 26,
       "evidence": {
         "cfo_roas_7d": 1.71,
         "grok_roas_7d": 8.59,
@@ -683,7 +657,7 @@
       "title": "X: spend stopped after 2026-11-30 with no entry in changes.json",
       "detail": "Log the pause in ads_throttle/changes.json (date, channel, action, old_budget, new_budget, by) so the change-outcome history stays complete.",
       "first_seen": "2026-12-03",
-      "age_days": 1,
+      "age_days": 2,
       "evidence": {
         "last_spend_day": "2026-11-30"
       },
@@ -701,7 +675,7 @@
       "title": "8 winning Meta creative(s) not yet on any other channel",
       "detail": "\"best tumbler for gifting- Copy\" (3.52x on $2,718), \"David's email - New Drop | BFCMR SA03\" (3.91x on $2,546), \"New Sales Ad | BFCMR SA01\" (4.14x on $1,916), \"PENDING PERMISSIONS | T2#2 | @coldestsami08 | 7548496099791670559 | moms-school-runs | copy-proven\" (3.76x on $1,753), \"EV#2 - 16 - Copy\" (3.44x on $980). Rebuild each for the channels in `not_on` (the landing page and Meta ad id are in creatives.winners) and add one entry per launch to ads_throttle/creative_ports.json; a creative that does not fit a channel gets status \"rejected\" with a one-line note.",
       "first_seen": "2026-11-12",
-      "age_days": 22,
+      "age_days": 23,
       "evidence": {
         "creative_ids": [
           "21f428981646c9d1bdcc84f6dbb987c6",
@@ -725,10 +699,10 @@
       "severity": "medium",
       "channel": null,
       "owner": "CFO creative routine",
-      "title": "ads_throttle/creative_winners.json is 25 days old",
+      "title": "ads_throttle/creative_winners.json is 26 days old",
       "detail": "Last Adnova snapshot 2026-11-10T00:07:07.178Z. The daily creative routine (ops/creative/ROUTINE.md) did not run or could not push.",
       "first_seen": "2026-11-12",
-      "age_days": 22,
+      "age_days": 23,
       "ack": {
         "status": "working",
         "note": "Owner CFO creative routine; flagged for Builder, not routable from Jarvis.",
@@ -740,20 +714,20 @@
       "severity": "medium",
       "channel": null,
       "owner": "mmm-refit.yml (weekly)",
-      "title": "ads_throttle/mmm_recommendation.json is 30 days old",
+      "title": "ads_throttle/mmm_recommendation.json is 31 days old",
       "detail": "Last written 2026-11-04T16:05:21Z; expected at most 8 days old (mmm-refit.yml (weekly)). The dashboard is showing old data from it.",
       "first_seen": "2026-11-13",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "id": "file.shopify_attribution.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO box ShopifyQL sync (daily)",
-      "title": "shopify_attribution_daily.json is 35 days old",
+      "title": "shopify_attribution_daily.json is 36 days old",
       "detail": "Last written 2026-10-30; expected at most 2 days old (CFO box ShopifyQL sync (daily)). The dashboard is showing old data from it.",
       "first_seen": "2026-11-09",
-      "age_days": 25,
+      "age_days": 26,
       "ack": {
         "status": "working",
         "note": "Owner is CFO box ShopifyQL sync; not routable from Jarvis today, flagged for Builder fix.",
@@ -768,27 +742,27 @@
       "title": "Grok asked: Add international (CA/UK/AU Meta) rows to the Ad Channels tab so this spend rolls into the totals. International Meta ca",
       "detail": "Asked 2026-11-14 by International Meta Bot. Answer it in ads_throttle/cfo_answers.json (and build the block with the new-brief-field skill if it should be read every morning).",
       "first_seen": "2026-11-15",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "id": "growth.inventory.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-      "title": "growth/shopify_inventory.json is 24 days old",
+      "title": "growth/shopify_inventory.json is 25 days old",
       "detail": "Run the Shopify inventory pull and ingest it with cfo_backend/growth_feeds.py.",
       "first_seen": "2026-11-14",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "id": "growth.new_customers.stale",
       "severity": "medium",
       "channel": null,
       "owner": "CFO growth routine (ops/growth/ROUTINE.md)",
-      "title": "growth/shopify_customers_daily.json is 24 days old",
+      "title": "growth/shopify_customers_daily.json is 25 days old",
       "detail": "Run the Shopify pull for new vs returning customers and ingest it with cfo_backend/growth_feeds.py.",
       "first_seen": "2026-11-13",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "id": "tracking.new_customer_utm_coverage",
@@ -798,7 +772,7 @@
       "title": "Only 49.5% of new-customer orders carry a UTM",
       "detail": "New-customer CAC per channel is withheld until coverage reaches 80%. Check that every paid channel's ads carry utm_source and utm_medium.",
       "first_seen": "2026-11-11",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "id": "history.backfill",
@@ -808,7 +782,7 @@
       "title": "Media-mix model has 34 of 180 usable days",
       "detail": "Without a backfill it is ready about 2027-03-28. Backfill per-channel spend back to 2026-05-07 (ops/growth/ROUTINE.md, History backfill).",
       "first_seen": "2026-11-11",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "id": "inventory.low_cover",
@@ -818,7 +792,7 @@
       "title": "1 selling product(s) under 21 days of stock: COLDEST 36oz Limitless Ultra v8",
       "detail": "Information, not a block (David 11/12: ads on a sold-out product are fine while they convert). Watch conversion on ads that land on these. Shopify-reported units; the warehouse count is not in this feed.",
       "first_seen": "2026-11-11",
-      "age_days": 23,
+      "age_days": 24,
       "evidence": {
         "products": [
           "COLDEST 36oz Limitless Ultra v8"
@@ -1560,7 +1534,7 @@
     "file": "ads_throttle/creative_winners.json",
     "as_of": "2026-11-09",
     "snapshot_at": "2026-11-10T00:07:07.178Z",
-    "age_days": 25,
+    "age_days": 26,
     "source": "Adnova insights by creative (Meta, last 7 days, platform-reported, 7-day click / 1-day view)",
     "rule": {
       "min_roas": 2.8,
@@ -1797,7 +1771,7 @@
   "growth": {
     "file": "ads_throttle/growth_brief.json",
     "headline": {
-      "mer_7d": 1.7463,
+      "mer_7d": 1.7452,
       "mer_target": 3.24,
       "breakeven_mer_before_overhead": 1.46,
       "stance": "give_back",
@@ -1807,7 +1781,7 @@
       "first_to_give_back": [
         "meta",
         "tiktok",
-        "snapchat"
+        "bing"
       ],
       "blended_ncac": null,
       "first_order_value": null,
