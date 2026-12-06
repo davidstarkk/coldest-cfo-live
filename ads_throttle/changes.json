@@ -3043,5 +3043,49 @@
       "note": "Not yet measured."
     },
     "note": "Bid-cap change logged in budget fields with before=after because budget did not change."
+  },
+  {
+    "date": "2026-12-05",
+    "channel": "bing",
+    "window": null,
+    "trailing_7d_roas": null,
+    "trailing_7d_roas_source": "Not computed; owner stop order, not a ROAS-rule action.",
+    "rule_band": "pause",
+    "recommended_action": "Channel pause: Brand Search 607657866 ($124.67/day) and Performance Max 607691062 ($65.46/day) set Active -> Paused. All 29 campaigns in account 141681759 now read Paused (JS_ campaigns untouched, already paused). Live Bing daily budget $190.13 -> $0.",
+    "authority": {
+      "who": "David (owner)",
+      "reference": "David 2026-12-05 11:39 PM ET (Jarvis chat, verbatim): \"pause bing\""
+    },
+    "owner_bot": "BING ADS",
+    "platform_ids": {
+      "campaigns": [
+        "607657866",
+        "607691062"
+      ],
+      "adgroups": []
+    },
+    "budget": {
+      "before": 190.13,
+      "after": 0,
+      "currency": "USD"
+    },
+    "api_readback": {
+      "at": "2026-12-05T23:39:57-05:00",
+      "confirmed": true,
+      "detail": "Pipeboard update verification confirmed for both; get_microsoft_ads_campaigns readback shows every campaign Paused. Budgets unchanged ($124.67 / $65.46); logged in ops budget_ledger.jsonl."
+    },
+    "next_eligible_date": null,
+    "observed_outcome": {
+      "date": null,
+      "unknown": true,
+      "source_coverage": {
+        "measured_days": 0,
+        "window_days": 0,
+        "status": "unverified"
+      },
+      "trailing_7d_roas": null,
+      "note": "Relaunch needs David's word."
+    },
+    "note": "Budget after=0 reflects paused status; campaign daily budgets themselves were not changed."
   }
 ]
