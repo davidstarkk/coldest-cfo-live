@@ -1095,5 +1095,117 @@
     "roas_source": "n/a"
    }
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "windows": {
+   "7d": "2026-11-30..2026-12-06",
+   "prior_7d": "2026-11-23..2026-11-29 (re-read)",
+   "28d": "2026-11-09..2026-12-06"
+  },
+  "definitions": {
+   "roas": "platform-reported, all 7 days (no event exclusion this week)",
+   "note": "Ranking steers attention and test volume only; authorizes no budget move."
+  },
+  "method": "Meta act_24723036 Pipeboard account+ad insights; Google GAQL 5108535701 customer daily conv-date/click-date; Snap/AppLovin/Bing/X/TikTok from CFO feed origin/master 41e0c85 (read via git show) plus 12/7 channel-bot heartbeats; Amazon and Pinterest blocked (Pipeboard access control); TikTok revenue null in feed.",
+  "totals": {
+   "cfo_mer_7d_pooled": 1.2787,
+   "cfo_mer_30d_pooled": 1.8448,
+   "mer_target": 3.24,
+   "mer_status": "PARTIAL_DAILY_INPUTS",
+   "total_company_mer_7d_growth_brief": 2.75
+  },
+  "ranking": [
+   {
+    "rank": 1,
+    "channel": "snapchat",
+    "roas_7d": 12.33,
+    "spend_7d": 5472,
+    "prior_roas": 10.95,
+    "prior_spend": 9947,
+    "roas_28d": 10.87,
+    "spend_wow_pct": -45,
+    "tier": "Steady (view-through heavy; Launch swipe-only 1.09x)",
+    "tracking": "ok, flag_only"
+   },
+   {
+    "rank": 2,
+    "channel": "google",
+    "roas_7d": 9.15,
+    "basis": "conversion-date",
+    "spend_7d": 17514,
+    "prior_roas": 8.99,
+    "prior_spend": 31146,
+    "roas_28d": 9.63,
+    "click_date_7d": 2.73,
+    "cfo_feed_roas_7d": 1.48,
+    "spend_wow_pct": -44,
+    "tier": "Lead",
+    "tracking": "basis mismatch vs CFO feed"
+   },
+   {
+    "rank": 3,
+    "channel": "applovin",
+    "roas_7d": 3.78,
+    "spend_7d": 5420,
+    "prior_roas": 2.32,
+    "prior_spend": 6011,
+    "roas_28d": 2.98,
+    "spend_wow_pct": -10,
+    "tier": "Steady (scale-sensitive; $100/day cap)"
+   },
+   {
+    "rank": 4,
+    "channel": "bing",
+    "roas_7d": 3.6,
+    "roas_7d_unrestated": 3.13,
+    "spend_7d": 1380,
+    "prior_roas": 5.09,
+    "prior_spend": 1296,
+    "roas_28d": 3.09,
+    "spend_wow_pct": 6,
+    "tier": "Steady, PAUSED by David 12/5"
+   },
+   {
+    "rank": 5,
+    "channel": "meta",
+    "roas_7d": 1.61,
+    "spend_7d": 165331,
+    "prior_roas": 1.93,
+    "prior_spend": 246022,
+    "roas_28d": 1.97,
+    "spend_wow_pct": -33,
+    "tier": "Lagging"
+   },
+   {
+    "rank": null,
+    "channel": "x_ads",
+    "roas_7d": null,
+    "spend_7d": 155,
+    "tier": "not enough data (paused 12/1)"
+   },
+   {
+    "rank": null,
+    "channel": "amazon",
+    "tier": "not enough data (Pipeboard access control hides US seller account; 2 failures 12/7)"
+   },
+   {
+    "rank": null,
+    "channel": "pinterest",
+    "tier": "not enough data (Pipeboard access control: account 549760871033 not exposed)"
+   },
+   {
+    "rank": null,
+    "channel": "tiktok",
+    "spend_7d": 30002,
+    "tier": "not enough data (no verified revenue in feed)"
+   },
+   {
+    "rank": null,
+    "channel": "reddit/chatgpt/taboola/outbrain",
+    "tier": "off / no spend"
+   }
+  ],
+  "change_vs_prev": "AppLovin passes Bing for 3rd; Amazon and X drop out (no data / paused); Meta 1.94x->1.61x on -33% spend; Google conv-date holds ~9x on -44% spend."
  }
 ]
