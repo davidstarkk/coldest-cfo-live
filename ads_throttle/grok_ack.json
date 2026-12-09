@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08T09:55:00-05:00",
+  "updated_at": "2026-12-09T09:55:00-05:00",
   "by": "Jarvis",
   "acks": {
     "feed.bing": {
       "status": "working",
-      "note": "12/6 measured $0 row is in; missing closed day is now 2026-12-07. Bing paused by David 12/5, so the row should be measured $0. Route BING ADS to write it today.",
-      "at": "2026-12-08T09:55:00-05:00",
+      "note": "12/7 measured $0 row is in (commit 31d92c4); missing closed day is now 2026-12-08. Bing paused by David 12/5, so the row should be measured $0. Route BING ADS to write it today.",
+      "at": "2026-12-09T09:55:00-05:00",
       "by": "Jarvis"
     },
     "feed.chatgpt": {
@@ -120,8 +120,8 @@
     },
     "feed.snapchat": {
       "status": "working",
-      "note": "12/6 row is in; missing closed day is now 2026-12-07 (platform reported $300.00). Route SNAPCHAT ADS to write the 12/7 row today.",
-      "at": "2026-12-08T09:55:00-05:00",
+      "note": "Still missing: snapchat_ads_daily.json has no measured row for 2026-12-07 or 2026-12-08 (last measured 12/6). Platform reported $300.00 on 12/7 and $164.64 on 12/8. 12/7 row requested 12/8 not yet written. Route SNAPCHAT ADS to write both rows today.",
+      "at": "2026-12-09T09:55:00-05:00",
       "by": "Jarvis"
     },
     "changes.x.unlogged": {
@@ -203,6 +203,12 @@
       "status": "done",
       "note": "Brief act_now google cut -20% not routed: PMax NCA 24373267631 is $154.38 (David t938u 12/2, read back) and in cooldown until 12/9. Brief 1.66x is daily_inputs.platform_roas on $12,306.78 7d spend (includes JS_); Google · Ads 12/7 agreed conversion-date non-JS_ NCA was 3.15x (hold/raise band). No budget write.",
       "at": "2026-12-08T09:55:00-05:00",
+      "by": "Jarvis"
+    },
+    "step.2026-12-09.google": {
+      "status": "done",
+      "note": "Brief act_now google cut -20% (rule_says 'Cut -20% + new strategy') not routed. Brief 1.64x is daily_inputs.platform_roas on $10,490.08 7d spend incl. JS_; agreed Google basis (settings channels.google.notes, 11/10) is conversion-date, primary 7685918144, non-JS_ only, and excludes daily_inputs. Google Ads sandbox-state 12/8 10:29 AM ET: PMax NCA 24373267631 non-JS_ conv-date 2.13x (LA 12/1-12/7) = hold band, decision hold $154.38. NCA $154.38 since David t938u 12/2 2:20 PM ET; Google rule min 7 days between budget changes runs to 12/9 2:20 PM ET. No budget write.",
+      "at": "2026-12-09T09:55:00-05:00",
       "by": "Jarvis"
     }
   },
