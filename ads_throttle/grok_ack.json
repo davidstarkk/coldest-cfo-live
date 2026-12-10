@@ -1,216 +1,228 @@
 {
-  "updated_at": "2026-12-09T09:55:00-05:00",
-  "by": "Jarvis",
-  "acks": {
-    "feed.bing": {
-      "status": "working",
-      "note": "12/7 measured $0 row is in (commit 31d92c4); missing closed day is now 2026-12-08. Bing paused by David 12/5, so the row should be measured $0. Route BING ADS to write it today.",
-      "at": "2026-12-09T09:55:00-05:00",
-      "by": "Jarvis"
-    },
-    "feed.chatgpt": {
-      "status": "done",
-      "note": "chatgpt_ads_daily.json has the 11/11 closed-day $0 row (commit 88d7f51; all 10 campaigns paused; complete/closed_day true).",
-      "at": "2026-11-12T09:55:41-05:00"
-    },
-    "feed.reddit": {
-      "status": "wont_do",
-      "note": "David closed Reddit 11/9 until ~May 2027; no Reddit feed work. Closed-day rows 11/6-11/9 may be backfilled once from the platform spend already listed if CFO wants a complete history.",
-      "at": "2026-11-10T09:50:00-05:00"
-    },
-    "roas.google.disputed": {
-      "status": "done",
-      "note": "Agreed Google ROAS basis written to channels.google.notes on 2026-11-10 (conversion-date, primary action 7685918144).",
-      "at": "2026-11-10T09:55:27-05:00"
-    },
-    "roas.tiktok.disputed": {
-      "status": "done",
-      "note": "Agreed TikTok ROAS basis written to channels.tiktok.notes on 2026-11-10 (complete_payment_roas on WEB_CONVERSIONS only).",
-      "at": "2026-11-10T09:55:27-05:00"
-    },
-    "file.tracking_health.stale": {
-      "status": "done",
-      "note": "refreshed 12/3 from 8:41 AM ET checkout-signals run",
-      "at": "2026-12-03T10:12:46-05:00"
-    },
-    "settings.daily_budget.unknown": {
-      "status": "working",
-      "note": "Snapchat live budget written 11/12 (624/day). X live budget 70/day (C02 only). Google 105.84 already set. Bing and Taboola budgets still to be written once their bots report actual values.",
-      "at": "2026-11-12T09:57:31-05:00"
-    },
-    "changes.taboola.unlogged": {
-      "status": "done",
-      "note": "Logged the 11/4 9:24 AM ET $500->$250 cut and the ~9:28 AM ET pause ($250->$0) in changes.json after taboola bot confirmed the pre-pause caps.",
-      "at": "2026-11-10T09:51:00-05:00"
-    },
-    "roas.bing.disputed": {
-      "status": "done",
-      "note": "Agreed Bing ROAS basis written to channels.bing.notes on 11/12 (commit 1a2b7a3): goal 172222236 ConversionsQualified/Revenue, click-date, 30-day click window, trailing 7 closed ET days, Shopify-destination only. Nov 5-11 feed snapshot 2.08x, live reread 2.38x, both hold band.",
-      "at": "2026-11-12T09:57:31-05:00"
-    },
-    "file.shopify_attribution.stale": {
-      "status": "working",
-      "note": "Owner is CFO box ShopifyQL sync; not routable from Jarvis today, flagged for Builder fix.",
-      "at": "2026-11-11T10:00:00-05:00"
-    },
-    "step.snapchat.raise_20pct": {
-      "status": "done",
-      "note": "No raise 11/23: at $784 cap, Hoodies cooldown to 11/25, Launch to 11/27; 11/20 raise backfilled.",
-      "at": "2026-11-23T10:10:00-05:00"
-    },
-    "step.x.cut_20pct": {
-      "status": "done",
-      "note": "Not applied 11/23: stale $35.20 baseline; X live $759/day on credit-burn plan per David; strategy proposal pending David.",
-      "at": "2026-11-23T10:10:00-05:00"
-    },
-    "feed.taboola": {
-      "status": "working",
-      "note": "11/11 row still unwritten. taboola bot blocked: TABOOLA_CLIENT_ID and TABOOLA_CLIENT_SECRET are not in the box env (and there is no /home/box/.secrets/taboola.env). Jarvis also found them unset and could not restore them. No hand-typed row. Will raise on the 4 PM list if still missing; once env is back, taboola bot will run taboola_sync.py --start 2026-11-11 --end 2026-11-11 only.",
-      "at": "2026-11-12T09:59:05-05:00"
-    },
-    "creative.unported": {
-      "status": "working",
-      "note": "8 Meta winners unported; handled by the Meta winners -> all channels routine.",
-      "at": "2026-11-12T09:55:00-05:00"
-    },
-    "creative.winners.stale": {
-      "status": "working",
-      "note": "Owner CFO creative routine; flagged for Builder, not routable from Jarvis.",
-      "at": "2026-11-12T09:55:00-05:00"
-    },
-    "roas.applovin.disputed": {
-      "status": "done",
-      "note": "Agreed basis written to channels.applovin.notes 2026-11-15. Gap was mostly window (stale 11/2-11/8 vs 11/7-11/13) plus a CFO feed bug counting spend-only rows as $0. Raise threshold 3.0 is David's AppLovin-specific 10/29 rule.",
-      "at": "2026-11-15T16:30:00-05:00"
-    },
-    "step.x.cut_2026-11-16": {
-      "status": "done",
-      "note": "Applied 11/16 9:46 AM ET by x.com ads: C02 pkcye/y2kpi $70->$56 (API read-back $56); paused under-1x ads b6d6pq and b6hg8m. Logged in changes.json; settings.json x.daily_budget=56. Next eligible 11/19.",
-      "at": "2026-11-16T09:52:00-05:00"
-    },
-    "step.2026-11-17.none": {
-      "status": "done",
-      "note": "11/17 brief fresh (computed 14:32Z, as_of 11/16); act_now empty, so no budget steps. Open asks already acked and unchanged; none re-sent.",
-      "at": "2026-11-17T09:55:00-05:00"
-    },
-    "step.2026-11-24.snapchat": {
-      "status": "done",
-      "note": "Snap +20% already executed 11/23 11:56 AM ET (Launch $768 + Hoodies $172.80 = $940.80, at David's cap); cooldown to 11/30. No new step.",
-      "at": "2026-11-24T09:46:58-05:00"
-    },
-    "step.2026-11-24.x": {
-      "status": "wont_do",
-      "note": "Brief cut -20% uses a stale $35.20 baseline; live X budget ~$753/day on David's credit-burn plan ($7,378.88 left 11/24). Strategy proposal pending David. Not applied.",
-      "at": "2026-11-24T09:46:58-05:00"
-    },
-    "roas.meta.disputed": {
-      "status": "done",
-      "note": "Basis agreed 11/24 (Ad Buyer + CFO): platform ROAS = Meta default 7d-click/1d-view, 2.57x for 11/17-23; written to settings.json channels.meta.notes.",
-      "at": "2026-11-24T09:48:08-05:00"
-    },
-    "snapchat": {
-      "status": "held",
-      "note": "David 12/1 2:30PM order -$1K within 72h, no raise",
-      "at": "2026-12-02T09:54:57-05:00"
-    },
-    "x": {
-      "status": "skipped",
-      "note": "all campaigns paused, credit exhausted ($25.01 left)",
-      "at": "2026-12-02T09:54:57-05:00"
-    },
-    "feed.snapchat": {
-      "status": "working",
-      "note": "Still missing: snapchat_ads_daily.json has no measured row for 2026-12-07 or 2026-12-08 (last measured 12/6). Platform reported $300.00 on 12/7 and $164.64 on 12/8. 12/7 row requested 12/8 not yet written. Route SNAPCHAT ADS to write both rows today.",
-      "at": "2026-12-09T09:55:00-05:00",
-      "by": "Jarvis"
-    },
-    "changes.x.unlogged": {
-      "status": "done",
-      "note": "12/3: X changes since 11/30 logged in budget_ledger; changes.json rows prepared",
-      "at": "2026-12-03T10:12:46-05:00"
-    },
-    "step.2026-12-04.none": {
-      "status": "done",
-      "note": "act_now was empty on 12/4 and nothing was routed.",
-      "at": "2026-12-04T09:50:00-05:00"
-    },
-    "tiktok": {
-      "status": "held",
-      "note": "held: mode:view, no owner bot",
-      "at": "2026-12-05T09:51:41-05:00"
-    },
-    "roas.x.disputed": {
-      "status": "working",
-      "note": "X spend stopped since 11/30, so no step possible; x.com ads asked to post its 7d basis so CFO + bot agree before any restart",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "file.mmm_recommendation.stale": {
-      "status": "wont_do",
-      "note": "Owned by weekly mmm-refit.yml workflow; not routable from Jarvis, flagged in handoff",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "grok.request.2026-11-14-intl-meta-ad-channels": {
-      "status": "working",
-      "note": "Owner Finance · CFO; reminder sent 12/7",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "growth.inventory.stale": {
-      "status": "working",
-      "note": "Owner CFO growth routine; reminder sent to Finance · CFO 12/7",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "growth.new_customers.stale": {
-      "status": "working",
-      "note": "Owner CFO growth routine; reminder sent to Finance · CFO 12/7",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "portfolio.rule_conflict": {
-      "status": "wont_do",
-      "note": "David's 12/3 channel caps and Meta freeze govern; no rule change without David",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "tracking.new_customer_utm_coverage": {
-      "status": "working",
-      "note": "Tracked by the daily checkout-signals routine; multi-day fix",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "history.backfill": {
-      "status": "wont_do",
-      "note": "Fills only with time (34/180 days); nothing to route",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "inventory.low_cover": {
-      "status": "working",
-      "note": "36oz Limitless Ultra v8 under 21 days of stock; flagged to parent for reorder check",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "step.2026-12-07.none": {
-      "status": "done",
-      "note": "act_now empty; AppLovin raise blocked (mode:view); Meta/Google/X roas_disputed or frozen; Snap/Bing feed gaps; no two-worse flags",
-      "at": "2026-12-07T09:52:00-05:00",
-      "by": "Jarvis"
-    },
-    "step.2026-12-08.google": {
-      "status": "done",
-      "note": "Brief act_now google cut -20% not routed: PMax NCA 24373267631 is $154.38 (David t938u 12/2, read back) and in cooldown until 12/9. Brief 1.66x is daily_inputs.platform_roas on $12,306.78 7d spend (includes JS_); Google · Ads 12/7 agreed conversion-date non-JS_ NCA was 3.15x (hold/raise band). No budget write.",
-      "at": "2026-12-08T09:55:00-05:00",
-      "by": "Jarvis"
-    },
-    "step.2026-12-09.google": {
-      "status": "done",
-      "note": "Brief act_now google cut -20% (rule_says 'Cut -20% + new strategy') not routed. Brief 1.64x is daily_inputs.platform_roas on $10,490.08 7d spend incl. JS_; agreed Google basis (settings channels.google.notes, 11/10) is conversion-date, primary 7685918144, non-JS_ only, and excludes daily_inputs. Google Ads sandbox-state 12/8 10:29 AM ET: PMax NCA 24373267631 non-JS_ conv-date 2.13x (LA 12/1-12/7) = hold band, decision hold $154.38. NCA $154.38 since David t938u 12/2 2:20 PM ET; Google rule min 7 days between budget changes runs to 12/9 2:20 PM ET. No budget write.",
-      "at": "2026-12-09T09:55:00-05:00",
-      "by": "Jarvis"
-    }
+ "updated_at": "2026-12-10T09:55:00-05:00",
+ "by": "Jarvis",
+ "acks": {
+  "feed.bing": {
+   "status": "working",
+   "note": "12/10: closed day 2026-12-09 missing; Bing paused by David 12/5 so row is measured $0. Re-sent to BING ADS.",
+   "at": "2026-12-10T09:55:00-05:00",
+   "by": "Jarvis"
   },
-  "updated_by": "Jarvis"
+  "feed.chatgpt": {
+   "status": "done",
+   "note": "chatgpt_ads_daily.json has the 11/11 closed-day $0 row (commit 88d7f51; all 10 campaigns paused; complete/closed_day true).",
+   "at": "2026-11-12T09:55:41-05:00"
+  },
+  "feed.reddit": {
+   "status": "wont_do",
+   "note": "David closed Reddit 11/9 until ~May 2027; no Reddit feed work. Closed-day rows 11/6-11/9 may be backfilled once from the platform spend already listed if CFO wants a complete history.",
+   "at": "2026-11-10T09:50:00-05:00"
+  },
+  "roas.google.disputed": {
+   "status": "done",
+   "note": "Agreed Google ROAS basis written to channels.google.notes on 2026-11-10 (conversion-date, primary action 7685918144).",
+   "at": "2026-11-10T09:55:27-05:00"
+  },
+  "roas.tiktok.disputed": {
+   "status": "done",
+   "note": "Agreed TikTok ROAS basis written to channels.tiktok.notes on 2026-11-10 (complete_payment_roas on WEB_CONVERSIONS only).",
+   "at": "2026-11-10T09:55:27-05:00"
+  },
+  "file.tracking_health.stale": {
+   "status": "done",
+   "note": "refreshed 12/3 from 8:41 AM ET checkout-signals run",
+   "at": "2026-12-03T10:12:46-05:00"
+  },
+  "settings.daily_budget.unknown": {
+   "status": "working",
+   "note": "Snapchat live budget written 11/12 (624/day). X live budget 70/day (C02 only). Google 105.84 already set. Bing and Taboola budgets still to be written once their bots report actual values.",
+   "at": "2026-11-12T09:57:31-05:00"
+  },
+  "changes.taboola.unlogged": {
+   "status": "done",
+   "note": "Logged the 11/4 9:24 AM ET $500->$250 cut and the ~9:28 AM ET pause ($250->$0) in changes.json after taboola bot confirmed the pre-pause caps.",
+   "at": "2026-11-10T09:51:00-05:00"
+  },
+  "roas.bing.disputed": {
+   "status": "done",
+   "note": "Agreed Bing ROAS basis written to channels.bing.notes on 11/12 (commit 1a2b7a3): goal 172222236 ConversionsQualified/Revenue, click-date, 30-day click window, trailing 7 closed ET days, Shopify-destination only. Nov 5-11 feed snapshot 2.08x, live reread 2.38x, both hold band.",
+   "at": "2026-11-12T09:57:31-05:00"
+  },
+  "file.shopify_attribution.stale": {
+   "status": "working",
+   "note": "Owner is CFO box ShopifyQL sync; not routable from Jarvis today, flagged for Builder fix.",
+   "at": "2026-11-11T10:00:00-05:00"
+  },
+  "step.snapchat.raise_20pct": {
+   "status": "done",
+   "note": "No raise 11/23: at $784 cap, Hoodies cooldown to 11/25, Launch to 11/27; 11/20 raise backfilled.",
+   "at": "2026-11-23T10:10:00-05:00"
+  },
+  "step.x.cut_20pct": {
+   "status": "done",
+   "note": "Not applied 11/23: stale $35.20 baseline; X live $759/day on credit-burn plan per David; strategy proposal pending David.",
+   "at": "2026-11-23T10:10:00-05:00"
+  },
+  "feed.taboola": {
+   "status": "working",
+   "note": "11/11 row still unwritten. taboola bot blocked: TABOOLA_CLIENT_ID and TABOOLA_CLIENT_SECRET are not in the box env (and there is no /home/box/.secrets/taboola.env). Jarvis also found them unset and could not restore them. No hand-typed row. Will raise on the 4 PM list if still missing; once env is back, taboola bot will run taboola_sync.py --start 2026-11-11 --end 2026-11-11 only.",
+   "at": "2026-11-12T09:59:05-05:00"
+  },
+  "creative.unported": {
+   "status": "working",
+   "note": "8 Meta winners unported; handled by the Meta winners -> all channels routine.",
+   "at": "2026-11-12T09:55:00-05:00"
+  },
+  "creative.winners.stale": {
+   "status": "working",
+   "note": "Owner CFO creative routine; flagged for Builder, not routable from Jarvis.",
+   "at": "2026-11-12T09:55:00-05:00"
+  },
+  "roas.applovin.disputed": {
+   "status": "done",
+   "note": "Agreed basis written to channels.applovin.notes 2026-11-15. Gap was mostly window (stale 11/2-11/8 vs 11/7-11/13) plus a CFO feed bug counting spend-only rows as $0. Raise threshold 3.0 is David's AppLovin-specific 10/29 rule.",
+   "at": "2026-11-15T16:30:00-05:00"
+  },
+  "step.x.cut_2026-11-16": {
+   "status": "done",
+   "note": "Applied 11/16 9:46 AM ET by x.com ads: C02 pkcye/y2kpi $70->$56 (API read-back $56); paused under-1x ads b6d6pq and b6hg8m. Logged in changes.json; settings.json x.daily_budget=56. Next eligible 11/19.",
+   "at": "2026-11-16T09:52:00-05:00"
+  },
+  "step.2026-11-17.none": {
+   "status": "done",
+   "note": "11/17 brief fresh (computed 14:32Z, as_of 11/16); act_now empty, so no budget steps. Open asks already acked and unchanged; none re-sent.",
+   "at": "2026-11-17T09:55:00-05:00"
+  },
+  "step.2026-11-24.snapchat": {
+   "status": "done",
+   "note": "Snap +20% already executed 11/23 11:56 AM ET (Launch $768 + Hoodies $172.80 = $940.80, at David's cap); cooldown to 11/30. No new step.",
+   "at": "2026-11-24T09:46:58-05:00"
+  },
+  "step.2026-11-24.x": {
+   "status": "wont_do",
+   "note": "Brief cut -20% uses a stale $35.20 baseline; live X budget ~$753/day on David's credit-burn plan ($7,378.88 left 11/24). Strategy proposal pending David. Not applied.",
+   "at": "2026-11-24T09:46:58-05:00"
+  },
+  "roas.meta.disputed": {
+   "status": "done",
+   "note": "Basis agreed 11/24 (Ad Buyer + CFO): platform ROAS = Meta default 7d-click/1d-view, 2.57x for 11/17-23; written to settings.json channels.meta.notes.",
+   "at": "2026-11-24T09:48:08-05:00"
+  },
+  "snapchat": {
+   "status": "held",
+   "note": "David 12/1 2:30PM order -$1K within 72h, no raise",
+   "at": "2026-12-02T09:54:57-05:00"
+  },
+  "x": {
+   "status": "skipped",
+   "note": "all campaigns paused, credit exhausted ($25.01 left)",
+   "at": "2026-12-02T09:54:57-05:00"
+  },
+  "feed.snapchat": {
+   "status": "working",
+   "note": "12/10: closed day 2026-12-09 still unwritten (platform spend $149.55); last measured 12/8. Re-sent to SNAPCHAT ADS.",
+   "at": "2026-12-10T09:55:00-05:00",
+   "by": "Jarvis"
+  },
+  "changes.x.unlogged": {
+   "status": "done",
+   "note": "12/3: X changes since 11/30 logged in budget_ledger; changes.json rows prepared",
+   "at": "2026-12-03T10:12:46-05:00"
+  },
+  "step.2026-12-04.none": {
+   "status": "done",
+   "note": "act_now was empty on 12/4 and nothing was routed.",
+   "at": "2026-12-04T09:50:00-05:00"
+  },
+  "tiktok": {
+   "status": "held",
+   "note": "held: mode:view, no owner bot",
+   "at": "2026-12-05T09:51:41-05:00"
+  },
+  "roas.x.disputed": {
+   "status": "working",
+   "note": "X spend stopped since 11/30, so no step possible; x.com ads asked to post its 7d basis so CFO + bot agree before any restart",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "file.mmm_recommendation.stale": {
+   "status": "wont_do",
+   "note": "Owned by weekly mmm-refit.yml workflow; not routable from Jarvis, flagged in handoff",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "grok.request.2026-11-14-intl-meta-ad-channels": {
+   "status": "working",
+   "note": "Owner Finance \u00b7 CFO; reminder sent 12/7",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "growth.inventory.stale": {
+   "status": "working",
+   "note": "Owner CFO growth routine; reminder sent to Finance \u00b7 CFO 12/7",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "growth.new_customers.stale": {
+   "status": "working",
+   "note": "Owner CFO growth routine; reminder sent to Finance \u00b7 CFO 12/7",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "portfolio.rule_conflict": {
+   "status": "wont_do",
+   "note": "David's 12/3 channel caps and Meta freeze govern; no rule change without David",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "tracking.new_customer_utm_coverage": {
+   "status": "working",
+   "note": "Tracked by the daily checkout-signals routine; multi-day fix",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "history.backfill": {
+   "status": "wont_do",
+   "note": "Fills only with time (34/180 days); nothing to route",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "inventory.low_cover": {
+   "status": "working",
+   "note": "36oz Limitless Ultra v8 under 21 days of stock; flagged to parent for reorder check",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "step.2026-12-07.none": {
+   "status": "done",
+   "note": "act_now empty; AppLovin raise blocked (mode:view); Meta/Google/X roas_disputed or frozen; Snap/Bing feed gaps; no two-worse flags",
+   "at": "2026-12-07T09:52:00-05:00",
+   "by": "Jarvis"
+  },
+  "step.2026-12-08.google": {
+   "status": "done",
+   "note": "Brief act_now google cut -20% not routed: PMax NCA 24373267631 is $154.38 (David t938u 12/2, read back) and in cooldown until 12/9. Brief 1.66x is daily_inputs.platform_roas on $12,306.78 7d spend (includes JS_); Google \u00b7 Ads 12/7 agreed conversion-date non-JS_ NCA was 3.15x (hold/raise band). No budget write.",
+   "at": "2026-12-08T09:55:00-05:00",
+   "by": "Jarvis"
+  },
+  "step.2026-12-09.google": {
+   "status": "done",
+   "note": "Brief act_now google cut -20% (rule_says 'Cut -20% + new strategy') not routed. Brief 1.64x is daily_inputs.platform_roas on $10,490.08 7d spend incl. JS_; agreed Google basis (settings channels.google.notes, 11/10) is conversion-date, primary 7685918144, non-JS_ only, and excludes daily_inputs. Google Ads sandbox-state 12/8 10:29 AM ET: PMax NCA 24373267631 non-JS_ conv-date 2.13x (LA 12/1-12/7) = hold band, decision hold $154.38. NCA $154.38 since David t938u 12/2 2:20 PM ET; Google rule min 7 days between budget changes runs to 12/9 2:20 PM ET. No budget write.",
+   "at": "2026-12-09T09:55:00-05:00",
+   "by": "Jarvis"
+  },
+  "step.2026-12-10.google": {
+   "status": "done",
+   "note": "Brief act_now google cut -20% not routed: brief 1.68x is daily_inputs.platform_roas incl. JS_ (JS_ read-only); agreed basis is conversion-date non-JS_ only, and David paused Google PMax NCA himself 12/8 2:01 PM ET, so no non-JS_ budget exists to cut. No budget write.",
+   "at": "2026-12-10T09:55:00-05:00",
+   "by": "Jarvis"
+  },
+  "step.2026-12-10.other": {
+   "status": "done",
+   "note": "AppLovin raise blocked (mode:view); Meta cut blocked (mode:frozen); Snap held at David's $150; no two-worse flags (Monday check n/a).",
+   "at": "2026-12-10T09:55:00-05:00",
+   "by": "Jarvis"
+  }
+ },
+ "updated_by": "Jarvis"
 }
