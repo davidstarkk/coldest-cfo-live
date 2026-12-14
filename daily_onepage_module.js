@@ -1,14 +1,16 @@
 /* =====================================================================
    COLDEST · DAILY ONE PAGE
    ---------------------------------------------------------------------
-   David 11/17: one scroll should explain yesterday. This puts three
+   David 11/17: one scroll should explain yesterday. This puts four
    sections inside each day's report card on DAILY REPORTS:
      - WHATNOT SHOWS      every show that day   (whatnot_shows.json)
      - META BY COUNTRY    one row per line      (ads_throttle/intl_meta.json)
      - BUDGET CALLS       what the rule says    (ads_throttle/cfo_brief.json)
+     - META ADS TO MAKE   ads to launch a week for the spend, David 12/14
+                          (ads_throttle/growth_brief.json → creative_volume)
    Nothing is computed here. Rows come from WhatnotShows.dayRows and
    IntlMeta.countryRows / spendDisplay, and the brief is drawn as the data
-   repo built it. Meta-by-country and budget calls are as-of snapshots, so
+   repo built it. Meta-by-country, budget calls and ads to make are as-of snapshots, so
    they appear only on the card whose date equals the feed's as_of. A value
    the feed does not carry is a dash, never $0. The full tabs stay.
    No MutationObserver: sections are redrawn after renderReports().
@@ -16,7 +18,7 @@
 (function (root) {
   'use strict';
 
-  var FEEDS = { shows: 'whatnot_shows.json', intl: 'ads_throttle/intl_meta.json', registry: 'ads_throttle/intl_meta_registry.json', brief: 'ads_throttle/cfo_brief.json' };
+  var FEEDS = { shows: 'whatnot_shows.json', intl: 'ads_throttle/intl_meta.json', registry: 'ads_throttle/intl_meta_registry.json', brief: 'ads_throttle/cfo_brief.json', growth: 'ads_throttle/growth_brief.json' };
   var STATE = { shows: null, intl: null, registry: null, brief: null, loaded: false };
 
   function dep(name, file) {
@@ -104,6 +106,27 @@
     return section('calls', 'Budget calls', body, 'loop', 'feeds & Grok loop');
   }
 
+  /* ------------------------------------------- Meta ads to make (David 12/14) */
+  var VOLUME_STATUS = { no_feed: 'Feed not pulled yet', insufficient_data: 'Not enough data yet', stale: 'Feed is old' };
+  var LAUNCH_READ = { short: 'short of need', on_pace: 'on pace', over: 'over need' };
+  function volumeHtml(growth, date) {
+    var v = growth && growth.creative_volume;
+    if (!growth || growth.as_of !== date || !v) return '';
+    var why = VOLUME_STATUS[v.status];
+    if (!v.now) return section('volume', 'Meta ads to make', '<p class="op-note">' + esc(why || v.status || 'Not readable') + (v.why ? ' — ' + esc(v.why) : '') + '</p>', 'growth', 'growth');
+    var n = v.now, lw = v.last_week || {}, k = num(n.ads_to_launch_week_per_1k_day);
+    var rows = ['<tr><td class="op-left">' + usd(n.spend_per_day) + '<span class="op-sub">Meta, 7-day average</span></td><td>' + int(n.winners_live) + '<span class="op-sub">$350+ a week each</span></td><td>' +
+      int(n.new_winners_week) + '</td><td>' + int(n.ads_to_launch_week) + '<span class="op-sub">' + (k == null ? '' : k.toFixed(1) + ' per $1k/day') + '</span></td><td>' + int(lw.ads_launched) + ' of ' + int(lw.ads_to_launch_needed) +
+      '<span class="op-sub' + (lw.launch_read && lw.launch_read !== 'on_pace' ? ' op-warn' : '') + '">' + esc(LAUNCH_READ[lw.launch_read] || '') + (lw.week ? ' · week of ' + esc(lw.week.slice(5).replace('-', '/')) : '') + '</span></td></tr>'];
+    var scen = (v.scenarios || []).filter(function (s) { return !s.current; }).map(function (s) {
+      return usd(s.spend_per_day) + '/day → ' + int(s.ads_to_launch_week) + (s.extrapolated ? ' (beyond the spend seen)' : '');
+    });
+    var body = table([['Spend a day', 1], ['Winning ads live'], ['New winners a week'], ['Ads to launch a week'], ['Launched last week']], rows) +
+      '<p class="op-note">' + (why ? esc(why) + '. ' : '') + (scen.length ? 'Ads to launch a week at other spend: ' + esc(scen.join(' · ')) + '. ' : '') +
+      'A model from Meta history (winners needed for the spend, how long a winner lasts, how many launches become one); advisory, not a budget.</p>';
+    return section('volume', 'Meta ads to make', body, 'growth', 'growth');
+  }
+
   /* ---------------------------------------------------------------- dom */
   var CSS = [
     '.op-scroll{overflow-x:auto}',
@@ -146,6 +169,7 @@
     if (!date || !body) return;
     Array.prototype.forEach.call(body.querySelectorAll(':scope > .op-block'), function (n) { n.parentNode.removeChild(n); });
     var spendAnchor = after(body, 'AD SPEND BREAKDOWN') || after(body, 'AD SPEND PER CHANNEL');
+    place(body, spendAnchor, volumeHtml(STATE.growth, date)); // inserted first, ends up below the budget calls
     place(body, spendAnchor, callsHtml(STATE.brief, date));   // inserted first, ends up below intl
     place(body, spendAnchor, intlHtml(STATE.intl, STATE.registry, date));
     place(body, after(body, 'REVENUE PER CHANNEL'), whatnotHtml(STATE.shows, date));
@@ -177,8 +201,8 @@
     return fetch(url, { cache: 'no-store' }).then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; });
   }
   function load() {
-    return Promise.all([getJson(FEEDS.shows), getJson(FEEDS.intl), getJson(FEEDS.registry), getJson(FEEDS.brief)]).then(function (r) {
-      STATE.shows = r[0]; STATE.intl = r[1]; STATE.registry = r[2]; STATE.brief = r[3]; STATE.loaded = true; return STATE;
+    return Promise.all([getJson(FEEDS.shows), getJson(FEEDS.intl), getJson(FEEDS.registry), getJson(FEEDS.brief), getJson(FEEDS.growth)]).then(function (r) {
+      STATE.shows = r[0]; STATE.intl = r[1]; STATE.registry = r[2]; STATE.brief = r[3]; STATE.growth = r[4]; STATE.loaded = true; return STATE;
     });
   }
 
@@ -193,7 +217,7 @@
     load().then(schedule);
   }
 
-  var api = { FEEDS: FEEDS, whatnotHtml: whatnotHtml, intlHtml: intlHtml, callsHtml: callsHtml, apply: apply, load: load, _state: STATE };
+  var api = { FEEDS: FEEDS, whatnotHtml: whatnotHtml, intlHtml: intlHtml, callsHtml: callsHtml, volumeHtml: volumeHtml, apply: apply, load: load, _state: STATE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DailyOnePage = api;
 

@@ -7,7 +7,8 @@
 
      ads_throttle/growth_brief.json   governor, marginal ROAS, new-customer
          CAC, cohort payback, holdout tests, media-mix history, total-company
-         MER, product margin + stock, creative engine, pacing, autonomy
+         MER, product margin + stock, creative engine, creative volume (ads to
+         launch a week for the spend), pacing, autonomy
 
    Nothing is computed here: no ROAS, no CAC, no ordering, no verdict. Each
    block carries its own status; when it is not readable the tab says why
@@ -327,6 +328,47 @@
     return card('9 · Creative engine', body, c.note);
   }
 
+  var LAUNCH = { short: ['Short of need', 'gr-warn'], on_pace: ['On pace', 'gr-good'], over: ['Over need', 'gr-warn'] };
+  var BAND = { raise: ['raise band', 'gr-good'], hold: ['hold band', 'gr-muted'], cut: ['cut band', 'gr-bad'] };
+  function dec(v, d) { var n = num(v); return n == null ? '—' : n.toFixed(d); }
+
+  /* David 12/14: how many Meta ads to make for the spend. Drawn as cfo_backend/creative_volume.py built it. */
+  function renderCreativeVolume(doc) {
+    var v = doc.creative_volume, title = '9b · Meta ads to make for the spend';
+    if (!v || v.status === 'no_feed' || v.status === 'insufficient_data' || !v.now) return silent(title, v);
+    var n = v.now, lw = v.last_week || {}, r = v.rates || {}, cv = v.curves || {}, read = LAUNCH[lw.launch_read] || null;
+    var body = (v.status === 'stale' ? '<p class="gr-empty">' + esc(statusNote(v)) + ' (last full week ' + esc(md(v.as_of_week)) + '–' + esc(md(v.week_ended)) + ')</p>' : '') +
+      '<div class="gr-kpis" style="margin-bottom:12px">' +
+      box(int(n.ads_to_launch_week), 'Meta ads to launch a week', dec(n.ads_to_launch_week_per_1k_day, 1) + ' per $1k/day at ' + usd(n.spend_per_day) + '/day') +
+      box(int(n.winners_live), 'Winning ads live needed', dec(n.winners_live_per_1k_day, 1) + ' per $1k/day · $350+/week each') +
+      box(dec(n.new_winners_week, 1), 'New winners needed a week', 'a winner lasts ~' + dec(r.winner_life_weeks, 1) + ' weeks') +
+      box(int(lw.ads_launched) + ' / ' + int(lw.ads_to_launch_needed), 'Launched vs needed, week of ' + md(lw.week), (read ? pill(read[0], read[1]) + ' ' : '') + pct(lw.launch_pct_of_need) + ' of need') +
+      box(pct(r.hit_rate_pct), 'Of launched ads become winners', '1 in ' + dec(r.launches_per_new_winner, 1) + ', within 8 weeks') + '</div>' +
+      '<p class="gr-note">' + esc(cv.note || '') + ' Winners carry ' + pct(r.winner_share_of_spend_pct) + ' of Meta spend; ' + pct(r.weekly_renewal_pct) + ' of them are new each week' +
+      (num(r.new_winner_copy_pct) == null ? '' : ' (' + pct(r.new_winner_copy_pct) + ' of new winners are copies of an older ad)') + '. A model from ' + int(cv.winners && cv.winners.weeks) +
+      ' weeks of Meta history, not a budget.</p>';
+    body += table([['Spend a day', 1], ['Winners live'], ['New winners a week'], ['Ads to launch a week'], ['Per $1k/day'], ['Modelled Meta ROAS'], ['Band', 1]], (v.scenarios || []).map(function (s) {
+      var b = BAND[s.roas_band];
+      return '<tr><td class="gr-left">' + usd(s.spend_per_day) + (s.current ? '<span class="gr-sub">now</span>' : '') + (s.extrapolated ? '<span class="gr-sub">beyond the spend seen</span>' : '') + '</td><td>' + int(s.winners_live) +
+        '</td><td>' + dec(s.new_winners_week, 1) + '</td><td>' + int(s.ads_to_launch_week) + '</td><td>' + dec(s.ads_to_launch_week_per_1k_day, 1) + '</td><td>' + x(s.meta_roas_model) +
+        '</td><td class="gr-left">' + (b ? pill(b[0], b[1]) : '—') + '</td></tr>';
+    }));
+    var seen = cv.spend_range_seen || [];
+    body += '<p class="gr-note">Spend seen: ' + usd(seen[0]) + '–' + usd(seen[1]) + ' a day. ROAS fit r² ' + dec(cv.meta_roas && cv.meta_roas.r2, 2) + ' (weak), winners fit r² ' + dec(cv.winners && cv.winners.r2, 2) + '.</p>';
+    if ((v.by_launch_rate || []).length) {
+      body += table([['Ads launched a week per $1k/day', 1], ['Launch weeks'], ['Ads launched a week'], ['Hit rate'], ['Winners per $1k/day']], v.by_launch_rate.map(function (b) {
+        return '<tr><td class="gr-left">' + esc(b.ads_per_week_per_1k_day) + '</td><td>' + int(b.launch_weeks) + '</td><td>' + int(b.ads_launched_per_week) + '</td><td>' + pct(b.hit_rate_pct) + '</td><td>' + dec(b.winners_per_1k_day, 2) + '</td></tr>';
+      }));
+    }
+    var weeks = (v.weeks || []).slice(-8);
+    if (weeks.length) {
+      body += table([['Week of', 1], ['Spend a day'], ['Winners'], ['New winners'], ['Ads launched'], ['Meta ROAS']], weeks.map(function (w) {
+        return '<tr><td class="gr-left">' + esc(md(w.week)) + '</td><td>' + usd(w.spend_per_day) + '</td><td>' + int(w.winners) + '</td><td>' + int(w.new_winners) + '</td><td>' + int(w.ads_launched) + '</td><td>' + x(w.meta_roas) + '</td></tr>';
+      }));
+    }
+    return card(title, body, v.basis);
+  }
+
   function renderPacing(doc) {
     var p = doc.pacing, a = doc.autonomy, out = '';
     if (!p || p.status !== 'ok') out += silent('10 · Pacing to the plan', p);
@@ -377,7 +419,7 @@
       return;
     }
     panel.innerHTML = renderHeadline(headline(doc)) + renderAsks(askRows(doc)) + renderRequests(doc) + renderGovernor(doc) + renderMarginal(doc) + renderCustomers(doc) +
-      renderTests(doc) + renderHalo(doc) + renderMargin(doc) + renderCreative(doc) + renderPacing(doc);
+      renderTests(doc) + renderHalo(doc) + renderMargin(doc) + renderCreative(doc) + renderCreativeVolume(doc) + renderPacing(doc);
   }
 
   function ensureTab() {
@@ -429,7 +471,7 @@
     FEED: FEED, headline: headline, governorRows: governorRows, marginalRows: marginalRows, paybackRows: paybackRows,
     productRows: productRows, autonomyRows: autonomyRows, askRows: askRows, statusNote: statusNote,
     renderGovernor: renderGovernor, renderMarginal: renderMarginal, renderCustomers: renderCustomers, renderTests: renderTests,
-    renderHalo: renderHalo, renderRequests: renderRequests, renderMargin: renderMargin, renderCreative: renderCreative, renderPacing: renderPacing,
+    renderHalo: renderHalo, renderRequests: renderRequests, renderMargin: renderMargin, renderCreative: renderCreative, renderCreativeVolume: renderCreativeVolume, renderPacing: renderPacing,
     render: render, load: load, _state: STATE
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

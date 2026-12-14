@@ -86,5 +86,24 @@ test('index.html loads the module after the two modules it draws with', function
   assert.ok(page.indexOf('<script src="intl_meta_module.js"></script>') < at);
 });
 
+var growth = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'creative_volume.sample.json'), 'utf8'));
+
+test('Meta ads to make: only on the as-of card, numbers as the feed built them', function () {
+  var html = M.volumeHtml(growth, '2026-12-13');
+  assert.ok(html.indexOf('Meta ads to make') !== -1);
+  assert.ok(html.indexOf('<td>111<span class="op-sub">8.3 per $1k/day</span>') !== -1);
+  assert.ok(html.indexOf('405 of 159') !== -1 && html.indexOf('over need · week of 11/30') !== -1);
+  assert.ok(html.indexOf('$50,000/day → 253 (beyond the spend seen)') !== -1);
+  assert.ok(html.indexOf('$13,300/day') === -1, 'the current scenario is the top row, not repeated');
+  assert.strictEqual(M.volumeHtml(growth, '2026-12-12'), '');
+  assert.strictEqual(M.volumeHtml(null, '2026-12-13'), '');
+});
+
+test('Meta ads to make: a block with no numbers says why', function () {
+  var html = M.volumeHtml({ as_of: '2026-12-13', creative_volume: { status: 'insufficient_data', why: 'only 12 full weeks' } }, '2026-12-13');
+  assert.ok(html.indexOf('Not enough data yet — only 12 full weeks') !== -1);
+  assert.ok(html.indexOf('<table') === -1);
+});
+
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('all daily one-page tests passed');
