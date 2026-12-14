@@ -9,6 +9,10 @@
          CAC, cohort payback, holdout tests, media-mix history, total-company
          MER, product margin + stock, creative engine, creative volume (ads to
          launch a week for the spend), pacing, autonomy
+     ads_throttle/creative_plan.json  the week's Meta creative plan (same
+         numbers as growth_brief.creative_volume, published outside the
+         Shopify-gated snapshot, so it can be newer); drawn on top of 9b by
+         creative_plan_module.js
 
    Nothing is computed here: no ROAS, no CAC, no ordering, no verdict. Each
    block carries its own status; when it is not readable the tab says why
@@ -18,6 +22,7 @@
   'use strict';
 
   var FEED = 'ads_throttle/growth_brief.json';
+  var PLAN_FEED = 'ads_throttle/creative_plan.json';
   var STATUS = {
     ok: null, partial: 'Partial window', sufficient: null,
     insufficient_data: 'Not enough data yet', no_feed: 'Feed not pulled yet', no_tests: 'No test approved yet', scheduled: 'Scheduled', stale: 'Feed is old'
@@ -333,9 +338,19 @@
   function dec(v, d) { var n = num(v); return n == null ? '—' : n.toFixed(d); }
 
   /* David 12/14: how many Meta ads to make for the spend. Drawn as cfo_backend/creative_volume.py built it. */
-  function renderCreativeVolume(doc) {
-    var v = doc.creative_volume, title = '9b · Meta ads to make for the spend';
-    if (!v || v.status === 'no_feed' || v.status === 'insufficient_data' || !v.now) return silent(title, v);
+  function planFirst(plan, doc) {
+    var CP = root.CreativePlan || (typeof require === 'function' ? (function () { try { return require('./creative_plan_module.js'); } catch (e) { return null; } })() : null);
+    if (!CP || !plan || !plan.plan || (doc && doc.as_of && plan.as_of && plan.as_of < doc.as_of)) return null;
+    CP.injectCss();
+    return CP.planHtml(plan);
+  }
+
+  function renderCreativeVolume(doc, plan) {
+    var title = '9b · Meta ads to make for the spend';
+    var top = planFirst(plan, doc);
+    var newer = top && plan.as_of !== doc.as_of;
+    var v = newer ? plan : doc.creative_volume;
+    if (!v || v.status === 'no_feed' || v.status === 'insufficient_data' || !v.now) return top ? card(title + ' · week of ' + md(plan.plan.this_week && plan.plan.this_week.week), top, plan.basis) : silent(title, v);
     var n = v.now, lw = v.last_week || {}, r = v.rates || {}, cv = v.curves || {}, read = LAUNCH[lw.launch_read] || null;
     var body = (v.status === 'stale' ? '<p class="gr-empty">' + esc(statusNote(v)) + ' (last full week ' + esc(md(v.as_of_week)) + '–' + esc(md(v.week_ended)) + ')</p>' : '') +
       '<div class="gr-kpis" style="margin-bottom:12px">' +
@@ -366,6 +381,8 @@
         return '<tr><td class="gr-left">' + esc(md(w.week)) + '</td><td>' + usd(w.spend_per_day) + '</td><td>' + int(w.winners) + '</td><td>' + int(w.new_winners) + '</td><td>' + int(w.ads_launched) + '</td><td>' + x(w.meta_roas) + '</td></tr>';
       }));
     }
+    if (top) body = '<div class="gr-note" style="margin:0 0 6px">Week plan, as of ' + esc(md(plan.as_of)) + '</div>' + top +
+      '<div class="gr-note" style="margin:14px 0 6px">Model detail' + (newer ? ', as of ' + esc(md(plan.as_of)) + ' (creative_plan.json)' : '') + '</div>' + body;
     return card(title, body, v.basis);
   }
 
@@ -419,7 +436,7 @@
       return;
     }
     panel.innerHTML = renderHeadline(headline(doc)) + renderAsks(askRows(doc)) + renderRequests(doc) + renderGovernor(doc) + renderMarginal(doc) + renderCustomers(doc) +
-      renderTests(doc) + renderHalo(doc) + renderMargin(doc) + renderCreative(doc) + renderCreativeVolume(doc) + renderPacing(doc);
+      renderTests(doc) + renderHalo(doc) + renderMargin(doc) + renderCreative(doc) + renderCreativeVolume(doc, STATE.plan) + renderPacing(doc);
   }
 
   function ensureTab() {
@@ -453,8 +470,9 @@
   }
 
   function load() {
-    return fetch(FEED, { cache: 'no-store' }).then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; })
-      .then(function (doc) { STATE.doc = doc; STATE.loaded = true; return STATE; });
+    var get = function (url) { return fetch(url, { cache: 'no-store' }).then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; }); };
+    return Promise.all([get(FEED), get(PLAN_FEED)])
+      .then(function (r) { STATE.doc = r[0]; STATE.plan = r[1]; STATE.loaded = true; return STATE; });
   }
 
   function boot() {

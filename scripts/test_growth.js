@@ -166,5 +166,22 @@ test('blocks that are missing render a reason and no table', function () {
   assert.strictEqual(M.statusNote({ status: 'insufficient_data', why: 'x' }), 'Not enough data yet — x');
 });
 
+var planDoc = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'creative_plan.sample.json'), 'utf8'));
+
+test('9b: a newer creative_plan.json draws the week plan and the model detail from the plan file', function () {
+  var html = M.renderCreativeVolume({ as_of: '2026-12-03' }, planDoc);
+  assert.ok(html.indexOf('Week plan, as of 12/13') !== -1);
+  assert.ok(html.indexOf('54<small> / 58 needed</small>') !== -1);
+  assert.ok(html.indexOf('Coldest Studios') !== -1 && html.indexOf('0 of the winning ads now (0%)') !== -1);
+  assert.ok(html.indexOf('Model detail, as of 12/13 (creative_plan.json)') !== -1);
+  assert.ok(html.indexOf('Meta ads to launch a week') !== -1, 'the model tiles still draw');
+});
+
+test('9b: a plan older than the brief is not drawn; the brief stays the source', function () {
+  var html = M.renderCreativeVolume(Object.assign({}, volume, { as_of: '2026-12-20' }), planDoc);
+  assert.ok(html.indexOf('Week plan') === -1);
+  assert.ok(html.indexOf('Meta ads to launch a week') !== -1);
+});
+
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('growth module: all passed');
