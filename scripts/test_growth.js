@@ -130,8 +130,35 @@ test('Grok requests: open and answered are drawn as written', function () {
   assert.ok(M.renderRequests({}).indexOf('None yet') !== -1);
 });
 
+var volume = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'creative_volume.sample.json'), 'utf8'));
+
+test('creative volume: the feed numbers are drawn as built, with its own launch read and bands', function () {
+  var html = M.renderCreativeVolume(volume);
+  assert.ok(html.indexOf('Meta ads to launch a week') !== -1);
+  assert.ok(html.indexOf('>111<') !== -1, 'ads to launch now');
+  assert.ok(html.indexOf('8.3 per $1k/day at $13,269/day') !== -1);
+  assert.ok(html.indexOf('405 / 159') !== -1 && html.indexOf('Over need') !== -1 && html.indexOf('255.0% of need') !== -1);
+  assert.ok(html.indexOf('1 in 5.6, within 8 weeks') !== -1);
+  assert.ok(html.indexOf('beyond the spend seen') !== -1, '$50k is extrapolated');
+  assert.ok(html.indexOf('cut band') !== -1 && html.indexOf('hold band') !== -1);
+  assert.ok(html.indexOf('>253<') !== -1);
+  assert.ok(html.indexOf('8-12') !== -1 && html.indexOf('15.0%') !== -1);
+  assert.ok(html.indexOf('not a budget') !== -1);
+});
+
+test('creative volume: a missing or unreadable block shows its reason and no number', function () {
+  assert.ok(M.renderCreativeVolume({}).indexOf('Not in this feed.') !== -1);
+  var html = M.renderCreativeVolume({ creative_volume: { status: 'no_feed', why: 'growth/meta_ad_winners_weekly.json has not been pulled' } });
+  assert.ok(html.indexOf('Feed not pulled yet — growth/meta_ad_winners_weekly.json has not been pulled') !== -1);
+  assert.ok(html.indexOf('<table') === -1);
+  var d = JSON.parse(JSON.stringify(volume)); d.creative_volume.status = 'stale';
+  assert.ok(M.renderCreativeVolume(d).indexOf('Feed is old') !== -1);
+  d.creative_volume.last_week.launch_read = 'made_up';
+  assert.ok(M.renderCreativeVolume(d).indexOf('Over need') === -1, 'an unknown read draws no pill');
+});
+
 test('blocks that are missing render a reason and no table', function () {
-  ['renderGovernor', 'renderMarginal', 'renderHalo', 'renderMargin', 'renderCreative', 'renderPacing'].forEach(function (fn) {
+  ['renderGovernor', 'renderMarginal', 'renderHalo', 'renderMargin', 'renderCreative', 'renderCreativeVolume', 'renderPacing'].forEach(function (fn) {
     var html = M[fn]({});
     assert.ok(html.indexOf('<table') === -1, fn);
   });
