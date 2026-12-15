@@ -982,6 +982,22 @@ test('pending_backfill display_amount=null still renders last_confirmed_amount',
   assert.ok(Display.cashCostLabel(null, 'missing').indexOf('missing') === -1);
 });
 
+test('ColdestWorld.com revenue row: drawn once its feed is live, skipped while not connected (David 12/15)', function () {
+  var obs = { shopify: { revenue: 9, data_available: true }, whatnot: { revenue: 0, data_available: false, zero_assumed: true } };
+  var labels = function (rows) { return rows.map(function (r) { return r.label; }); };
+  var rows = Paid.channelRevenueRows({ date: '2026-12-14', channel_observations: obs });
+  assert.strictEqual(labels(rows).indexOf('ColdestWorld.com'), -1);
+  obs.coldestworld = { revenue: 0, data_available: false, zero_assumed: true, not_connected: true };
+  assert.strictEqual(labels(Paid.channelRevenueRows({ date: '2026-12-14', channel_observations: obs })).indexOf('ColdestWorld.com'), -1);
+  obs.coldestworld = { revenue: 412.6, data_available: true };
+  rows = Paid.channelRevenueRows({ date: '2026-12-14', channel_observations: obs });
+  assert.strictEqual(rows[rows.length - 1].label, 'ColdestWorld.com');
+  assert.strictEqual(rows[rows.length - 1].value, '$412.60');
+  obs.coldestworld = { revenue: 0, data_available: false, zero_assumed: true };
+  rows = Paid.channelRevenueRows({ date: '2026-12-14', channel_observations: obs });
+  assert.strictEqual(rows[rows.length - 1].value, 'missing');
+});
+
 if (failed) {
   console.error('\n' + failed + ' daily-report layout test(s) failed');
   process.exit(1);
