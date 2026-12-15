@@ -113,6 +113,39 @@
     { id: 'coldestworld', label: 'ColdestWorld.com', keys: ['coldestworld'], optional: true }
   ];
 
+  /* coldestworld_sales_daily.json (data repo cfo_backend/coldestworld.py, published by
+     lib/publish_live_feeds.sh). Drawn only on a day whose report has no ColdestWorld.com
+     observation yet: measured sales from the feed, labelled as not in that day's totals.
+     The engine's observation always wins. No feed row = no row (never $0, never missing). */
+  var CW_FEED = null;
+  function cwNote(orders) {
+    return '<div style="font-size:.68rem;color:var(--text-muted);margin-top:2px">' +
+      (orders != null ? orders + ' order' + (orders === 1 ? '' : 's') + ' · ' : '') +
+      'sales feed, not in this day\u2019s totals yet</div>';
+  }
+
+  function coldestworldDay(date) {
+    var days = CW_FEED && CW_FEED.days;
+    var d = days && date ? days[date] : null;
+    if (!d || d.revenue == null || d.revenue === '') return null;
+    var rev = Number(d.revenue);
+    if (!Number.isFinite(rev)) return null;
+    var orders = d.orders == null ? null : Number(d.orders);
+    var pct = CW_FEED.cost_pct == null ? null : Number(CW_FEED.cost_pct);
+    return {
+      revenue: rev,
+      orders: Number.isFinite(orders) ? orders : null,
+      cost_pct: Number.isFinite(pct) ? pct : null
+    };
+  }
+
+  function setColdestworldFeed(doc) { CW_FEED = doc && typeof doc === 'object' ? doc : null; }
+
+  function cwFeedRow(date) {
+    var d = coldestworldDay(date);
+    return d ? { label: 'ColdestWorld.com' + cwNote(d.orders), value: usd(d.revenue), source: 'feed' } : null;
+  }
+
   function isDateKeyedMap(obj) {
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
     var keys = Object.keys(obj);
@@ -174,7 +207,11 @@
     if (r.channel_observations) {
       REVENUE_DISPLAY.forEach(function (ch) {
         var c = r.channel_observations[ch.id];
-        if (ch.optional && (!c || c.not_connected)) return;
+        if (ch.optional && (!c || c.not_connected)) {
+          var fr = ch.id === 'coldestworld' ? cwFeedRow(r.date) : null;
+          if (fr) rows.push(fr);
+          return;
+        }
         if (!c || c.data_available === false || c.zero_assumed || c.revenue == null) {
           rows.push({ label: ch.label, value: 'missing' });
           return;
@@ -184,14 +221,18 @@
       return rows;
     }
     if (r.direct_breakdown) {
+      var cwShown = false;
       Object.keys(r.direct_breakdown).forEach(function (k) {
         var c = r.direct_breakdown[k];
         if (k === 'coldestworld' && (!c || c.status === 'not_connected')) return;
+        if (k === 'coldestworld') cwShown = true;
         rows.push({
           label: k === 'coldestworld' ? 'ColdestWorld.com' : String(k).toUpperCase(),
           value: c && c.revenue != null ? usd(c.revenue) : 'missing'
         });
       });
+      var dfr = cwShown ? null : cwFeedRow(r.date);
+      if (dfr) rows.push(dfr);
       return rows;
     }
     rows.push({
@@ -207,6 +248,9 @@
     }
     if (r.coldestworld_revenue != null) {
       rows.push({ label: 'ColdestWorld.com', value: usd(r.coldestworld_revenue) });
+    } else {
+      var lfr = cwFeedRow(r.date);
+      if (lfr) rows.push(lfr);
     }
     return rows;
   }
@@ -2197,6 +2241,7 @@
       }).catch(function () { /* optional */ }));
     });
     jobs.push(fetchJson('spotify_ads_config.json').then(function (d) { SPOTIFY_CONFIG = d; }).catch(function () { SPOTIFY_CONFIG = null; }));
+    jobs.push(fetchJson('coldestworld_sales_daily.json').then(setColdestworldFeed).catch(function () { CW_FEED = null; }));
     if (examplePinterestRequested()) {
       jobs.push(fetchJson('scripts/fixtures/pinterest_example.json').then(function (fx) {
         MER_DOC = applyPinterestMerExample(MER_DOC, fx);
@@ -2273,6 +2318,8 @@
     detailBreakdownHtml: detailBreakdownHtml,
     renderStrip: renderStrip,
     channelRevenueRows: channelRevenueRows,
+    coldestworldDay: coldestworldDay,
+    setColdestworldFeed: setColdestworldFeed,
     publishedAmount: publishedAmount,
     mergeOverlayRows: mergeOverlayRows,
     hydratePartialFromMer: hydratePartialFromMer,

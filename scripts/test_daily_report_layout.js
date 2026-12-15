@@ -998,6 +998,32 @@ test('ColdestWorld.com revenue row: drawn once its feed is live, skipped while n
   assert.strictEqual(rows[rows.length - 1].value, 'missing');
 });
 
+test('ColdestWorld.com sales feed fills past cards that have no observation, labelled not in totals (David 12/15)', function () {
+  Paid.setColdestworldFeed({ cost_pct: 20, days: { '2026-12-12': { revenue: 139.98, orders: 5 }, '2026-12-13': { revenue: 177.46, orders: 9 } } });
+  try {
+    var obs = { shopify: { revenue: 9, data_available: true } };
+    var rows = Paid.channelRevenueRows({ date: '2026-12-12', channel_observations: obs });
+    var cw = rows[rows.length - 1];
+    assert.strictEqual(cw.source, 'feed');
+    assert.strictEqual(cw.value, '$139.98');
+    assert.ok(/^ColdestWorld\.com<div/.test(cw.label));
+    assert.ok(cw.label.indexOf('5 orders') >= 0 && cw.label.indexOf('not in this day’s totals yet') >= 0);
+    // a day the feed does not carry draws no row (never $0)
+    rows = Paid.channelRevenueRows({ date: '2026-12-01', channel_observations: obs });
+    assert.strictEqual(rows.filter(function (r) { return /ColdestWorld/.test(r.label); }).length, 0);
+    // the engine's own observation wins over the feed
+    obs.coldestworld = { revenue: 150, data_available: true };
+    rows = Paid.channelRevenueRows({ date: '2026-12-12', channel_observations: obs });
+    var cwRows = rows.filter(function (r) { return /ColdestWorld/.test(r.label); });
+    assert.strictEqual(cwRows.length, 1);
+    assert.strictEqual(cwRows[0].label, 'ColdestWorld.com');
+    assert.strictEqual(cwRows[0].value, '$150.00');
+    assert.deepStrictEqual(Paid.coldestworldDay('2026-12-13'), { revenue: 177.46, orders: 9, cost_pct: 20 });
+  } finally {
+    Paid.setColdestworldFeed(null);
+  }
+});
+
 if (failed) {
   console.error('\n' + failed + ' daily-report layout test(s) failed');
   process.exit(1);

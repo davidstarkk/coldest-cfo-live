@@ -231,6 +231,53 @@ test('closed rows read coldestworld_* fields; older closed rows are not connecte
   assert.strictEqual(map['2026-10-20'].off.coldestworld, true);
 });
 
+test('30-day pies take ColdestWorld.com from its sales feed on days without an observation', function () {
+  var base = { shopify: 20000, amazon: 12000, tiktok: 20000, whatnot: 8000 };
+  var rows = [];
+  for (var i = 6; i >= 1; i--) rows.push(partial(shift(DAY, -i), base));
+  var observed = partial(DAY, { shopify: 20000, amazon: 12000, tiktok: 20000, whatnot: 8000, coldestworld: 300 });
+  rows.push(observed);
+  var w = Q.rolling(Q.series([], rows), 7);
+  assert.strictEqual(w.observed.coldestworld[DAY], true);
+  var feed = {};
+  feed[shift(DAY, -2)] = { revenue: 100, orders: 3, cost_pct: 20 };
+  feed[shift(DAY, -1)] = { revenue: 50, orders: 1, cost_pct: 20 };
+  feed[DAY] = { revenue: 999, orders: 9, cost_pct: 20 }; // the day's own observation wins
+  var d = Q.rollingDist(w, function (day) { return feed[day] || null; });
+  assert.strictEqual(d.revenue.coldestworld, 450);
+  assert.strictEqual(d.coldestworld_feed_days, 2);
+  assert.ok(/ColdestWorld\.com from its sales feed on 2 days/.test(d.note));
+  assert.strictEqual(d.ad_spend.coldestworld, 0);
+  assert.strictEqual(d.channel_mer.coldestworld, null);
+  // without a feed nothing is added and nothing is zero-filled
+  var bare = Q.rollingDist(w);
+  assert.strictEqual(bare.revenue.coldestworld, 300);
+  assert.strictEqual(bare.coldestworld_feed_days, 0);
+});
+
+test('30-day pies draw five channels when ColdestWorld.com sold in the window', function () {
+  var D = {
+    start_date: '2026-11-14', end_date: '2026-12-13', days: 30,
+    revenue: { shopify: 600000, amazon: 300000, tiktok: 200000, whatnot: 90000, coldestworld: 872.36, total: 1190872.36 },
+    ad_spend: { shopify: 200000, amazon: 60000, tiktok: 40000, whatnot: 0, coldestworld: 0, total: 300000 },
+    profit: { shopify: 90000, amazon: 50000, tiktok: 30000, whatnot: 20000, coldestworld: 697.89, total: 190697.89 },
+    channel_mer: { shopify: 3, amazon: 5, tiktok: 5, whatnot: null, coldestworld: null },
+    channel_margin_pct: { shopify: 15, amazon: 16.67, tiktok: 15, whatnot: 22.22, coldestworld: 80 }
+  };
+  var html = Q.piesHtml(D);
+  function count(re) { return (html.match(re) || []).length; }
+  assert.strictEqual(count(/data-channel="coldestworld"/g), 4, 'revenue, ad spend, profit legend + MER cell');
+  assert.ok(html.indexOf('ColdestWorld.com · no paid ads') >= 0);
+  assert.ok(html.indexOf('COLDESTWORLD.COM MER') >= 0);
+  assert.ok(html.indexOf('/ CW 80%') >= 0);
+  assert.strictEqual(count(/data-channel="whatnot"/g), 3, 'Whatnot Ads is left out of the spend legend at $0, like the template');
+  assert.ok(html.indexOf('2026-11-14 → 2026-12-13 · 30 days') >= 0, 'subline keeps the template format fixPiesNote reads');
+  // no ColdestWorld.com sales in the window: four channels, as before
+  D.revenue.coldestworld = 0; D.profit.coldestworld = 0;
+  html = Q.piesHtml(D);
+  assert.strictEqual((html.match(/data-channel="coldestworld"/g) || []).length, 0);
+});
+
 if (failed) {
   console.error('\n' + failed + ' report quality test(s) failed');
   process.exit(1);

@@ -242,8 +242,8 @@
     for (i = n - 1; i >= 0; i--) want.push(shiftDate(end, -i));
     var used = [], excluded = [], missing = [], closedDays = 0, partialDays = 0;
     var sum = { revenue: 0, ads: 0, net_profit: 0, orders: 0 };
-    var ch = {}, profitDays = 0;
-    CHANNELS.forEach(function (k) { ch[k] = { revenue: 0, ads: 0, profit: 0 }; });
+    var ch = {}, profitDays = 0, observed = {};
+    CHANNELS.forEach(function (k) { ch[k] = { revenue: 0, ads: 0, profit: 0 }; observed[k] = {}; });
     want.forEach(function (d) {
       var e = map[d];
       if (!e) { missing.push(d); return; }
@@ -260,6 +260,7 @@
       var profitKnown = true;
       CHANNELS.forEach(function (k) {
         var c = t.channels[k];
+        if (c.revenue != null) observed[k][d] = true;
         if (c.revenue != null) ch[k].revenue += c.revenue;
         if (c.ads != null) ch[k].ads += c.ads;
         if (c.profit != null) ch[k].profit += c.profit; else if (c.revenue) profitKnown = false;
@@ -270,7 +271,7 @@
     return {
       window: n, start: want[0], end: end, used: used, excluded: excluded, missing: missing,
       days: days, closedDays: closedDays, partialDays: partialDays, profitDays: profitDays,
-      sum: sum, channels: ch,
+      sum: sum, channels: ch, observed: observed,
       avg: days ? { revenue: sum.revenue / days, ads: sum.ads / days, net_profit: sum.net_profit / days, orders: sum.orders / days } : null,
       mer: sum.ads > 0 ? sum.revenue / sum.ads : null,
       margin_pct: sum.revenue > 0 ? sum.net_profit / sum.revenue * 100 : null
@@ -296,11 +297,28 @@
   /* CHANNEL_DIST_30D-shaped object from the same window. Closed REPORTS
      per-channel nets and partial channel observations only; no new
      allocation. Whatnot and ColdestWorld.com have no paid ads, so their MER stays null. */
-  function rollingDist(w) {
+  function rollingDist(w, cwDay) {
     if (!w || !w.days) return null;
     var rev = {}, ads = {}, profit = {}, mer = {}, margin = {}, totR = 0, totA = 0, totP = 0;
+    var cwFeedDays = 0, chans = {};
+    CHANNELS.forEach(function (k) { var c = w.channels[k]; chans[k] = { revenue: c.revenue, ads: c.ads, profit: c.profit }; });
+    /* ColdestWorld.com (David 12/15): on a used day whose report has no observation yet,
+       its sales feed adds measured sales, no ads, and the feed's own margin rule
+       (profit = sales x (100 - cost_pct) / 100, before OPEX). Never on missing or
+       excluded days, never a $0 fill. */
+    if (typeof cwDay === 'function') {
+      var seen = (w.observed && w.observed.coldestworld) || {};
+      (w.used || []).forEach(function (d) {
+        if (seen[d]) return;
+        var f = cwDay(d);
+        if (!f || f.revenue == null || f.cost_pct == null) return;
+        chans.coldestworld.revenue += f.revenue;
+        chans.coldestworld.profit += f.revenue * (100 - f.cost_pct) / 100;
+        cwFeedDays++;
+      });
+    }
     CHANNELS.forEach(function (k) {
-      var c = w.channels[k];
+      var c = chans[k];
       rev[k] = c.revenue; ads[k] = c.ads; profit[k] = c.profit;
       totR += c.revenue; totA += c.ads; totP += c.profit;
       mer[k] = c.ads > 0 ? Math.round(c.revenue / c.ads * 10000) / 10000 : null;
@@ -311,7 +329,9 @@
       as_of: w.end, days: w.days, start_date: w.start, end_date: w.end,
       revenue: rev, ad_spend: ads, profit: profit, channel_mer: mer, channel_margin_pct: margin,
       note: 'Per-channel profit from ' + w.profitDays + ' day' + (w.profitDays === 1 ? '' : 's') + ' · ' +
-        (w.excluded.length + w.missing.length) + ' day(s) left out, not zero-filled · closed P&L nets + daily-report channel observations, no new allocation',
+        (w.excluded.length + w.missing.length) + ' day(s) left out, not zero-filled · closed P&L nets + daily-report channel observations, no new allocation' +
+        (cwFeedDays ? ' · ColdestWorld.com from its sales feed on ' + cwFeedDays + ' day' + (cwFeedDays === 1 ? '' : 's') + ' (80% margin, before OPEX; not in those days\u2019 totals yet)' : ''),
+      coldestworld_feed_days: cwFeedDays,
       _source: 'report_quality:calendar_window',
       report_days: w.closedDays, partial_days: w.partialDays, profit_days: w.profitDays
     };
@@ -605,13 +625,134 @@
     bar.setAttribute('data-rq', sig);
   }
 
+  /* The template's renderChannelPies draws a fixed Shopify / Amazon / TikTok (+ Whatnot)
+     set. piesHtml() draws every channel in CHANNELS that had sales in the window (David
+     12/15: ColdestWorld.com is the fifth) from the same CHANNEL_DIST_30D object, same look.
+     It only lays out the numbers it is given. */
+  var PIE = {
+    colors: { shopify: '#22c55e', amazon: '#f59e0b', tiktok: '#ec4899', whatnot: '#22d3ee', coldestworld: '#a78bfa' },
+    spend: { shopify: 'Meta (Shopify)', amazon: 'Amazon Ads', tiktok: 'TikTok Ads', whatnot: 'Whatnot Ads', coldestworld: 'ColdestWorld.com' },
+    mer: { shopify: 'SHOPIFY', amazon: 'AMAZON', tiktok: 'TIKTOK', whatnot: 'WHATNOT', coldestworld: 'COLDESTWORLD.COM' },
+    short: { shopify: 'Shop', amazon: 'Amz', tiktok: 'TT', whatnot: 'WN', coldestworld: 'CW' },
+    always: { shopify: 1, amazon: 1, tiktok: 1 }
+  };
+
+  function pieChannels(D) {
+    return CHANNELS.filter(function (k) {
+      var r = num(D.revenue && D.revenue[k]);
+      return PIE.always[k] || (r != null && r > 0);
+    });
+  }
+
+  function fmtK(v) {
+    v = Number(v) || 0;
+    var a = Math.abs(v);
+    if (a >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+    if (a >= 1e3) return '$' + (v / 1e3).toFixed(0) + 'K';
+    return '$' + Math.round(v).toLocaleString('en-US');
+  }
+
+  function pctOf(part, total) {
+    if (!total) return '0.0%';
+    var p = part / total * 100;
+    return p > 0 && p < 0.05 ? '<0.1%' : p.toFixed(1) + '%'; // a small real channel never reads as zero
+  }
+
+  function donut(segs, center, size) {
+    var cx = size / 2, cy = size / 2, R = size * 0.40, r = size * 0.26, start = -Math.PI / 2;
+    var pos = segs.reduce(function (t, x) { return t + (x.value > 0 ? x.value : 0); }, 0);
+    var paths = '', labels = '';
+    function pt(rad, a) { return (cx + rad * Math.cos(a)) + ' ' + (cy + rad * Math.sin(a)); }
+    segs.forEach(function (seg) {
+      var v = seg.value > 0 ? seg.value : 0;
+      if (!pos || !v) return; // a $0 channel stays in the legend, not as a sliver
+      var ang = Math.min(v / pos * 2 * Math.PI, 2 * Math.PI - 1e-6);
+      var end = start + ang, large = ang > Math.PI ? 1 : 0;
+      paths += '<path d="M ' + pt(R, start) + ' A ' + R + ' ' + R + ' 0 ' + large + ' 1 ' + pt(R, end) +
+        ' L ' + pt(r, end) + ' A ' + r + ' ' + r + ' 0 ' + large + ' 0 ' + pt(r, start) + ' Z" fill="' + seg.color + '" stroke="#0a0a0f" stroke-width="2"/>';
+      var mid = start + ang / 2, c = Math.cos(mid);
+      if (v / pos > 0.03) {
+        labels += '<text x="' + (cx + (R + 18) * c) + '" y="' + (cy + (R + 18) * Math.sin(mid)) + '" fill="#e5e7eb" font-size="11" font-weight="600" text-anchor="' +
+          (c > 0.1 ? 'start' : c < -0.1 ? 'end' : 'middle') + '" dominant-baseline="middle">' + (v / pos * 100).toFixed(1) + '%</text>';
+      }
+      start = end;
+    });
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" style="display:block;margin:0 auto;overflow:visible;">' + paths + labels +
+      '<text x="' + cx + '" y="' + (cy - 4) + '" fill="#e5e7eb" font-size="15" font-weight="700" text-anchor="middle">' + center + '</text>' +
+      '<text x="' + cx + '" y="' + (cy + 14) + '" fill="#9ca3af" font-size="10" text-anchor="middle">30-day total</text></svg>';
+  }
+
+  function pieCard(title, subtitle, items, total) {
+    var sorted = items.slice().sort(function (a, b) { return b.value - a.value; });
+    var legend = sorted.map(function (it) {
+      return '<div style="display:flex;align-items:center;gap:8px;" data-channel="' + it.key + '">' +
+        '<span style="width:10px;height:10px;border-radius:2px;background:' + it.color + ';flex-shrink:0;"></span>' +
+        '<span style="opacity:0.8;flex:1;">' + it.label + '</span>' +
+        '<span style="font-weight:600;">' + fmtK(it.value) + '</span>' +
+        '<span style="opacity:0.55;min-width:46px;text-align:right;">' + pctOf(it.value, total) + '</span></div>';
+    }).join('');
+    return '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 18px 16px;">' +
+      '<div style="font-size:11px;letter-spacing:1.5px;font-weight:600;opacity:0.65;margin-bottom:2px;">' + title + '</div>' +
+      '<div style="font-size:11px;opacity:0.5;margin-bottom:14px;">' + subtitle + '</div>' +
+      donut(sorted, fmtK(total), 220) +
+      '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;margin-top:12px;">' + legend + '</div></div>';
+  }
+
+  function piesHtml(D) {
+    var keys = pieChannels(D);
+    function items(field, labels) {
+      return keys.map(function (k) { return { key: k, label: (labels || LABELS)[k], value: num(D[field][k]) || 0, color: PIE.colors[k] }; });
+    }
+    // Ad spend: like the template, Whatnot Ads only when it spent; ColdestWorld.com stays
+    // in the legend at $0 and says why (it runs no paid ads), so the five channels read.
+    var spendItems = items('ad_spend', PIE.spend).filter(function (it) {
+      if (it.key === 'coldestworld') { if (!it.value) it.label += ' · no paid ads'; return true; }
+      return PIE.always[it.key] || it.value > 0;
+    });
+    var margins = keys.map(function (k) { return PIE.short[k] + ' ' + ((D.channel_margin_pct || {})[k] || 0) + '%'; }).join(' / ');
+    var profitSub = 'Share of $' + Math.round((num(D.profit.total) || 0) / 1000) + 'K total profit · channel margin: ' + margins;
+    var mer = D.channel_mer || {};
+    var cells = keys.map(function (k) {
+      var m = num(mer[k]);
+      var val = PIE.always[k] ? (m || 0).toFixed(2) + 'x' : m ? m.toFixed(2) + 'x' : 'N/A';
+      return '<div style="text-align:center;" data-channel="' + k + '"><div style="font-size:10px;opacity:0.55;letter-spacing:1px;">' + PIE.mer[k] + ' MER</div>' +
+        '<div style="font-size:20px;font-weight:700;color:' + PIE.colors[k] + ';margin-top:2px;">' + val + '</div>' +
+        (!PIE.always[k] && !m ? '<div style="font-size:9px;opacity:0.45;margin-top:2px;">no paid ads</div>' : '') + '</div>';
+    }).join('');
+    var cw = keys.indexOf('coldestworld') >= 0
+      ? '<br>ColdestWorld.com: Pro memberships + credit packs, no paid ads; profit is 80% of sales before OPEX on days drawn from its sales feed.'
+      : '';
+    return '<div style="margin-bottom:12px;padding-left:4px;">' +
+      '<div style="font-size:11px;letter-spacing:1.5px;font-weight:600;opacity:0.65;color:#22d3ee;">30-DAY CHANNEL DISTRIBUTION</div>' +
+      '<div style="font-size:11px;opacity:0.5;">' + D.start_date + ' → ' + D.end_date + ' · ' + D.days + ' days · Shopify/TikTok COGS normalized to 22.1% (Amazon unchanged)</div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">' +
+      pieCard('REVENUE BY CHANNEL', 'Where revenue comes from', items('revenue'), num(D.revenue.total) || 0) +
+      pieCard('AD SPEND BY CHANNEL', 'Where ad dollars go', spendItems, num(D.ad_spend.total) || 0) +
+      pieCard('PROFIT BY CHANNEL', profitSub, items('profit'), num(D.profit.total) || 0) + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:18px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 16px;">' + cells + '</div>' +
+      '<div style="font-size:10px;opacity:0.45;margin-top:10px;padding-left:4px;line-height:1.5;">' +
+      'TikTok fee structure 30d: 6% referral + 15% affiliate + 2% processing + 14.5% shipping = 23% in platform/fulfillment costs (already deducted from TikTok profit). ' +
+      'Amazon profit includes referral + FBA fees. ' +
+      'TikTok\'s high MER reflects that most TikTok revenue comes from organic/affiliate, not paid ads (paid spend only ~$2K/day since 5/21).' + cw + '</div>';
+  }
+
+  function renderPies() {
+    if (typeof document === 'undefined') return false;
+    var D = typeof CHANNEL_DIST_30D !== 'undefined' ? CHANNEL_DIST_30D : root.CHANNEL_DIST_30D;
+    var slot = document.getElementById('channel-pies-30d');
+    if (!D || !slot || !D.revenue || !D.ad_spend || !D.profit) return false;
+    slot.innerHTML = piesHtml(D);
+    return true;
+  }
+
   /* Point the 30-day pies at the same window (mutates the template's const
      object in place, as the data repo's dashboard_runtime.js does). */
   function applyDist(map) {
     var dist = typeof CHANNEL_DIST_30D !== 'undefined' ? CHANNEL_DIST_30D : root.CHANNEL_DIST_30D;
     if (!dist || typeof dist !== 'object') return;
     var w = rolling(map, WINDOW_DAYS);
-    var built = rollingDist(w);
+    var pc = root.PaidChannels;
+    var built = rollingDist(w, pc && typeof pc.coldestworldDay === 'function' ? pc.coldestworldDay : null);
     if (!built) return;
     var sig = JSON.stringify([built.start_date, built.end_date, built.days, built.revenue, built.profit]);
     if (dist._rqSig === sig) return;
@@ -772,7 +913,9 @@
     var fn = root[name];
     if (typeof fn !== 'function' || fn.__rqWrapped) return;
     var wrapped = function () {
-      var out = fn.apply(this, arguments);
+      // The pies are drawn here (piesHtml) so a fifth channel shows; the template's own
+      // renderer is the fallback when the slot or the data is not there.
+      var out = name === 'renderChannelPies' && renderPies() ? undefined : fn.apply(this, arguments);
       schedule();
       return out;
     };
@@ -819,7 +962,8 @@
   var api = {
     CHANNELS: CHANNELS, money: money, stampET: stampET, dayLabel: dayLabel, series: series,
     baselines: baselines, assess: assess, checks: checks, chip: chip, apply: apply,
-    longDate: longDate, merHeader: merHeader, rolling: rolling, rollingDist: rollingDist, windowLabel: windowLabel, windowNote: windowNote, WINDOW_DAYS: WINDOW_DAYS
+    longDate: longDate, merHeader: merHeader, rolling: rolling, rollingDist: rollingDist, windowLabel: windowLabel, windowNote: windowNote, WINDOW_DAYS: WINDOW_DAYS,
+    piesHtml: piesHtml
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
