@@ -6,8 +6,12 @@
      - WHATNOT SHOWS      every show that day   (whatnot_shows.json)
      - META BY COUNTRY    one row per line      (ads_throttle/intl_meta.json)
      - BUDGET CALLS       what the rule says    (ads_throttle/cfo_brief.json)
-     - META ADS TO MAKE   ads to launch a week for the spend, David 12/14
-                          (ads_throttle/growth_brief.json → creative_volume)
+     - META ADS TO MAKE   the week's creative plan, David 12/14: winning ads
+                          now vs needed, Meta ROAS vs the rule's lines, this
+                          week's launches, the goal ladder, week by week
+                          (ads_throttle/creative_plan.json, drawn by
+                          creative_plan_module.js; falls back to
+                          ads_throttle/growth_brief.json → creative_volume)
    Nothing is computed here. Rows come from WhatnotShows.dayRows and
    IntlMeta.countryRows / spendDisplay, and the brief is drawn as the data
    repo built it. Meta-by-country, budget calls and ads to make are as-of snapshots, so
@@ -18,7 +22,7 @@
 (function (root) {
   'use strict';
 
-  var FEEDS = { shows: 'whatnot_shows.json', intl: 'ads_throttle/intl_meta.json', registry: 'ads_throttle/intl_meta_registry.json', brief: 'ads_throttle/cfo_brief.json', growth: 'ads_throttle/growth_brief.json' };
+  var FEEDS = { shows: 'whatnot_shows.json', intl: 'ads_throttle/intl_meta.json', registry: 'ads_throttle/intl_meta_registry.json', brief: 'ads_throttle/cfo_brief.json', growth: 'ads_throttle/growth_brief.json', plan: 'ads_throttle/creative_plan.json' };
   var STATE = { shows: null, intl: null, registry: null, brief: null, loaded: false };
 
   function dep(name, file) {
@@ -109,7 +113,12 @@
   /* ------------------------------------------- Meta ads to make (David 12/14) */
   var VOLUME_STATUS = { no_feed: 'Feed not pulled yet', insufficient_data: 'Not enough data yet', stale: 'Feed is old' };
   var LAUNCH_READ = { short: 'short of need', on_pace: 'on pace', over: 'over need' };
-  function volumeHtml(growth, date) {
+  function volumeHtml(growth, date, plan) {
+    var CP = dep('CreativePlan', './creative_plan_module.js');
+    if (plan && plan.as_of === date && CP) {
+      CP.injectCss();
+      return section('volume', 'Meta ads to make · week plan', CP.planHtml(plan, { compact: true }), 'growth', 'growth');
+    }
     var v = growth && growth.creative_volume;
     if (!growth || growth.as_of !== date || !v) return '';
     var why = VOLUME_STATUS[v.status];
@@ -169,7 +178,7 @@
     if (!date || !body) return;
     Array.prototype.forEach.call(body.querySelectorAll(':scope > .op-block'), function (n) { n.parentNode.removeChild(n); });
     var spendAnchor = after(body, 'AD SPEND BREAKDOWN') || after(body, 'AD SPEND PER CHANNEL');
-    place(body, spendAnchor, volumeHtml(STATE.growth, date)); // inserted first, ends up below the budget calls
+    place(body, spendAnchor, volumeHtml(STATE.growth, date, STATE.plan)); // inserted first, ends up below the budget calls
     place(body, spendAnchor, callsHtml(STATE.brief, date));   // inserted first, ends up below intl
     place(body, spendAnchor, intlHtml(STATE.intl, STATE.registry, date));
     place(body, after(body, 'REVENUE PER CHANNEL'), whatnotHtml(STATE.shows, date));
@@ -201,8 +210,8 @@
     return fetch(url, { cache: 'no-store' }).then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; });
   }
   function load() {
-    return Promise.all([getJson(FEEDS.shows), getJson(FEEDS.intl), getJson(FEEDS.registry), getJson(FEEDS.brief), getJson(FEEDS.growth)]).then(function (r) {
-      STATE.shows = r[0]; STATE.intl = r[1]; STATE.registry = r[2]; STATE.brief = r[3]; STATE.growth = r[4]; STATE.loaded = true; return STATE;
+    return Promise.all([getJson(FEEDS.shows), getJson(FEEDS.intl), getJson(FEEDS.registry), getJson(FEEDS.brief), getJson(FEEDS.growth), getJson(FEEDS.plan)]).then(function (r) {
+      STATE.shows = r[0]; STATE.intl = r[1]; STATE.registry = r[2]; STATE.brief = r[3]; STATE.growth = r[4]; STATE.plan = r[5]; STATE.loaded = true; return STATE;
     });
   }
 

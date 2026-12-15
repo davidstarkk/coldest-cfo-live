@@ -105,5 +105,38 @@ test('Meta ads to make: a block with no numbers says why', function () {
   assert.ok(html.indexOf('<table') === -1);
 });
 
+var plan = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'creative_plan.sample.json'), 'utf8'));
+
+test('week plan: the as-of card draws winners vs need, ROAS vs the lines, this week, the ladder and the strip from creative_plan.json', function () {
+  var html = M.volumeHtml(null, '2026-12-13', plan);
+  assert.ok(html.indexOf('Meta ads to make · week plan') !== -1);
+  assert.ok(html.indexOf('54<small> / 58 needed</small>') !== -1, 'winners now vs needed');
+  assert.ok(html.indexOf('>Behind</span>') !== -1, 'the feed read, not a threshold here');
+  assert.ok(html.indexOf('4 short') !== -1);
+  assert.ok(html.indexOf('1.73x<small> vs 2.00x hold line</small>') !== -1 && html.indexOf('>Cut band</span>') !== -1);
+  assert.ok(html.indexOf('—<small> / 121</small>') !== -1, 'nothing launched yet is a dash, not 0');
+  assert.ok(html.indexOf('>Week starts</span>') !== -1);
+  assert.ok(html.indexOf('$20k/day') !== -1 && html.indexOf('<td>129</td><td>190</td><td>157</td>') !== -1, 'goal ladder row as built');
+  assert.ok(html.indexOf('19<small> / 19.8 needed a week</small>') !== -1 && html.indexOf('13 new creatives · 6 duplicates of our winners') !== -1, 'new winners lead');
+  assert.ok(html.indexOf('1.94x<span class="cp-s">30 wks · cut</span>') !== -1, 'ROAS seen at $20k/day, measured');
+  assert.ok(html.indexOf('—<span class="cp-s">not seen</span>') !== -1, '$50k/day was never run: a dash, not the curve');
+  assert.ok(html.indexOf('under $8k 2.44x (24 wks)') !== -1 && html.indexOf('spend explains only 15%') !== -1);
+  assert.ok(html.indexOf('<span class="cp-good-t">reached</span>') !== -1, '$10k is reached');
+  assert.ok(html.indexOf('774<small>/107</small>') !== -1, 'the 11/09 week');
+  assert.ok(html.indexOf('12/14 · now') !== -1);
+  assert.ok(html.indexOf('Coldest Studios') === -1, 'the compact card leaves Studios to GROWTH');
+});
+
+test('week plan: other days, a missing plan and a plan with no numbers', function () {
+  assert.strictEqual(M.volumeHtml(null, '2026-12-12', plan), '', 'an as-of snapshot is drawn on its own day only');
+  var nf = M.volumeHtml(null, '2026-12-13', { as_of: '2026-12-13', status: 'no_feed', why: 'missing growth/meta_ad_winners_weekly.json' });
+  assert.ok(nf.indexOf('Feed not pulled yet — missing growth/meta_ad_winners_weekly.json') !== -1 && nf.indexOf('<table') === -1, 'a plan with no numbers says why');
+  var CP = require('../creative_plan_module.js');
+  var why = CP.planHtml({ as_of: '2026-12-13', status: 'insufficient_data', why: 'only 12 full weeks' });
+  assert.ok(why.indexOf('Not enough data yet — only 12 full weeks') !== -1 && why.indexOf('<table') === -1);
+  var g = M.volumeHtml(growth, '2026-12-13', null);
+  assert.ok(g.indexOf('405 of 159') !== -1, 'without the plan file the growth-brief table still draws');
+});
+
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('all daily one-page tests passed');
