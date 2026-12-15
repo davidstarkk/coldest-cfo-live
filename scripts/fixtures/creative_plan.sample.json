@@ -1,7 +1,7 @@
 {
  "schema": "creative_plan.v1",
  "as_of": "2026-12-13",
- "computed_at": "2026-12-14T23:53:41+00:00",
+ "computed_at": "2026-12-15T00:02:39+00:00",
  "source": "growth/meta_history_daily.json, growth/meta_ads_first_seen.json, growth/meta_ad_winners_weekly.json (cfo_backend/meta_history_sync.py)",
  "basis": "A winner is an ad with $350+ of Meta spend in a Monday-Sunday week ($50/day). Winners needed = a x spend^b fit on the last 52 weeks; ads to launch = weekly renewal (new winners / winners, last 26 weeks) x winners needed / hit rate (share of ads launched that became a winner within 8 weeks, last 26 launch weeks). Counts are Meta ad ids; a creative copied into a second ad set counts twice (Adnova: 167 creatives for 171 ad ids launched 9/15-9/30, 755 for 774 in the week of 11/09).",
  "fit_weeks": 52,
@@ -155,6 +155,16 @@
    "pct_of_need": 92.0,
    "read": "behind"
   },
+  "new_winners": {
+   "week": "2026-11-30",
+   "got": 19,
+   "needed_week": 19.8,
+   "duplicates": 6,
+   "new_creatives": 13,
+   "last_4_weeks_avg": 36.5,
+   "read": "on_pace",
+   "how": "A new winner is an ad that reached $350+ in a week for the first time. Duplicates are ads whose Meta name says Copy (a duplicated existing creative); renamed duplicates count as new."
+  },
   "meta_roas": {
    "now": 1.73,
    "days": 7,
@@ -163,6 +173,37 @@
    "raise_line": 2.8,
    "band": "cut",
    "basis": "Meta platform-reported purchase value / spend, trailing 7 days (cfo_brief); the lines are the rule in ads_throttle/settings.json"
+  },
+  "roas_vs_spend": {
+   "weeks": 100,
+   "r2": 0.15,
+   "by_spend": [
+    {
+     "from": 0,
+     "to": 8000,
+     "weeks": 24,
+     "meta_roas": 2.44
+    },
+    {
+     "from": 8000,
+     "to": 12000,
+     "weeks": 15,
+     "meta_roas": 2.29
+    },
+    {
+     "from": 12000,
+     "to": 18000,
+     "weeks": 37,
+     "meta_roas": 2.02
+    },
+    {
+     "from": 18000,
+     "to": null,
+     "weeks": 24,
+     "meta_roas": 1.88
+    }
+   ],
+   "note": "Higher-spend weeks have run a lower Meta ROAS on average, but spend explains only 15% of the week-to-week ROAS. It is history, not proof that spend causes it: those weeks also differ in season, offers and creative, and a budget raised after a good week makes the next week look worse even when spend changed nothing. A spend step test answers it."
   },
   "this_week": {
    "week": "2026-12-14",
@@ -189,7 +230,11 @@
     "ads_per_week_while_building": 102,
     "ads_per_week_to_hold": 102,
     "meta_roas_model": 2.21,
-    "roas_band": "hold"
+    "roas_band": "hold",
+    "new_winners_week": 16.6,
+    "meta_roas_seen": 2.29,
+    "meta_roas_seen_weeks": 15,
+    "meta_roas_seen_band": "hold"
    },
    {
     "spend_per_day": 13300,
@@ -203,7 +248,11 @@
     "ads_per_week_while_building": 129,
     "ads_per_week_to_hold": 122,
     "meta_roas_model": 2.05,
-    "roas_band": "hold"
+    "roas_band": "hold",
+    "new_winners_week": 19.8,
+    "meta_roas_seen": 2.02,
+    "meta_roas_seen_weeks": 34,
+    "meta_roas_seen_band": "hold"
    },
    {
     "spend_per_day": 20000,
@@ -217,7 +266,11 @@
     "ads_per_week_while_building": 190,
     "ads_per_week_to_hold": 157,
     "meta_roas_model": 1.84,
-    "roas_band": "cut"
+    "roas_band": "cut",
+    "new_winners_week": 25.5,
+    "meta_roas_seen": 1.94,
+    "meta_roas_seen_weeks": 30,
+    "meta_roas_seen_band": "cut"
    },
    {
     "spend_per_day": 30000,
@@ -231,7 +284,11 @@
     "ads_per_week_while_building": 268,
     "ads_per_week_to_hold": 202,
     "meta_roas_model": 1.66,
-    "roas_band": "cut"
+    "roas_band": "cut",
+    "new_winners_week": 32.9,
+    "meta_roas_seen": 1.96,
+    "meta_roas_seen_weeks": 5,
+    "meta_roas_seen_band": "cut"
    },
    {
     "spend_per_day": 50000,
@@ -245,7 +302,11 @@
     "ads_per_week_while_building": 401,
     "ads_per_week_to_hold": 278,
     "meta_roas_model": 1.45,
-    "roas_band": "cut"
+    "roas_band": "cut",
+    "new_winners_week": 45.2,
+    "meta_roas_seen": null,
+    "meta_roas_seen_weeks": 0,
+    "meta_roas_seen_band": null
    }
   ],
   "weeks": [

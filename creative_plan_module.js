@@ -62,8 +62,16 @@
   }
 
   function tiles(pl) {
-    var wn = pl.winners_now, r = pl.meta_roas || {}, tw = pl.this_week || {};
+    var wn = pl.winners_now, r = pl.meta_roas || {}, tw = pl.this_week || {}, nw = pl.new_winners;
     var out = [];
+    // David 12/14: "the biggest goal is to create winners… it doesn't matter what they are" — so it leads.
+    if (nw) {
+      var nr = WINNERS[nw.read];
+      out.push(tile('New winners last week', int(nw.got) + '<small> / ' + (num(nw.needed_week) == null ? '—' : num(nw.needed_week).toFixed(1)) + ' needed a week</small>',
+        int(nw.new_creatives) + ' new creatives · ' + int(nw.duplicates) + ' duplicates of our winners · week of ' + md(nw.week),
+        meter(nw.got, Math.max(num(nw.got) || 0, num(nw.needed_week) || 0), nr && nr[1], [{ at: nw.needed_week, label: 'need' }],
+          int(nw.got) + ' ads reached $350+ in a week for the first time vs ' + nw.needed_week + ' needed'), nr));
+    }
     if (wn) {
       var wr = WINNERS[wn.read];
       var gap = num(wn.vs_need);
@@ -93,7 +101,7 @@
     if (!goals.length) return '';
     var top = goals.reduce(function (m, g) { return Math.max(m, num(g.winners_needed) || 0); }, num(wn && wn.count) || 0);
     var rows = goals.map(function (g) {
-      var b = BAND[g.roas_band];
+      var sb = BAND[g.meta_roas_seen_band];
       var bar = meter(wn ? wn.count : null, top, g.reached ? 'cp-good' : 'cp-warn', [{ at: g.winners_needed }],
         int(wn && wn.count) + ' winners now vs ' + int(g.winners_needed) + ' needed');
       var gap = g.reached ? '<span class="cp-good-t">reached</span>' : signed(g.winners_gap);
@@ -106,12 +114,25 @@
         '<td>' + int(g.ads_to_build) + '</td>' +
         '<td>' + int(g.ads_per_week_while_building) + '</td>' +
         '<td>' + int(g.ads_per_week_to_hold) + '</td>' +
-        '<td>' + x(g.meta_roas_model) + (b ? '<span class="cp-s">' + esc(b[0].replace(' band', '').toLowerCase()) + '</span>' : '') + '</td></tr>';
+        '<td class="cp-wide">' + (num(g.new_winners_week) == null ? '—' : num(g.new_winners_week).toFixed(1)) + '</td>' +
+        '<td>' + (num(g.meta_roas_seen) == null ? '—<span class="cp-s">not seen</span>' : x(g.meta_roas_seen) + '<span class="cp-s">' + int(g.meta_roas_seen_weeks) + ' wks' +
+          (sb ? ' · ' + esc(sb[0].replace(' band', '').toLowerCase()) : '') + '</span>') + '</td></tr>';
     });
     var bw = num(goals[0].build_weeks);
-    return '<div class="cp-h">Goal ladder</div><div class="cp-scroll"><table class="cp-table"><thead><tr><th class="cp-left">Spend goal</th><th class="cp-left cp-wide">Winners now vs needed</th>' +
-      '<th class="cp-wide">Winners needed</th><th class="cp-wide">Gap</th><th>Ads to build</th><th>Ads a week' + (bw ? ', ' + int(bw) + ' wks' : '') + '</th><th title="Ads to launch a week to hold the goal once it is reached">Then a week</th><th>Modelled ROAS</th></tr></thead><tbody>' +
-      rows.join('') + '</tbody></table></div>';
+    return '<div class="cp-h">Goal ladder</div><div class="cp-scroll"><table class="cp-table"><thead><tr><th class="cp-left">Spend goal</th><th class="cp-left cp-wide">Winners now vs need</th>' +
+      '<th class="cp-wide">Winners needed</th><th class="cp-wide">Gap</th><th>Ads to build</th><th>Ads a week' + (bw ? ', ' + int(bw) + ' wks' : '') + '</th><th title="Ads to launch a week to hold the goal once it is reached">Then a week</th><th class="cp-wide">New winners / wk</th>' +
+      '<th title="Pooled Meta ROAS of past weeks within ±20% of this spend">ROAS seen</th></tr></thead><tbody>' +
+      rows.join('') + '</tbody></table></div>' + roasNote(pl.roas_vs_spend);
+  }
+
+  /* David 12/14: "as we increase spend our ROAS goes down, is that necessarily true?" — the measured answer. */
+  function roasNote(rv) {
+    if (!rv || !(rv.by_spend || []).length) return '';
+    var bands = rv.by_spend.map(function (b) {
+      var label = !num(b.from) ? 'under ' + usd(b.to) : b.to == null ? usd(b.from) + '+' : usd(b.from) + '–' + usd(b.to);
+      return label + ' ' + x(b.meta_roas) + ' (' + int(b.weeks) + ' wks)';
+    });
+    return '<p class="cp-note"><b>Meta ROAS by spend, ' + int(rv.weeks) + ' weeks:</b> ' + esc(bands.join(' · ')) + '. ' + esc(rv.note || '') + '</p>';
   }
 
   function strip(pl) {
@@ -160,7 +181,7 @@
 
   var CSS = [
     '.cp{margin-top:4px}',
-    '.cp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 12px}',
+    '.cp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:6px 0 12px}',
     '.cp-tile{background:var(--surface,#131328);border:1px solid var(--border,#252548);border-radius:8px;padding:10px 12px}',
     '.cp-label{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim,#5c5c7a);font-weight:600}',
     '.cp-value{font-size:1.35rem;font-weight:700;color:var(--text,#e8e8f0);margin:2px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
@@ -177,10 +198,10 @@
     '.cp-s-inline{text-transform:none;letter-spacing:0;font-weight:400;margin-left:6px}',
     '.cp-scroll{overflow-x:auto}',
     '.cp-table{width:100%;border-collapse:collapse;font-size:.76rem}',
-    '.cp-table th,.cp-table td{padding:6px 8px;text-align:right;border-bottom:1px solid rgba(37,37,72,.6);vertical-align:middle;white-space:nowrap}',
-    '.cp-table th{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim,#5c5c7a)}',
+    '.cp-table th,.cp-table td{padding:6px 7px;text-align:right;border-bottom:1px solid rgba(37,37,72,.6);vertical-align:middle;white-space:nowrap}',
+    '.cp-table th{font-size:.56rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim,#5c5c7a);white-space:normal;vertical-align:bottom}',
     '.cp-table .cp-left{text-align:left}',
-    '.cp-table td.cp-bar{min-width:110px;width:22%}',
+    '.cp-table td.cp-bar{min-width:80px;width:15%}',
     '.cp-table tr.cp-now td{background:rgba(0,212,212,.05);font-weight:700}',
     '.cp-tag{margin-left:6px;font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan,#00d4d4)}',
     '.cp-s{display:block;font-size:.6rem;color:var(--text-dim,#5c5c7a);font-weight:400}',
@@ -193,7 +214,7 @@
     '.cp-wk-s{font-size:.6rem;color:var(--text-muted,#8888a8);margin-top:5px}',
     '.cp-note{font-size:.7rem;color:var(--text-muted,#8888a8);line-height:1.5;margin:10px 0 0}',
     '.cp-narrow{display:none}',
-    '@media (max-width:640px){.cp-table .cp-wide{display:none}.cp-narrow{display:block;min-width:96px}.cp-narrow .cp-meter{margin:4px 0 2px}' +
+    '@media (max-width:720px){.cp-table .cp-wide{display:none}.cp-narrow{display:block;min-width:96px}.cp-narrow .cp-meter{margin:4px 0 2px}' +
       '.cp-table th{white-space:normal;vertical-align:bottom}.cp-table th,.cp-table td{padding:6px 5px}}'
   ].join('\n');
 

@@ -117,6 +117,10 @@ test('week plan: the as-of card draws winners vs need, ROAS vs the lines, this w
   assert.ok(html.indexOf('—<small> / 121</small>') !== -1, 'nothing launched yet is a dash, not 0');
   assert.ok(html.indexOf('>Week starts</span>') !== -1);
   assert.ok(html.indexOf('$20k/day') !== -1 && html.indexOf('<td>129</td><td>190</td><td>157</td>') !== -1, 'goal ladder row as built');
+  assert.ok(html.indexOf('19<small> / 19.8 needed a week</small>') !== -1 && html.indexOf('13 new creatives · 6 duplicates of our winners') !== -1, 'new winners lead');
+  assert.ok(html.indexOf('1.94x<span class="cp-s">30 wks · cut</span>') !== -1, 'ROAS seen at $20k/day, measured');
+  assert.ok(html.indexOf('—<span class="cp-s">not seen</span>') !== -1, '$50k/day was never run: a dash, not the curve');
+  assert.ok(html.indexOf('under $8k 2.44x (24 wks)') !== -1 && html.indexOf('spend explains only 15%') !== -1);
   assert.ok(html.indexOf('<span class="cp-good-t">reached</span>') !== -1, '$10k is reached');
   assert.ok(html.indexOf('774<small>/107</small>') !== -1, 'the 11/09 week');
   assert.ok(html.indexOf('12/14 · now') !== -1);
