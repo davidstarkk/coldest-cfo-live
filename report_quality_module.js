@@ -31,15 +31,20 @@
 (function (root) {
   'use strict';
 
-  var CHANNELS = ['shopify', 'amazon', 'tiktok', 'whatnot'];
-  var LABELS = { shopify: 'Shopify', amazon: 'Amazon', tiktok: 'TikTok', whatnot: 'Whatnot' };
-  var CLOSED_KEYS = { shopify: 'shop_revenue', amazon: 'amz_revenue', tiktok: 'tiktok_revenue', whatnot: 'whatnot_revenue' };
+  var CHANNELS = ['shopify', 'amazon', 'tiktok', 'whatnot', 'coldestworld'];
+  var LABELS = { shopify: 'Shopify', amazon: 'Amazon', tiktok: 'TikTok', whatnot: 'Whatnot', coldestworld: 'ColdestWorld.com' };
+  var CLOSED_KEYS = { shopify: 'shop_revenue', amazon: 'amz_revenue', tiktok: 'tiktok_revenue', whatnot: 'whatnot_revenue', coldestworld: 'coldestworld_revenue' };
+  /* Channels added after history began (ColdestWorld.com, David 12/15): absent from a
+     report, or flagged not_connected (feed not live yet), they are neither a hole nor
+     a usual zero. Same rule as report_quality.OPTIONAL in the data repo. */
+  var OPTIONAL = { coldestworld: 1 };
   var WEEKS = 4, MIN_WEEKS = 2, DROP_PCT = 60, SHOW_RECENT = 7, GLANCE_DAYS = 30, WINDOW_DAYS = 30;
   var CLOSED_CH = {
     shopify: { revenue: 'shop_revenue', ads: 'shop_ad_spend', profit: 'shop_net_profit' },
     amazon: { revenue: 'amz_revenue', ads: 'amz_ad_spend', profit: 'amz_net_profit' },
     tiktok: { revenue: 'tiktok_revenue', ads: 'tiktok_ad_spend', profit: 'tiktok_net_profit' },
-    whatnot: { revenue: 'whatnot_revenue', ads: 'whatnot_ad_spend', profit: 'whatnot_net_profit' }
+    whatnot: { revenue: 'whatnot_revenue', ads: 'whatnot_ad_spend', profit: 'whatnot_net_profit' },
+    coldestworld: { revenue: 'coldestworld_revenue', ads: 'coldestworld_ad_spend', profit: 'coldestworld_net_profit' }
   };
   var MISSING = '—';
   var GREY = '#9090b0';
@@ -106,15 +111,21 @@
     var map = {};
     (partials || []).forEach(function (r) {
       if (!r || !r.date) return;
-      var obs = r.channel_observations || {}, ch = {};
-      CHANNELS.forEach(function (k) { ch[k] = presentPartial(obs[k]) ? num(obs[k].revenue) : null; });
-      map[r.date] = { date: r.date, closed: false, channels: ch, row: r };
+      var obs = r.channel_observations || {}, ch = {}, off = {};
+      CHANNELS.forEach(function (k) {
+        ch[k] = presentPartial(obs[k]) ? num(obs[k].revenue) : null;
+        if (OPTIONAL[k] && ch[k] == null && (!obs[k] || obs[k].not_connected)) off[k] = true;
+      });
+      map[r.date] = { date: r.date, closed: false, channels: ch, off: off, row: r };
     });
     (reports || []).forEach(function (r) {
       if (!r || !r.date) return;
-      var ch = {};
-      CHANNELS.forEach(function (k) { ch[k] = num(r[CLOSED_KEYS[k]]); });
-      map[r.date] = { date: r.date, closed: true, channels: ch, row: r };
+      var ch = {}, off = {};
+      CHANNELS.forEach(function (k) {
+        ch[k] = num(r[CLOSED_KEYS[k]]);
+        if (OPTIONAL[k] && ch[k] == null) off[k] = true;
+      });
+      map[r.date] = { date: r.date, closed: true, channels: ch, off: off, row: r };
     });
     return map;
   }
@@ -136,9 +147,10 @@
     var e = map[date];
     if (!e) return null;
     var usual = baselines(date, map);
-    var q = { date: date, weekday: weekdayName(date), closed: e.closed, missing: [], expectedZero: [], anomalies: [], status: {}, mismatch: null };
+    var q = { date: date, weekday: weekdayName(date), closed: e.closed, missing: [], expectedZero: [], notConnected: [], anomalies: [], status: {}, mismatch: null };
     CHANNELS.forEach(function (k) {
       var v = e.channels[k], base = usual[k];
+      if (v == null && e.off && e.off[k]) { q.notConnected.push(k); q.status[k] = 'not_connected'; return; }
       if (v == null) {
         if (base === 0) { q.expectedZero.push(k); q.status[k] = 'none_expected'; }
         else { q.missing.push({ channel: k, label: LABELS[k], usual: base }); q.status[k] = 'missing'; }
@@ -159,7 +171,7 @@
       if (head != null && Math.abs(head - sum) > Math.max(1, 0.01 * sum)) q.mismatch = { headline: head, channels: sum };
     }
     q.sourcesIn = CHANNELS.filter(function (k) { return q.status[k] === 'in' || q.status[k] === 'check'; }).length;
-    q.sourcesExpected = CHANNELS.length - q.expectedZero.length;
+    q.sourcesExpected = CHANNELS.length - q.expectedZero.length - q.notConnected.length;
     q.incomplete = q.missing.length > 0 || !!q.mismatch;
     return q;
   }
@@ -283,7 +295,7 @@
 
   /* CHANNEL_DIST_30D-shaped object from the same window. Closed REPORTS
      per-channel nets and partial channel observations only; no new
-     allocation. Whatnot has no paid ads, so its MER stays null. */
+     allocation. Whatnot and ColdestWorld.com have no paid ads, so their MER stays null. */
   function rollingDist(w) {
     if (!w || !w.days) return null;
     var rev = {}, ads = {}, profit = {}, mer = {}, margin = {}, totR = 0, totA = 0, totP = 0;
@@ -386,6 +398,10 @@
     }
     var tag = card.querySelector('.day-tag');
     var c = chip(q);
+    /* The template counts against a fixed 4; ColdestWorld.com made it 5 (12/15). */
+    if (tag && tag.firstChild && tag.firstChild.nodeType === 3) {
+      tag.firstChild.nodeValue = tag.firstChild.nodeValue.replace(/\d+\/4 REVENUE CHANNELS/, q.sourcesIn + '/' + q.sourcesExpected + ' REVENUE CHANNELS');
+    }
     if (tag && c && !tag.querySelector('.rq-chip')) tag.appendChild(el('span', 'rq-chip ' + c.cls, c.text));
     if (q.incomplete) {
       card.style.borderLeftColor = GREY;
@@ -403,6 +419,12 @@
       var cells = tr.cells;
       if (!cells || cells.length < 5) return;
       var name = ((cells[0].firstChild && cells[0].firstChild.nodeValue) || '').trim().toLowerCase();
+      if (q.status[name] === 'not_connected') {
+        for (var j = 1; j < 5; j++) cells[j].textContent = MISSING;
+        var off = cells[0].querySelector('small');
+        if (off) off.textContent = 'Not live yet · sales feed not connected';
+        return;
+      }
       if (q.status[name] !== 'missing') return;
       for (var i = 1; i < 5; i++) cells[i].textContent = MISSING;
       var m = q.missing.filter(function (x) { return x.channel === name; })[0];

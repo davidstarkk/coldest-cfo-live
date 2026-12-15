@@ -107,7 +107,10 @@
     { id: 'shopify', label: 'Shopify', keys: ['shopify', 'shop', 'd2c'] },
     { id: 'amazon', label: 'Amazon', keys: ['amazon', 'amz'] },
     { id: 'tiktok', label: 'TikTok', keys: ['tiktok', 'tiktok_shop'] },
-    { id: 'whatnot', label: 'Whatnot', keys: ['whatnot'] }
+    { id: 'whatnot', label: 'Whatnot', keys: ['whatnot'] },
+    /* David 12/15: Pro memberships + credit packs. Drawn only once the feed is live
+       for that day (not_connected / absent rows are skipped, never "missing"). */
+    { id: 'coldestworld', label: 'ColdestWorld.com', keys: ['coldestworld'], optional: true }
   ];
 
   function isDateKeyedMap(obj) {
@@ -162,6 +165,7 @@
     var src = mapForDate(r.channel_revenue, r.date);
     if (src) {
       REVENUE_DISPLAY.forEach(function (ch) {
+        if (ch.optional && pickKeyed(src, ch.keys) == null) return;
         var amt = publishedAmount(pickKeyed(src, ch.keys), ['revenue', 'amount', 'value', 'total']);
         rows.push({ label: ch.label, value: amt.published ? usd(amt.value) : 'missing' });
       });
@@ -170,6 +174,7 @@
     if (r.channel_observations) {
       REVENUE_DISPLAY.forEach(function (ch) {
         var c = r.channel_observations[ch.id];
+        if (ch.optional && (!c || c.not_connected)) return;
         if (!c || c.data_available === false || c.zero_assumed || c.revenue == null) {
           rows.push({ label: ch.label, value: 'missing' });
           return;
@@ -181,8 +186,9 @@
     if (r.direct_breakdown) {
       Object.keys(r.direct_breakdown).forEach(function (k) {
         var c = r.direct_breakdown[k];
+        if (k === 'coldestworld' && (!c || c.status === 'not_connected')) return;
         rows.push({
-          label: String(k).toUpperCase(),
+          label: k === 'coldestworld' ? 'ColdestWorld.com' : String(k).toUpperCase(),
           value: c && c.revenue != null ? usd(c.revenue) : 'missing'
         });
       });
@@ -198,6 +204,9 @@
     }
     if (r.whatnot_revenue != null) {
       rows.push({ label: 'Whatnot', value: usd(r.whatnot_revenue) });
+    }
+    if (r.coldestworld_revenue != null) {
+      rows.push({ label: 'ColdestWorld.com', value: usd(r.coldestworld_revenue) });
     }
     return rows;
   }

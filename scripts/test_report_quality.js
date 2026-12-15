@@ -18,6 +18,7 @@ var DAY = '2026-10-27'; // Tuesday
 function obs(v) {
   var out = {};
   Q.CHANNELS.forEach(function (k) {
+    if (!(k in v)) return; // published rows only carry the channels they had (ColdestWorld.com from 12/15)
     var x = v[k];
     out[k] = x === null ? { revenue: 0, data_available: false, zero_assumed: true } : { revenue: x, data_available: true, zero_assumed: false };
   });
@@ -92,6 +93,7 @@ function dailyRow(date, v, net) {
   r.provisional_totals = { revenue: sum, ads: 1000, net_profit: net == null ? 500 : net, orders: 100 };
   Q.CHANNELS.forEach(function (k) {
     var c = r.channel_observations[k];
+    if (!c) return;
     c.known_ads = k === 'shopify' ? 1000 : 0;
     c.net_profit = k === 'shopify' ? (net == null ? 500 : net) : 0;
   });
@@ -189,6 +191,45 @@ function shift(date, days) {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+
+/* ColdestWorld.com (David 12/15): optional channel, same rule as report_quality.OPTIONAL. */
+test('ColdestWorld.com absent or not connected is neither a hole nor a source', function () {
+  var base = { shopify: 20000, amazon: 12000, tiktok: 20000, whatnot: 8000 };
+  var q = Q.assess(DAY, with_(base));
+  assert.strictEqual(q.status.coldestworld, 'not_connected');
+  assert.strictEqual(q.incomplete, false);
+  assert.strictEqual(q.sourcesExpected, 4);
+  var row = partial(DAY, base);
+  row.channel_observations.coldestworld = { revenue: 0, data_available: false, zero_assumed: true, not_connected: true };
+  q = Q.assess(DAY, Q.series([], history.concat([row])));
+  assert.strictEqual(q.status.coldestworld, 'not_connected');
+  assert.deepStrictEqual(q.missing, []);
+});
+
+test('ColdestWorld.com in counts as a fifth source and adds to the headline check', function () {
+  var v = { shopify: 20000, amazon: 12000, tiktok: 20000, whatnot: 8000, coldestworld: 412 };
+  var q = Q.assess(DAY, with_(v));
+  assert.strictEqual(q.status.coldestworld, 'in');
+  assert.strictEqual(q.sourcesIn, 5);
+  assert.strictEqual(q.sourcesExpected, 5);
+  assert.strictEqual(q.mismatch, null);
+});
+
+test('ColdestWorld.com missing after its feed went live is a hole', function () {
+  var cwHistory = ['2026-10-20', '2026-10-13', '2026-10-06'].map(function (d) {
+    return partial(d, { shopify: 20000, amazon: 12000, tiktok: 20000, whatnot: 8000, coldestworld: 400 });
+  });
+  var today = partial(DAY, { shopify: 20000, amazon: 12000, tiktok: 20000, whatnot: 8000, coldestworld: null });
+  var q = Q.assess(DAY, Q.series([], cwHistory.concat([today])));
+  assert.deepStrictEqual(q.missing.map(function (m) { return m.label; }), ['ColdestWorld.com']);
+  assert.strictEqual(q.incomplete, true);
+});
+
+test('closed rows read coldestworld_* fields; older closed rows are not connected', function () {
+  var map = Q.series([{ date: DAY, total_revenue: 1, coldestworld_revenue: 412 }, { date: '2026-10-20', total_revenue: 1 }], []);
+  assert.strictEqual(map[DAY].channels.coldestworld, 412);
+  assert.strictEqual(map['2026-10-20'].off.coldestworld, true);
+});
 
 if (failed) {
   console.error('\n' + failed + ' report quality test(s) failed');
