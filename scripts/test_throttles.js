@@ -340,17 +340,31 @@ test('RANKINGS_PATH unwraps the latest dated week; 10/26 facts stay on that list
   assert.ok(latest && isoDay(latest.date));
   assert.ok(latest.date >= '2026-10-26');
   var week = Throttles.normalizeRankings(weeks);
-  assert.strictEqual(week.empty, false);
   assert.strictEqual(week.example, false);
   assert.strictEqual(week.date, latest.date);
-  assert.ok(week.channels.length > 0);
+  // Published contract: draw week.channels only. A newer week that ships
+  // `ranking` instead of `channels` stays empty — never invent a table.
+  var liveChannels = Array.isArray(latest.channels)
+    ? latest.channels.filter(function (c) { return c && typeof c === 'object'; })
+    : [];
+  if (liveChannels.length) {
+    assert.strictEqual(week.empty, false);
+    assert.ok(week.channels.length > 0);
+  } else {
+    assert.strictEqual(week.empty, true);
+    assert.strictEqual(week.channels.length, 0);
+  }
   Throttles._setLive(settings, series, [], snapshot, null, weeks);
   var html = Throttles.rankingHtml();
   assert.ok(html.indexOf('Channel ranking') !== -1);
   assert.ok(html.indexOf(latest.date) !== -1);
   assert.ok(html.indexOf('platform-reported') !== -1);
   assert.ok(html.indexOf('EXAMPLE DATA') === -1);
-  assert.ok(html.indexOf(Throttles.EMPTY_RANKING_COPY) === -1);
+  if (liveChannels.length) {
+    assert.ok(html.indexOf(Throttles.EMPTY_RANKING_COPY) === -1);
+  } else {
+    assert.ok(html.indexOf(Throttles.EMPTY_RANKING_COPY) !== -1);
+  }
 });
 
 test('missing rankings payload stays empty — never invented', function () {
