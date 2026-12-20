@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T09:50:00-05:00",
+  "updated_at": "2026-12-20T09:50:00-05:00",
   "by": "Jarvis",
   "acks": {
     "feed.bing": {
@@ -119,9 +119,9 @@
       "at": "2026-12-02T09:54:57-05:00"
     },
     "feed.snapchat": {
-      "status": "working",
-      "note": "still open 12/19; 12/15-12/17 rows landed, snapchat_ads_daily.json as_of 12/17, missing closed day 12/18 (platform spent $299.30). New reminder to SNAPCHAT ADS. No budget change.",
-      "at": "2026-12-19T09:50:00-05:00",
+      "status": "done",
+      "note": "snapchat_ads_daily.json now as_of 12/19 and includes the 12/18 and 12/19 closed days (12/19 spend $300.01). feed.snapchat is no longer an open ask.",
+      "at": "2026-12-20T09:50:00-05:00",
       "by": "Jarvis"
     },
     "changes.x.unlogged": {
@@ -153,19 +153,19 @@
     },
     "grok.request.2026-11-14-intl-meta-ad-channels": {
       "status": "working",
-      "note": "Owner Finance \u00b7 CFO; reminder sent 12/7",
+      "note": "Owner Finance · CFO; reminder sent 12/7",
       "at": "2026-12-07T09:52:00-05:00",
       "by": "Jarvis"
     },
     "growth.inventory.stale": {
       "status": "working",
-      "note": "Owner CFO growth routine; reminder sent to Finance \u00b7 CFO 12/7",
+      "note": "Owner CFO growth routine; reminder sent to Finance · CFO 12/7",
       "at": "2026-12-07T09:52:00-05:00",
       "by": "Jarvis"
     },
     "growth.new_customers.stale": {
       "status": "working",
-      "note": "Owner CFO growth routine; reminder sent to Finance \u00b7 CFO 12/7",
+      "note": "Owner CFO growth routine; reminder sent to Finance · CFO 12/7",
       "at": "2026-12-07T09:52:00-05:00",
       "by": "Jarvis"
     },
@@ -201,7 +201,7 @@
     },
     "step.2026-12-08.google": {
       "status": "done",
-      "note": "Brief act_now google cut -20% not routed: PMax NCA 24373267631 is $154.38 (David t938u 12/2, read back) and in cooldown until 12/9. Brief 1.66x is daily_inputs.platform_roas on $12,306.78 7d spend (includes JS_); Google \u00b7 Ads 12/7 agreed conversion-date non-JS_ NCA was 3.15x (hold/raise band). No budget write.",
+      "note": "Brief act_now google cut -20% not routed: PMax NCA 24373267631 is $154.38 (David t938u 12/2, read back) and in cooldown until 12/9. Brief 1.66x is daily_inputs.platform_roas on $12,306.78 7d spend (includes JS_); Google · Ads 12/7 agreed conversion-date non-JS_ NCA was 3.15x (hold/raise band). No budget write.",
       "at": "2026-12-08T09:55:00-05:00",
       "by": "Jarvis"
     },
@@ -237,7 +237,7 @@
     },
     "growth.ltv_payback.stale": {
       "status": "working",
-      "note": "new 12/16; growth/shopify_cohorts.json 36 days old; owner CFO growth routine; route to Finance \u00b7 CFO with the other stale growth feeds",
+      "note": "new 12/16; growth/shopify_cohorts.json 36 days old; owner CFO growth routine; route to Finance · CFO with the other stale growth feeds",
       "at": "2026-12-16",
       "by": "Jarvis"
     },
@@ -267,14 +267,20 @@
     },
     "feed.applovin": {
       "status": "working",
-      "note": "12/19 Jarvis routed 12/18 closed-day row ask to Applovin Bot (note: David launched new $150/day Music Loop Drops campaign 3840340 on 12/18 ~5:45 PM ET while older campaigns stay paused).",
-      "at": "2026-12-19T09:50:00-05:00",
+      "note": "still open 12/20; applovin_ads_daily.json as_of 12/18, missing closed day 12/19. Prior 12/19 route was for the 12/18 row, so this is a new missing day. Route reminder to Applovin Bot. Older campaigns stay paused per David 12/11; new Music Loop Drops 3840340 is the David-approved $150/day campaign. A paused channel still needs its measured row. No budget change.",
+      "at": "2026-12-20T09:50:00-05:00",
       "by": "Jarvis"
     },
     "step.2026-12-19.none": {
       "status": "done",
       "note": "12/19 brief fresh (computed 14:35Z, as_of 12/18); act_now empty, so no budget steps. Google raise verdict not in act_now (actionable false, recommended_action needs David approval). TikTok raise blocked (mode:view). Meta hold (mode:frozen). AppLovin paused by David 12/11. Bing paused by David 12/5. No budget write.",
       "at": "2026-12-19T09:50:00-05:00",
+      "by": "Jarvis"
+    },
+    "step.2026-12-20.snapchat": {
+      "status": "done",
+      "note": "12/20 brief fresh (computed 2026-12-20T14:35:24Z, as_of 2026-12-19); act_now snapchat raise +20%, blockers empty. Not routed: already at David cap. Existing Launch+Hoodies held at $150.01/day by David 12/8 \"Keep Snap at $150\" (LM d8cfb148 $57.27, DT 2c049090 $42.96, HD 7189c922 $49.78). David 12/18 5:32 PM ET added separate Music Loop Drops campaign f9c75ae8 at $150/day; 12/19 spend $300.01. A +20% would break those assigned budgets. settings.json still lists daily_budget 940.80 (11/23) and changes.json has no Snap entry after 11/23; not backfilled because no throttle step executed today. Google raise not in act_now (actionable false). TikTok raise blocked mode:view. Meta hold mode:frozen. No budget write.",
+      "at": "2026-12-20T09:50:00-05:00",
       "by": "Jarvis"
     }
   },
