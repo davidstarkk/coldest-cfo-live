@@ -11,16 +11,16 @@ function test(name, fn) {
   catch (e) { failed += 1; console.error('FAIL - ' + name); console.error('     ' + (e && e.stack ? e.stack : e)); }
 }
 
-test('hides exactly the tabs David listed on 11/03', function () {
+test('hides exactly the selected dashboard tabs', function () {
   assert.deepStrictEqual(N.HIDDEN.slice().sort(), [
-    'analytics', 'bing_ads', 'chatgpt_ads', 'cmasm', 'google_ads', 'meta_ads', 'news',
-    'pinterest_ads', 'predictive', 'reddit_ads', 'scaling', 'snapchat_ads'
+    'analytics', 'bing_ads', 'chatgpt_ads', 'cmasm', 'google_ads', 'meta_ads', 'monthly_pnl', 'news',
+    'pinterest_ads', 'predictive', 'reddit_ads', 'scaling', 'snapchat_ads', 'subscriptions'
   ]);
   assert.strictEqual(N.FALLBACK, 'reports');
 });
 
 test('never hides the tabs that stay', function () {
-  ['reports', 'throttles', 'ad_channels', 'cashflow', 'ltv', 'monthly_pnl', 'ytd_pnl', 'secondary_ads', 'subscriptions', 'intl_meta'].forEach(function (k) {
+  ['reports', 'throttles', 'ad_channels', 'cashflow', 'ltv', 'ytd_pnl', 'secondary_ads', 'intl_meta'].forEach(function (k) {
     assert.strictEqual(N.HIDDEN.indexOf(k), -1, k + ' must stay visible');
   });
 });
