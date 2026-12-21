@@ -412,6 +412,7 @@
     #executive-pulse tfoot td { border-top:2px solid #455572; color:#e7faff; font-weight:700; background:#19243a }
     @media(max-width:860px){
       #executive-pulse .ep-hero { grid-template-columns:1fr 1.9fr }
+      #executive-pulse .ep-ads .ep-track { display:none }
       #executive-pulse .ep-week,#executive-pulse .ep-wide { display:none }
     }
     @media(max-width:680px){
@@ -508,10 +509,27 @@
     var flags = checks(q);
     if (body && flags.length && !body.querySelector('.rq-checks')) body.insertBefore(checksBox(flags), body.firstChild);
     if (!body) return;
+    // The generated report also has a provider snapshot table. Hide inactive
+    // entries there, leaving source warnings in the separate data notes.
+    var sources=e.row.advertising_sources || {};
+    var obs=e.row.channel_observations || {};
+    body.querySelectorAll('table').forEach(function (table) {
+      var header=table.querySelector('th');
+      if (!header || header.textContent.trim() !== 'Provider') return;
+      table.querySelectorAll('tbody tr').forEach(function (tr) {
+        var key=tr.cells[0].textContent.trim().toLowerCase().replace(/ /g,'_');
+        var a=sources[key];
+        tr.hidden=!(a && num(a.spend)>0 && (a.complete || (key==='tiktok_ads' && a.closed_day && a.unallocated_spend!=null)));
+      });
+    });
     Array.prototype.forEach.call(body.querySelectorAll('tr'), function (tr) {
       var cells = tr.cells;
       if (!cells || cells.length < 5) return;
       var name = ((cells[0].firstChild && cells[0].firstChild.nodeValue) || '').trim().toLowerCase();
+      if (cells.length===5 && obs[name]) {
+        var o=obs[name];
+        tr.hidden=!presentPartial(o) || ![o.revenue,o.orders,o.known_ads,o.net_profit].some(function(v){return !!num(v);});
+      }
       if (q.status[name] === 'not_connected') {
         for (var j = 1; j < 5; j++) cells[j].textContent = MISSING;
         var off = cells[0].querySelector('small');
@@ -973,6 +991,7 @@
             feedDays++;
           }
         }
+        if (c.revenue || c.ads || c.profit || (c.revenue != null && num(orders))) row.active=true;
         if (c.revenue != null) add(row, 'orders', orders);
         ['revenue','ads','profit'].forEach(field => add(row,field,c[field]));
       });
@@ -984,10 +1003,61 @@
       row.margin = row.revenue > 0 && row.profit != null ? 100 * row.profit / row.revenue : null;
       row.share = total.revenue > 0 && row.revenue != null ? 100 * row.revenue / total.revenue : null;
     });
-    return { rows, total, feedDays };
+    return { rows:rows.filter(r=>r.active), total, feedDays };
   }
 
-  function pulseSummary(map, period, target, yesterday, cwDay) {
+  function pulseAds(map, dates) {
+    const pc = root.PaidChannels;
+    const platforms = [
+      ['meta','Meta','#699aff'], ['amazon','Amazon','#ffac42'], ['google_ads','Google Ads','#6cdca2'],
+      ['tiktok_ads','TikTok','#f574a6'], ['whatnot','Whatnot','#43d4e6'], ['applovin','AppLovin','#b59afa'],
+      ['snapchat_ads','Snapchat','#ffe172'], ['bing_ads','Bing','#4ec9b0'], ['reddit_ads','Reddit','#fa7848'],
+      ['chatgpt_ads','ChatGPT','#90dabd'], ['pinterest_ads','Pinterest','#f15062'], ['x_ads','X','#e1e5ee'],
+      ['taboola_ads','Taboola','#749afa'], ['outbrain_ads','Outbrain','#ec9658'], ['spotify_ads','Spotify','#58d670']
+    ];
+    const all = platforms.map(([key,label,color]) => ({key,label,color,cents:0,days:0,observed:0}));
+    const app = {clicks:0,sales:0,revenue:0,known:true,late:0,missing:0};
+    let booked=0, covered=0;
+    dates.forEach(date => {
+      const e = map[date];
+      if (!e) return;
+      const day = dayTotals(e);
+      const src = e.row.advertising_sources || (pc && pc.adSources && pc.adSources(date)) || {};
+      if (day.totals.ads != null) booked += Math.round(day.totals.ads*100);
+      if (e.row._appDailyCost) app.late += e.row._appDailyCost;
+      if (Object.keys(src).length) covered++;
+      all.forEach(r => {
+        const k = r.key;
+        const a = src[k] || src[k.replace(/_ads$/,'')];
+        let cost = null;
+        if (k === 'amazon' || k === 'whatnot') cost = day.channels[k].ads;
+        else if (a && a.status !== 'no_feed' && (!a.date || a.date === date) &&
+            (a.complete === true || (k === 'x_ads' && a.live) ||
+             (k === 'tiktok_ads' && a.closed_day && a.unallocated_spend != null))) cost = num(a.spend);
+        else if (k === 'applovin' && e.closed) cost = num(e.row.applovin_spend);
+        else if (k === 'tiktok_ads' && !a) cost = day.channels.tiktok.ads;
+        if (k === 'applovin' && cost == null) app.missing++;
+        if (cost != null) r.observed++;
+        // Click-attributed conversions can arrive on zero-spend days.
+        if (k === 'applovin' && cost != null) {
+          const node = (pc && pc.appDaily && pc.appDaily(date)) || a || {};
+          const clicks=num(node.clicks), sales=num(node.conversions);
+          const revenue=num(node.platform_revenue == null ? node.revenue : node.platform_revenue);
+          if (node.revenue_known === false || revenue == null || clicks == null || sales == null ||
+              Math.round(num(node.spend)*100) !== Math.round(cost*100)) app.known=false;
+          else { app.clicks+=clicks; app.sales+=sales; app.revenue+=revenue; }
+        }
+        if (!(Math.round(cost*100)>0)) return;
+        r.days++;
+        r.cents += Math.round(cost*100);
+      });
+    });
+    const rows = all.filter(r=>r.cents>0).sort((a,b)=>b.cents-a.cents);
+    const cents = rows.reduce((sum,r)=>sum+r.cents,0);
+    return {rows,all,cents,booked,app,covered};
+  }
+
+  function pulseSummary(map, period, target, yesterday, cwDay, adPeriod) {
     const dates = sortedDates(map), date = dates[0];
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
     const e = map[date], q = assess(date,map), t = dayTotals(e).totals;
@@ -1028,6 +1098,39 @@
       const label = short(p.date)+' · '+(v == null ? 'Unavailable' : fmt0(v));
       return `<i title="${label}" aria-label="${label}" role="img" style="top:${y(Math.max(v,0))}%;height:${Math.abs(y(v)-y(0))}%;background:${color}"></i>`;
     }).join('');
+    function adPanel() {
+      const n=adPeriod || period, window=n===30 ? month : n===7 ? week : null;
+      const days=window ? window.used : [date];
+      const ads=pulseAds(map,days);
+      const previousDates=days.map(d=>shiftDate(d,-n));
+      const before=pulseAds(map,previousDates);
+      const compare=days.length===n && before.covered===n && ads.covered===n;
+      const notes=[];
+      if (window) notes.push(`${short(window.start)} – ${short(date)} · ${days.length} of ${n} days.`);
+      if (ads.app.late) notes.push(`${money(ads.app.late)} in late AppLovin spend included.`);
+      if (ads.app.missing) notes.push(`AppLovin unverified on ${ads.app.missing} ${ads.app.missing===1?'day':'days'}.`);
+      if (ads.cents!==ads.booked) notes.push(`Company spend ${money(ads.booked/100)}. Platform totals differ by ${money(Math.abs(ads.cents-ads.booked)/100)}.`);
+      const ap=ads.rows.find(r=>r.key==='applovin');
+      if (ap && !ads.app.missing && ads.app.known) notes.push(`AppLovin · UTC · ${count(ads.app.clicks)} clicks · ${count(ads.app.sales)} sales · ${money(ads.app.revenue)} attributed · ${ratio(ads.app.revenue*100/ap.cents)} ROAS.`);
+      function adRow(r) {
+        const prev=r.key && before.all.find(x=>x.key===r.key);
+        const prior=compare && (!r.key || (prev.observed===n && r.observed===n)) ? (r.key ? prev.cents : before.cents) : null;
+        const delta=prior>0 ? (r.cents-prior)*100/prior : null;
+        const share=100*r.cents/ads.cents;
+        const label=r.key ? `<span class="ep-dot" style="background:${r.color}"></span>${r.label}` : 'Ad total';
+        return `<tr><td>${label}</td><td><b>${money(r.cents/100)}</b></td>
+          <td><div class="ep-share">${r.key ? track(share,r.color) : ''}<span>${share<0.05?'&lt;0.1%':pct(share)}</span></div></td>
+          ${n===1?'':`<td class="ep-desktop">${r.key ? r.days : MISSING}</td>`}
+          <td class="ep-desktop">${prior==null ? MISSING : money(prior/100)}</td>
+          <td>${delta==null ? MISSING : (delta>0?'+':'')+pct(delta)}</td></tr>`;
+      }
+      return `<div class="ep-panel"><div class="ep-line"><span class="ep-title">Ad breakdown</span>
+        <div class="ep-tabs" role="group" aria-label="Ad spend period">${[1,7,30].map(v=>`<button type="button" data-ep-ads="${v}" aria-pressed="${v===n}">${v===1 ? daily : v+' days'}</button>`).join('')}</div></div>
+        ${ads.rows.length ? `<div class="ep-scroll"><table class="ep-ads" aria-label="Ad totals"><thead><tr><th>Platform</th><th>Spend</th><th>Share</th>
+          ${n===1?'':'<th class="ep-desktop">Active days</th>'}<th class="ep-desktop">${n===1?'Prior day':'Prior '+n+' days'}</th><th>Change</th></tr></thead>
+          <tbody>${ads.rows.map(adRow).join('')}</tbody><tfoot>${adRow(ads)}</tfoot></table></div>` : '<div class="ep-sub">No active ad spend reported.</div>'}
+        ${notes.length ? `<div class="ep-note ep-sub" aria-live="polite">${notes.join(' ')}</div>`:''}</div>`;
+    }
     function channel(r) {
       const k = r.key, color = PIE.colors[k];
       const label = k ? `<span class="ep-dot" style="background:${color}"></span>${k === 'coldestworld' ? 'ColdestWorld' : LABELS[k]}` : 'Channel total';
@@ -1064,6 +1167,7 @@
           <th class="ep-desktop">Orders</th><th class="ep-desktop">Ad spend</th><th>Profit</th><th>Margin</th><th>MER</th></tr></thead>
           <tbody>${ch.rows.map(channel).join('')}</tbody><tfoot>${channel(ch.total)}</tfoot></table></div>
         <div class="ep-note ep-sub" aria-live="polite">${selected ? short(selected.start)+' – '+short(date)+' · ' : ''}${notes.join(' ')}</div></div>
+      ${adPanel()}
       <div class="ep-line ep-sub"><span><a href="#${date}">Data notes</a>${closed ? ' · Closed through '+short(closed) : ''} · ${month.partialDays} daily estimates in 30 days. Missing costs may overstate profit.</span>
       <button type="button" class="ep-more" aria-expanded="false">Show original charts</button></div>`;
   }
@@ -1079,8 +1183,9 @@
     const today = ['year','month','day'].map(key=>parts.find(p=>p.type===key).value).join('-');
     const pc = root.PaidChannels;
     const cw = pc && typeof pc.coldestworldDay === 'function' ? pc.coldestworldDay : null;
-    function update(n) {
-      const html = pulseSummary(map,n,target,shiftDate(today,-1),cw);
+    const adButton=panel && panel.querySelector('[data-ep-ads][aria-pressed=true]');
+    function update(n,ads) {
+      const html = pulseSummary(map,n,target,shiftDate(today,-1),cw,ads);
       if (!html) {
         if (panel) panel.remove();
         document.body.classList.remove('ep-ready','ep-expanded');
@@ -1094,9 +1199,10 @@
       }
       const focused = panel.contains(document.activeElement);
       if (panel._summary !== html) {
+        const control=focused && document.activeElement.hasAttribute('data-ep-ads') ? '[data-ep-ads]' : '[data-ep]';
         panel.innerHTML = html;
         panel._summary = html;
-        if (focused) panel.querySelector('[data-ep][aria-pressed=true]').focus({preventScroll:true});
+        if (focused) panel.querySelector(control+'[aria-pressed=true]').focus({preventScroll:true});
       }
       document.body.classList.add('ep-ready');
       function more() {
@@ -1109,14 +1215,15 @@
       panel.onclick = function(event) {
         const b = event.target.closest('button');
         if (!b) return;
-        if (b.dataset.ep) update(Number(b.dataset.ep));
+        if (b.dataset.ep) update(Number(b.dataset.ep),ads);
+        else if (b.dataset.epAds) update(n,Number(b.dataset.epAds));
         else if (b.classList.contains('ep-more')) {
           document.body.classList.toggle('ep-expanded');
           more();
         }
       };
     }
-    update(period);
+    update(period,adButton ? Number(adButton.dataset.epAds) : 1);
   }
 
   function apply() {
@@ -1212,7 +1319,7 @@
     CHANNELS: CHANNELS, money: money, stampET: stampET, dayLabel: dayLabel, series: series,
     baselines: baselines, assess: assess, checks: checks, chip: chip, apply: apply,
     longDate: longDate, merHeader: merHeader, rolling: rolling, rollingDist: rollingDist, windowLabel: windowLabel, windowNote: windowNote, WINDOW_DAYS: WINDOW_DAYS,
-    pulseChannels: pulseChannels, pulseSummary: pulseSummary, piesHtml: piesHtml
+    pulseAds: pulseAds, pulseChannels: pulseChannels, pulseSummary: pulseSummary, piesHtml: piesHtml
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
