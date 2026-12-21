@@ -17,6 +17,8 @@
     'predictive',     // PREDICTIVE
     'scaling',        // SCALING
     'news',           // NEWS
+    'monthly_pnl',    // MONTHLY P&L
+    'subscriptions',  // SUBSCRIPTIONS (added after page load)
     'chatgpt_ads',    // CHATGPT ADS (static tab in index.html)
     'meta_ads',       // paid_channels_module.js tabs ↓
     'google_ads',
