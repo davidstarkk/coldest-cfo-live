@@ -302,7 +302,7 @@ test('channel footer sums unrounded amounts, orders and weighted ratios across a
 test('channel totals distinguish missing observations, report zeros, and supplementary sales',function () {
   const map = Q.series([], [{date:'2026-12-19',channel_observations:{shopify:{revenue:0,known_ads:0,net_profit:0,orders:0}}}]);
   const a = Q.pulseChannels(map, Object.keys(map));
-  assert.strictEqual(a.rows[1].revenue,null);
+  assert.deepStrictEqual(a.rows,[]); // No activity, even though a zero was reported.
   assert.strictEqual(a.total.revenue,0);
   assert.strictEqual(a.total.mer,null);
   assert.strictEqual(a.total.margin,null);
@@ -311,6 +311,61 @@ test('channel totals distinguish missing observations, report zeros, and supplem
   assert.strictEqual(b.total.orders,2);
   assert.strictEqual(b.feedDays,1);
   assert.strictEqual(Q.pulseChannels(map,[]).total.profit,null);
+});
+
+test('AppLovin daily spend replaces a provisional zero only once', function () {
+  const pc=require('../paid_channels_module.js');
+  const make=d=>({date:d,advertising_sources:{applovin:null},
+    provisional_totals:{ads:20,net_profit:60,revenue:100},
+    channel_observations:{shopify:{known_ads:20,revenue:100,net_profit:60}},
+    zero_assumptions:['applovin: unavailable spend uses a $0 assumption.'],
+    blockers:['applovin spend not verified for '+d+'.']});
+  const rows=['2026-12-19','2026-12-18','2026-12-17','2026-12-16','2026-12-15'].map(make);
+  const feed={};
+  rows.forEach(r=>{feed[r.date]={spend:12.50,complete:true,clicks:10,conversions:1,platform_revenue:18};});
+  feed[rows[1].date].complete=false;
+  rows[2].advertising_sources.applovin={spend:4,complete:true};
+  feed[rows[4].date].spend=null;
+  global.PARTIAL_REPORTS=rows;
+  global.REPORTS=[{date:rows[3].date}];
+  try {
+    pc._setDailyFile('applovin',{by_date:feed});
+    pc.applyAppDaily();
+    pc.applyAppDaily();
+    assert.strictEqual(rows[0].provisional_totals.ads,32.5);
+    assert.strictEqual(rows[0].provisional_totals.net_profit,47.5);
+    assert.strictEqual(rows[0].provisional_totals.revenue,100);
+    assert.strictEqual(rows[0].channel_observations.shopify.known_ads,32.5);
+    assert.strictEqual(rows[0].blockers.length,0);
+    assert.strictEqual(rows[0].zero_assumptions.length,0);
+    rows.slice(1).forEach(r=>assert.strictEqual(r.provisional_totals.ads,20));
+    assert.ok(pc.detailBreakdownHtml(rows[0].date,true).includes('AppLovin'));
+    assert.ok(!pc.detailBreakdownHtml(rows[1].date,true).includes('AppLovin'));
+  } finally {
+    pc._setDailyFile('applovin',null);
+    delete global.PARTIAL_REPORTS;
+    delete global.REPORTS;
+  }
+});
+
+test('Active rows follow the date window and include late attribution without double counting spend', function () {
+  const dates=['2026-12-18','2026-12-19'];
+  const map=Q.series([],dates.map((date,i)=>({date,
+    channel_observations:{whatnot:{revenue:i?0:10,known_ads:i?0:5},amazon:{revenue:0,known_ads:0}},
+    advertising_sources:{applovin:{complete:true,spend:i?8:0,clicks:i?12:0,conversions:1,revenue:20},
+      tiktok_ads:{closed_day:true,complete:false,spend:6,shop_spend:4,unallocated_spend:2},
+      reddit_ads:{complete:false,spend:2},pinterest_ads:{complete:true,spend:0}}
+  })));
+  const day=Q.pulseAds(map,dates.slice(1));
+  assert.deepStrictEqual(day.rows.map(r=>r.key),['applovin','tiktok_ads']);
+  assert.strictEqual(day.cents,1400);
+  assert.strictEqual(Q.pulseChannels(map,dates.slice(1)).rows.length,0);
+  assert.strictEqual(Q.pulseChannels(map,dates).rows.length,1);
+  const both=Q.pulseAds(map,dates);
+  assert.strictEqual(both.cents,2500);
+  assert.strictEqual(both.app.revenue,40);
+  assert.strictEqual(both.app.sales,2);
+  assert.strictEqual(both.rows.find(r=>r.key==='applovin').days,1);
 });
 
 if (failed) {

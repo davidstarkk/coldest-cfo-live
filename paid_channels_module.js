@@ -1054,13 +1054,13 @@
       });
     }
 
-    var applovin = advertisingSource(date, ['applovin', 'app_lovin']);
+    var applovin = advertisingSource(date, ['applovin', 'app_lovin']) || appDaily(date);
     if (applovin != null) {
-      upsertLine(otherLines, seenOther, {
+      d2cLines.push({
         key: 'applovin',
         label: 'AppLovin',
         spend: typeof applovin === 'object' ? num(nestedSpend(applovin)) : num(applovin),
-        kind: 'other',
+        kind: 'd2c',
         source: 'advertising_sources.applovin'
       });
     }
@@ -1079,7 +1079,7 @@
     var contract = merContract(date);
     var nd = contract ? contract.nonD2c : [];
     nd.forEach(function (n) {
-      if (!n.present) return;
+      if (!n.present || (n.key === 'applovin' && applovin != null)) return;
       var line = {
         key: n.key,
         label: n.label,
@@ -1147,6 +1147,64 @@
 
   // Fold X into PARTIAL totals from x_ads_daily.json / mer.x when the pipeline
   // row has not already published advertising_sources.x_ads.
+  function appDaily(date) {
+    var file = FEEDS.applovin && FEEDS.applovin.daily;
+    var row = file && file.by_date && file.by_date[date];
+    if (!row || row.complete !== true || (row.date && row.date !== date) ||
+        finiteNum(row.spend) == null || Number(row.spend) < 0) return null;
+    return Object.assign({}, row, {
+      revenue: row.revenue_known === false ? null : (row.platform_revenue != null ? row.platform_revenue : row.revenue),
+      roas: row.revenue_known === false ? null : row.platform_roas,
+      updated_at: row.pulled_at || row.updated_at,
+      closed_day: true
+    });
+  }
+
+  function applyAppDaily() {
+    // A dated cost may arrive after a provisional briefing. Replace only an
+    // explicit zero assumption, once. Never adjust closed or already booked days.
+    var closed = new Set((hostArray('REPORTS') || []).map(function (r) { return r.date; }));
+    (hostArray('PARTIAL_REPORTS') || []).forEach(function (r) {
+      var src = r.advertising_sources, t = r.provisional_totals;
+      var assumption = 'applovin: unavailable spend uses a $0 assumption.';
+      if (!src || !t || closed.has(r.date) || !Array.isArray(r.zero_assumptions) ||
+          r.zero_assumptions.indexOf(assumption) < 0 ||
+          (src.applovin && (src.applovin.complete || num(src.applovin.spend) !== 0))) return;
+      var a = appDaily(r.date);
+      if (!a || num(a.spend_amazon) || (a.spend_d2c != null && round2(a.spend_d2c) !== round2(a.spend))) return;
+      var cost = round2(a.spend);
+      function charge(obj, key) {
+        if (!obj) return;
+        if (obj[key] != null) obj[key] = round2(num(obj[key]) + cost);
+        if (obj.net_profit != null) obj.net_profit = round2(num(obj.net_profit) - cost);
+        if (obj.revenue != null && obj[key] > 0) obj.mer = obj.revenue / obj[key];
+        if (obj.revenue > 0 && obj.net_profit != null) obj.net_margin_pct = obj.net_profit / obj.revenue * 100;
+      }
+      src.applovin = Object.assign({}, a, {spend:cost});
+      r._appDailyCost = cost;
+      if (cost) {
+        charge(t, 'ads');
+        charge((r.channel_observations || {}).shopify, 'known_ads');
+      }
+      r.zero_assumptions = r.zero_assumptions.filter(function (s) { return s !== assumption; });
+      if (Array.isArray(r.blockers)) r.blockers = r.blockers.filter(function (s) {
+        return s !== 'applovin spend not verified for ' + r.date + '.';
+      });
+    });
+  }
+
+  function adSources(date) {
+    return MER_DOC && MER_DOC.advertising_sources && MER_DOC.advertising_sources[date] || {};
+  }
+
+  function paidRows(date, activeOnly) {
+    if (!activeOnly) return displayChannels();
+    return displayChannels().filter(function (ch) {
+      var view = displayViewFor(ch,date);
+      return view.display_state === 'spend' && view.display_amount > 0;
+    });
+  }
+
   function applyXOverlay() {
     var partials = hostArray('PARTIAL_REPORTS');
     if (!partials) return;
@@ -1856,6 +1914,13 @@
   }
 
   function dayForDisplayMeasured(ch, date) {
+    if (ch.id === 'applovin') {
+      var app = appDaily(date);
+      if (app) return nodeToDay(date, app, 'AppLovin · UTC');
+      var booked = advertisingSource(date, ['applovin']);
+      if (booked && booked.complete && finiteNum(booked.spend) != null)
+        return nodeToDay(date, booked, 'AppLovin · daily report');
+    }
     var fromRow = spendFromChannelAdSpend(ch, date);
     if (fromRow) return fromRow;
     var known = CHANNELS.filter(function (c) { return c.id === ch.id; })[0];
@@ -1963,6 +2028,11 @@
   }
 
   function displayViewFor(ch, date) {
+    if (ch.id === 'applovin') {
+      var a = appDaily(date) || advertisingSource(date, ['applovin']);
+      if (a && a.complete === true && finiteNum(a.spend) != null)
+        return {display_state:num(a.spend) > 0 ? 'spend' : 'zero', display_amount:round2(a.spend), valid:true};
+    }
     if (!Display) return { display_state: 'off', valid: true, display_amount: 0 };
     var extras = displayExtras();
     var registryMap = Display.mergeRegistry(MER_DOC, extras);
@@ -2015,9 +2085,9 @@
     return day;
   }
 
-  function spendPerChannelHtml(date) {
+  function spendPerChannelHtml(date, activeOnly) {
     var estimated = false;
-    var rows = displayChannels().map(function (ch) {
+    var rows = paidRows(date, activeOnly).map(function (ch) {
       var v = displayViewFor(ch, date);
       if (v && (v.estimated || v.display_state === 'pending_backfill')) estimated = true;
       return '<tr><td>' + esc(ch.label) + '</td><td>' + esc(spendCellTxt(ch, date)) + '</td></tr>';
@@ -2025,7 +2095,7 @@
     var foot = estimated
       ? '<p class="pc-estimated" style="margin:8px 0 0;font-size:12px;color:var(--text-muted,#8888a8)">Totals that include a carried figure are estimated.</p>'
       : '';
-    return '<table><thead><tr><th>Channel</th><th>Ad spend</th></tr></thead><tbody>' + rows + '</tbody></table>' + foot + spotifyCapFoot();
+    return '<table><thead><tr><th>Channel</th><th>Ad spend</th></tr></thead><tbody>' + rows + '</tbody></table>' + foot + (activeOnly ? '' : spotifyCapFoot());
   }
 
   /* One row per channel. The D2C share is only worth a note when it differs
@@ -2037,8 +2107,8 @@
     return ' · D2C ' + usd(d.d2c);
   }
 
-  function detailBreakdownHtml(date) {
-    var rows = displayChannels().map(function (ch) {
+  function detailBreakdownHtml(date, activeOnly) {
+    var rows = paidRows(date, activeOnly).map(function (ch) {
       if (ch.id === 'x') return xDetailHtml(date);
       if (ch.id === 'taboola') return taboolaDetailHtml(date);
       if (ch.id === 'outbrain') return outbrainDetailHtml(date);
@@ -2055,7 +2125,7 @@
         + '</tr>';
       return html;
     }).join('');
-    return xSectionHtml(date)
+    return (activeOnly && !(xDayRow(date) && xDayRow(date).spend > 0) ? '' : xSectionHtml(date))
       + '<table class="pc-table"><thead><tr><th>Channel</th><th>Spend</th><th>Clicks</th><th>Conv.</th><th>Revenue</th><th>ROAS</th><th>Source</th></tr></thead><tbody>'
       + rows
       + '</tbody></table>';
@@ -2080,10 +2150,10 @@
     var old = document.getElementById('bing-ads-daily');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     document.querySelectorAll('[data-pc-spend]').forEach(function (el) {
-      el.innerHTML = spendPerChannelHtml(el.getAttribute('data-pc-spend'));
+      el.innerHTML = spendPerChannelHtml(el.getAttribute('data-pc-spend'), true);
     });
     document.querySelectorAll('.pc-day-detail[data-date]').forEach(function (el) {
-      el.innerHTML = detailBreakdownHtml(el.getAttribute('data-date'));
+      el.innerHTML = detailBreakdownHtml(el.getAttribute('data-date'), true);
     });
   }
 
@@ -2174,6 +2244,7 @@
       applyChannel(ch, mergeDaysFor(ch));
     });
     applyXOverlay();
+    applyAppDaily();
     renderStrip();
     CHANNELS.forEach(function (ch) {
       var tab = document.getElementById('tab-' + ch.tabKey);
@@ -2234,7 +2305,7 @@
       jobs.push(fetchJson(ch.file).then(function (d) { FEEDS[ch.id].file = isPlaceholderNode(d) ? null : d; }).catch(function () { FEEDS[ch.id].file = null; }));
       jobs.push(fetchJson(ch.id + '_ads_daily.json').then(function (d) { FEEDS[ch.id].daily = d; }).catch(function () { FEEDS[ch.id].daily = null; }));
     });
-    ['taboola', 'outbrain', 'x', 'spotify'].forEach(function (id) {
+    ['taboola', 'outbrain', 'x', 'spotify', 'applovin'].forEach(function (id) {
       jobs.push(fetchJson(id + '_ads_daily.json').then(function (d) {
         if (!FEEDS[id]) FEEDS[id] = { file: null, mer: null, manual: null, daily: null };
         FEEDS[id].daily = d;
@@ -2311,6 +2382,7 @@
     spendCellTxt: spendCellTxt,
     displayViewFor: displayViewFor,
     applyXOverlay: applyXOverlay,
+    appDaily: appDaily, applyAppDaily: applyAppDaily, adSources: adSources,
     metricTxt: metricTxt,
     roasDisplay: roasDisplay,
     dayForDisplay: dayForDisplay,
