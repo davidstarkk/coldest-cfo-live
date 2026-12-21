@@ -278,6 +278,41 @@ test('30-day pies draw five channels when ColdestWorld.com sold in the window', 
   assert.strictEqual((html.match(/data-channel="coldestworld"/g) || []).length, 0);
 });
 
+
+// Executive Pulse uses the existing windows and never allocates unrelated ad costs.
+test('channel footer sums unrounded amounts, orders and weighted ratios across all three periods', function () {
+  const reports = [{date:'2026-12-01', shop_revenue:500, shop_ad_spend:40, shop_net_profit:50, shop_orders:10}];
+  const row = (date, revenue) => ({date, channel_observations:{
+    shopify:{revenue,known_ads:20,net_profit:11.45,orders:4},
+    amazon:{revenue:60,known_ads:10,net_profit:-2.30,orders:1}
+  }});
+  const map = Q.series(reports, [row('2026-12-18',90), row('2026-12-19',40)]);
+  const keys = Object.keys(map).sort().reverse();
+  for (const [days,rev,ads,profit,orders] of [[1,100,30,9.15,5],[7,250,60,18.30,10],[30,750,100,68.30,20]]) {
+    const {total} = Q.pulseChannels(map, keys.filter(d => Date.parse(keys[0])-Date.parse(d)<days*86400000));
+    assert.strictEqual(total.revenue,rev);
+    assert.strictEqual(total.ads,ads);
+    assert.strictEqual(total.orders,orders);
+    assert.ok(Math.abs(total.profit-profit)<0.00001);
+    assert.ok(Math.abs(total.margin-100*profit/rev)<0.00001);
+    assert.strictEqual(total.mer,rev/ads);
+    assert.strictEqual(total.share,100);
+  }
+});
+test('channel totals distinguish missing observations, report zeros, and supplementary sales',function () {
+  const map = Q.series([], [{date:'2026-12-19',channel_observations:{shopify:{revenue:0,known_ads:0,net_profit:0,orders:0}}}]);
+  const a = Q.pulseChannels(map, Object.keys(map));
+  assert.strictEqual(a.rows[1].revenue,null);
+  assert.strictEqual(a.total.revenue,0);
+  assert.strictEqual(a.total.mer,null);
+  assert.strictEqual(a.total.margin,null);
+  const b = Q.pulseChannels(map, Object.keys(map),()=>({revenue:50,cost_pct:20,orders:2}));
+  assert.strictEqual(b.total.profit,40);
+  assert.strictEqual(b.total.orders,2);
+  assert.strictEqual(b.feedDays,1);
+  assert.strictEqual(Q.pulseChannels(map,[]).total.profit,null);
+});
+
 if (failed) {
   console.error('\n' + failed + ' report quality test(s) failed');
   process.exit(1);
