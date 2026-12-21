@@ -1028,14 +1028,6 @@
       const label = short(p.date)+' · '+(v == null ? 'Unavailable' : fmt0(v));
       return `<i title="${label}" aria-label="${label}" role="img" style="top:${y(Math.max(v,0))}%;height:${Math.abs(y(v)-y(0))}%;background:${color}"></i>`;
     }).join('');
-    function average(w) {
-      const a = w.avg || {}, delta = a.net_profit - target;
-      const coverage = w.days === w.window ? '' : ` · ${w.days}/${w.window} days`;
-      return `<tr><td><b>${w.window} days</b> <span class="ep-sub ep-desktop">${short(w.start)} – ${short(w.end)}</span>${coverage}</td>
-        <td>${fmt0(a.revenue)}<small class="ep-stack">${fmt0(a.ads)} ads</small></td>
-        <td class="ep-desktop">${fmt0(a.ads)}</td><td><b>${fmt0(a.net_profit)}</b></td><td>${pct(w.margin_pct)}</td><td>${ratio(w.mer)}</td>
-        <td class="ep-wide ${delta < 0 ? 'ep-warn' : 'ep-pos'}">${w.days === w.window && target > 0 ? (delta > 0 ? '+' : '')+fmt0(delta) : MISSING}</td></tr>`;
-    }
     function channel(r) {
       const k = r.key, color = PIE.colors[k];
       const label = k ? `<span class="ep-dot" style="background:${color}"></span>${k === 'coldestworld' ? 'ColdestWorld' : LABELS[k]}` : 'Channel total';
@@ -1066,10 +1058,6 @@
         <div class="ep-week"><div class="ep-line"><b>Daily profit</b><span class="ep-sub">${target > 0 ? '– – '+fmt0(target)+' goal' : '7 days'}</span></div>
           <div class="ep-plot">${bars}${target > 0 ? `<span class="ep-line-at" style="top:${y(target)}%"></span>` : ''}</div>
           <div class="ep-line ep-sub">${short(week.start)}<span>${short(date)}</span></div></div></div>
-      <div class="ep-panel"><div class="ep-line"><span class="ep-title">Daily averages</span><span class="ep-sub">Through ${short(date)}</span></div>
-        <div class="ep-scroll"><table aria-label="Daily averages"><thead><tr><th>Period</th><th>Revenue</th><th class="ep-desktop">Ad spend</th>
-        <th>Net profit</th><th>Margin</th><th>MER</th><th class="ep-wide">Profit vs. goal</th></tr></thead>
-        <tbody>${average(week)}${average(month)}</tbody></table></div></div>
       <div class="ep-panel"><div class="ep-line"><span class="ep-title">Channel breakdown</span>
         <div class="ep-tabs" role="group" aria-label="Channel totals period">${[1,7,30].map(n=>`<button type="button" data-ep="${n}" aria-pressed="${n===period}">${n===1 ? daily : n+' days'}</button>`).join('')}</div></div>
         <div class="ep-scroll"><table class="ep-channels" aria-label="Channel totals"><thead><tr><th>Channel</th><th>Revenue</th><th class="ep-wide">Share</th>
