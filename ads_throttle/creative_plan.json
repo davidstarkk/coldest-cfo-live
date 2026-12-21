@@ -1,7 +1,7 @@
 {
  "schema": "creative_plan.v1",
  "as_of": "2026-12-19",
- "computed_at": "2026-12-20T20:05:21+00:00",
+ "computed_at": "2026-12-21T13:32:41+00:00",
  "source": "growth/meta_history_daily.json, growth/meta_ads_first_seen.json, growth/meta_ad_winners_weekly.json (cfo_backend/meta_history_sync.py)",
  "basis": "A winner is an ad with $350+ of Meta spend in a Monday-Sunday week ($50/day). Winners needed = a x spend^b fit on the last 52 weeks; ads to launch = weekly renewal (new winners / winners, last 26 weeks) x winners needed / hit rate (share of ads launched that became a winner within 8 weeks, last 26 launch weeks). Counts are Meta ad ids; a creative copied into a second ad set counts twice (Adnova: 167 creatives for 171 ad ids launched 9/15-9/30, 755 for 774 in the week of 11/09).",
  "fit_weeks": 52,
@@ -206,16 +206,16 @@
    "note": "Higher-spend weeks have run a lower Meta ROAS on average, but spend explains only 15% of the week-to-week ROAS. It is history, not proof that spend causes it: those weeks also differ in season, offers and creative, and a budget raised after a good week makes the next week look worse even when spend changed nothing. A spend step test answers it."
   },
   "this_week": {
-   "week": "2026-12-14",
-   "week_ends": "2026-12-20",
+   "week": "2026-12-21",
+   "week_ends": "2026-12-27",
    "target": 139,
-   "days_counted": 6,
-   "through": "2026-12-19",
-   "launched": 61,
-   "expected_by_now": 119,
-   "left": 78,
-   "studios_launched": 5,
-   "read": "short"
+   "days_counted": 0,
+   "through": null,
+   "launched": null,
+   "expected_by_now": null,
+   "left": 139,
+   "studios_launched": null,
+   "read": "not_started"
   },
   "goals": [
    {
@@ -385,9 +385,9 @@
   ],
   "studios": {
    "status": "ok",
-   "launched_4w": 0,
-   "launched_4w_all": 1082,
-   "share_of_launches_4w_pct": 0.0,
+   "launched_4w": 5,
+   "launched_4w_all": 705,
+   "share_of_launches_4w_pct": 0.7,
    "tracked_since": "2026-06-16",
    "winners_now": 4,
    "share_of_winners_now_pct": 7.1,
