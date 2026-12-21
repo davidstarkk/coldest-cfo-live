@@ -35,7 +35,10 @@
     if (document.getElementById('nav-cleanup-style')) return;
     var s = document.createElement('style');
     s.id = 'nav-cleanup-style';
-    s.textContent = css(HIDDEN);
+    // Keep the mark with the site header when the daily sync replaces index.html.
+    s.textContent = css(HIDDEN) +
+      '\n.container > h1:first-child::before{content:"";display:inline-block;width:30px;height:30px;' +
+      'margin-right:8px;vertical-align:middle;background:url("./coldest-swirl-white.png") no-repeat center/contain}';
     document.head.appendChild(s);
   }
 
