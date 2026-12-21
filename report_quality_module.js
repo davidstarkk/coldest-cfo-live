@@ -366,6 +366,79 @@
     '@media (max-width:600px){#rq-glance .rq-hide-sm{display:none}#rq-glance td,#rq-glance th{padding:7px 6px}}'
   ].join('\n');
 
+  // Keep the original report sections intact for drill-down and as a no-data fallback.
+  CSS += `
+    #executive-pulse { display:none; --muted-ep:#aab7d0; --gain-ep:#50e1a4; --warn-ep:#ffc074;
+      font:13px/1.45 var(--font-body); font-variant-numeric:tabular-nums; margin:0 auto 14px; max-width:1400px }
+    body.reports-active #executive-pulse { display:block }
+    body.ep-ready:not(.ep-expanded) :is(#yday-bar,#rq-asof,#rolling-mer-slot,#avg30-bar,#channel-pies-30d) { display:none!important }
+    #executive-pulse .ep-panel { background:#15192b; border:1px solid #2c344c; border-radius:12px; padding:14px; margin:10px 0 }
+    #executive-pulse .ep-line { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+    #executive-pulse .ep-sub { font-size:12px; color:var(--muted-ep) }
+    #executive-pulse .ep-tag { color:var(--warn-ep); background:#352c28; border-radius:5px; padding:3px 7px }
+    #executive-pulse .ep-title { font-weight:700; font-size:15px }
+    #executive-pulse .ep-hero { display:grid; grid-template-columns:1.1fr 2fr 1.2fr; gap:20px; align-items:center;
+      background:linear-gradient(110deg,#132636,#15192b 66%); border-color:#295370 }
+    #executive-pulse .ep-label { color:#53e0eb; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase }
+    #executive-pulse .ep-main { font-size:clamp(26px,3vw,38px); line-height:1.2; letter-spacing:-.04em; font-weight:700; margin:5px 0 }
+    #executive-pulse .ep-pos { color:var(--gain-ep) }
+    #executive-pulse .ep-neg { color:#ff8793 }
+    #executive-pulse .ep-warn { color:var(--warn-ep) }
+    #executive-pulse .ep-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+    #executive-pulse .ep-stats b { display:block; font-size:clamp(15px,1.9vw,21px); letter-spacing:-.03em }
+    #executive-pulse .ep-track { height:6px; background:#30394e; border-radius:4px; display:block; overflow:hidden; margin:6px 0 }
+    #executive-pulse .ep-track i { display:block; height:100%; border-radius:4px }
+    #executive-pulse .ep-week { padding-left:16px; border-left:1px solid #30394e }
+    #executive-pulse .ep-plot { display:flex; gap:5px; position:relative; height:76px; margin:6px 0 }
+    #executive-pulse .ep-plot i { flex:1; position:relative; background:#408f9d; border-radius:3px }
+    #executive-pulse .ep-plot .ep-line-at { position:absolute; left:0; right:0; border-top:1px dashed #bdc8de; z-index:1 }
+    #executive-pulse table { display:table; width:100%; border-collapse:collapse; font:inherit; margin:5px 0 0; white-space:nowrap }
+    #executive-pulse :is(th,td) { padding:7px 5px; text-align:right; font-family:inherit; font-size:13px; text-transform:none;
+      letter-spacing:0; border:0; border-bottom:1px solid #2c344c; background:none; vertical-align:middle }
+    #executive-pulse th { color:var(--muted-ep); font-weight:500; font-size:12px }
+    #executive-pulse :is(th,td):first-child { text-align:left; padding-left:0 }
+    #executive-pulse :is(th,td):last-child { padding-right:0 }
+    #executive-pulse tr:last-child td { border-bottom:0 }
+    #executive-pulse .ep-dot { display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:2px }
+    #executive-pulse .ep-share { display:flex; gap:6px; align-items:center; justify-content:flex-end }
+    #executive-pulse .ep-share .ep-track { width:65px; height:5px }
+    #executive-pulse .ep-share span { min-width:44px }
+    #executive-pulse .ep-tabs { display:flex; gap:2px; background:#222941; border-radius:8px; padding:3px }
+    #executive-pulse button { font:600 12px var(--font-body); cursor:pointer; color:var(--muted-ep); border:0; background:none; border-radius:6px; padding:6px 10px }
+    #executive-pulse button:is(:hover,[aria-pressed=true]) { background:#12162a; color:#fff }
+    #executive-pulse .ep-note { border-top:1px solid #2c344c; padding-top:7px; margin-top:3px }
+    #executive-pulse a,#executive-pulse button.ep-more { color:#53e0eb }
+    #executive-pulse .ep-stack,#executive-pulse .ep-mer { display:none }
+    #executive-pulse tfoot td { border-top:2px solid #455572; color:#e7faff; font-weight:700; background:#19243a }
+    @media(max-width:860px){
+      #executive-pulse .ep-hero { grid-template-columns:1fr 1.9fr }
+      #executive-pulse .ep-week,#executive-pulse .ep-wide { display:none }
+    }
+    @media(max-width:680px){
+      #executive-pulse .ep-hero { grid-template-columns:1fr; gap:12px }
+      #executive-pulse .ep-panel { padding:10px }
+      #executive-pulse .ep-stats { gap:8px }
+      #executive-pulse :is(th,td) { padding:6px 3px; font-size:12px }
+      #executive-pulse .ep-desktop { display:none }
+      #executive-pulse .ep-stack { display:block; font-size:10.5px; color:var(--muted-ep) }
+      #executive-pulse button { min-height:38px }
+      #executive-pulse .ep-sub { font-size:11px }
+    }
+    @media(max-width:430px){
+      #executive-pulse :is(td,th) { padding:6px 2px; font-size:11px }
+      #executive-pulse .ep-compact { display:none }
+      #executive-pulse .ep-mer { display:block; font-size:10px; color:var(--muted-ep) }
+      #executive-pulse .ep-channels :is(td,th):last-child { display:none }
+      #executive-pulse .ep-dot { width:6px; height:6px; margin-right:3px }
+      #executive-pulse .ep-stats { grid-template-columns:auto auto auto }
+      #executive-pulse .ep-stats b { font-size:14px }
+    }
+    @media(max-width:360px){
+      #executive-pulse .ep-scroll { overflow-x:auto }
+      #executive-pulse .ep-stats { grid-template-columns:1fr 1fr }
+    }
+  `;
+
   var unfolded = false;
 
   function el(tag, cls, text) {
@@ -876,6 +949,188 @@
 
   var WRAPPED = ['renderReports', 'renderYesterday', 'render30DayAverages', 'renderChannelPies'];
 
+  function pulseChannels(map, dates, cwDay) {
+    const rows = CHANNELS.map(k => ({ key:k, revenue:null, ads:null, profit:null, orders:null }));
+    const total = {revenue:null, ads:null, profit:null, orders:null};
+    let feedDays = 0;
+    function add(target, key, amount) {
+      const v = num(amount);
+      if (v != null) target[key] = (target[key] || 0) + v;
+    }
+    dates.forEach(date => {
+      const e = map[date], byChannel = dayTotals(e).channels;
+      rows.forEach(row => {
+        const k = row.key;
+        let c = byChannel[k];
+        const fields = CLOSED_CH[k];
+        let orders = e.closed ? e.row[fields.revenue.replace('_revenue','_orders')]
+          : ((e.row.channel_observations || {})[k] || {}).orders;
+        if (k === 'coldestworld' && c.revenue == null && cwDay) {
+          const f = cwDay(date);
+          if (f && num(f.revenue) != null && num(f.cost_pct) != null) {
+            c = {revenue:f.revenue, ads:0, profit:f.revenue * (100 - f.cost_pct) / 100};
+            orders = f.orders;
+            feedDays++;
+          }
+        }
+        if (c.revenue != null) add(row, 'orders', orders);
+        ['revenue','ads','profit'].forEach(field => add(row,field,c[field]));
+      });
+    });
+    rows.forEach(row => Object.keys(total).forEach(field => add(total, field, row[field])));
+    // Sum the underlying amounts first. Ratios always use the combined dollars.
+    [total].concat(rows).forEach(row => {
+      row.mer = row.ads > 0 && row.revenue != null ? row.revenue / row.ads : null;
+      row.margin = row.revenue > 0 && row.profit != null ? 100 * row.profit / row.revenue : null;
+      row.share = total.revenue > 0 && row.revenue != null ? 100 * row.revenue / total.revenue : null;
+    });
+    return { rows, total, feedDays };
+  }
+
+  function pulseSummary(map, period, target, yesterday, cwDay) {
+    const dates = sortedDates(map), date = dates[0];
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+    const e = map[date], q = assess(date,map), t = dayTotals(e).totals;
+    if (t.revenue == null) return '';
+    const week = rolling(map,7,date), month = rolling(map,30,date);
+    const selected = period === 7 ? week : period === 30 ? month : null;
+    const scope = selected ? selected.used : [date];
+    const ch = pulseChannels(map,scope,cwDay);
+    const daily = date === yesterday ? 'Yesterday' : 'Latest day';
+    const safe = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const ratio = v => v == null ? MISSING : v.toFixed(2)+'×';
+    const pct = v => v == null ? MISSING : v.toFixed(1)+'%';
+    const count = v => v == null ? MISSING : v.toLocaleString('en-US');
+    const tone = v => v > 0 ? 'ep-pos' : v < 0 ? 'ep-neg' : '';
+    const track = (width,color) => `<span class="ep-track"><i style="width:${Math.min(100,Math.max(0,width))}%;background:${color}"></i></span>`;
+    const short = d => noon(d).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+    const hasGoal = target > 0 && t.net_profit != null && !q.incomplete;
+    const gap = t.net_profit - target;
+    const goal = hasGoal ? `<div class="ep-sub">Profit ${gap === 0 ? 'at goal' : fmt0(Math.abs(gap))+(gap > 0 ? ' above' : ' below')+' goal'}</div>
+      ${track(t.net_profit/target*100,'var(--gain-ep)')}
+      <div class="ep-line ep-sub"><b>${Math.round(t.net_profit/target*100)}% of profit goal</b>${fmt0(target)}</div>` : '';
+    const costs = t.ads != null && t.net_profit != null ? t.revenue-t.ads-t.net_profit : null;
+    const stats = [
+      ['Net profit',fmt0(t.net_profit)], ['Net margin',pct(t.revenue > 0 && t.net_profit != null ? 100*t.net_profit/t.revenue : null)],
+      ['Blended MER',ratio(t.ads > 0 ? t.revenue/t.ads : null)], ['Ad spend',fmt0(t.ads)],
+      ['Costs + OPEX',fmt0(costs)], ['Orders',count(t.orders)]
+    ];
+    const points = Array.from({length:7},(_,i) => {
+      const d = shiftDate(date,i-6);
+      return {date:d, profit:week.used.includes(d) ? dayTotals(map[d]).totals.net_profit : null};
+    });
+    const high = Math.max(1,target || 0,...points.map(p=>p.profit || 0))*1.08;
+    const low = Math.min(0,...points.map(p=>p.profit || 0));
+    const y = v => 100*(high-v)/(high-low);
+    const bars = points.map(p => {
+      const v = p.profit;
+      const color = v == null ? 'transparent' : v < 0 ? '#ff8793' : p.date === date ? 'var(--warn-ep)' : '#408f9d';
+      const label = short(p.date)+' · '+(v == null ? 'Unavailable' : fmt0(v));
+      return `<i title="${label}" aria-label="${label}" role="img" style="top:${y(Math.max(v,0))}%;height:${Math.abs(y(v)-y(0))}%;background:${color}"></i>`;
+    }).join('');
+    function average(w) {
+      const a = w.avg || {}, delta = a.net_profit - target;
+      const coverage = w.days === w.window ? '' : ` · ${w.days}/${w.window} days`;
+      return `<tr><td><b>${w.window} days</b> <span class="ep-sub ep-desktop">${short(w.start)} – ${short(w.end)}</span>${coverage}</td>
+        <td>${fmt0(a.revenue)}<small class="ep-stack">${fmt0(a.ads)} ads</small></td>
+        <td class="ep-desktop">${fmt0(a.ads)}</td><td><b>${fmt0(a.net_profit)}</b></td><td>${pct(w.margin_pct)}</td><td>${ratio(w.mer)}</td>
+        <td class="ep-wide ${delta < 0 ? 'ep-warn' : 'ep-pos'}">${w.days === w.window && target > 0 ? (delta > 0 ? '+' : '')+fmt0(delta) : MISSING}</td></tr>`;
+    }
+    function channel(r) {
+      const k = r.key, color = PIE.colors[k];
+      const label = k ? `<span class="ep-dot" style="background:${color}"></span>${k === 'coldestworld' ? 'ColdestWorld' : LABELS[k]}` : 'Channel total';
+      return `<tr><td>${label}<small class="ep-stack">${count(r.orders)} orders</small></td>
+        <td>${fmt0(r.revenue)}<small class="ep-stack">${fmt0(r.ads)} ads</small></td>
+        <td class="ep-wide"><div class="ep-share">${k ? track(r.share || 0,color) : ''}<span>${pct(r.share)}</span></div></td>
+        <td class="ep-desktop">${count(r.orders)}</td><td class="ep-desktop">${fmt0(r.ads)}</td>
+        <td title="${money(r.profit)}"><b class="${tone(r.profit)}">${fmt0(r.profit)}</b></td>
+        <td class="${r.profit < 0 ? 'ep-neg' : ''}">${pct(r.margin)}<small class="ep-mer">${ratio(r.mer)} MER</small></td><td>${ratio(r.mer)}</td></tr>`;
+    }
+    const notes = [], company = selected ? selected.sum : t;
+    if (selected && selected.days < period) notes.push(`${selected.days} of ${period} days included.`);
+    if (ch.feedDays) notes.push(`ColdestWorld includes ${ch.feedDays} extra sales feed day(s) before OPEX, outside the company totals.`);
+    if (ch.total.ads != null && company.ads != null && company.ads - ch.total.ads >= .005)
+      notes.push(`${money(company.ads-ch.total.ads)} in ad spend is outside the channels.`);
+    if (ch.total.profit != null && company.net_profit != null && Math.abs(company.net_profit-ch.total.profit) >= .005)
+      notes.push(`Company net profit is ${money(company.net_profit)} after adjustments.`);
+    notes.push('Totals use unrounded amounts. A dash means unavailable or not applicable.');
+    const closed = dates.find(d=>map[d].closed);
+    const checksText = checks(q).map(safe).join(' ');
+    return `<div class="ep-line"><span class="ep-title">${longDate(date)}</span>
+      <span class="ep-sub"><span class="ep-tag">${q.incomplete ? 'Incomplete' : e.closed ? 'Closed report' : 'Provisional'}</span>
+      &nbsp; ${q.sourcesIn}/${q.sourcesExpected} revenue sources</span></div>
+      ${checksText ? `<div class="ep-warn">${checksText}</div>` : ''}
+      <div class="ep-panel ep-hero"><div><div class="ep-label">${daily} · Revenue</div>
+        <div class="ep-main ${q.incomplete ? '' : tone(t.revenue)}" title="${money(t.revenue)}">${fmt0(t.revenue)}</div>${goal}</div>
+        <div class="ep-stats">${stats.map(s=>`<div><span class="ep-sub">${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
+        <div class="ep-week"><div class="ep-line"><b>Daily profit</b><span class="ep-sub">${target > 0 ? '– – '+fmt0(target)+' goal' : '7 days'}</span></div>
+          <div class="ep-plot">${bars}${target > 0 ? `<span class="ep-line-at" style="top:${y(target)}%"></span>` : ''}</div>
+          <div class="ep-line ep-sub">${short(week.start)}<span>${short(date)}</span></div></div></div>
+      <div class="ep-panel"><div class="ep-line"><span class="ep-title">Daily averages</span><span class="ep-sub">Through ${short(date)}</span></div>
+        <div class="ep-scroll"><table aria-label="Daily averages"><thead><tr><th>Period</th><th>Revenue</th><th class="ep-desktop">Ad spend</th>
+        <th>Net profit</th><th>Margin</th><th>MER</th><th class="ep-wide">Profit vs. goal</th></tr></thead>
+        <tbody>${average(week)}${average(month)}</tbody></table></div></div>
+      <div class="ep-panel"><div class="ep-line"><span class="ep-title">Channel breakdown</span>
+        <div class="ep-tabs" role="group" aria-label="Channel totals period">${[1,7,30].map(n=>`<button type="button" data-ep="${n}" aria-pressed="${n===period}">${n===1 ? daily : n+' days'}</button>`).join('')}</div></div>
+        <div class="ep-scroll"><table class="ep-channels" aria-label="Channel totals"><thead><tr><th>Channel</th><th>Revenue</th><th class="ep-wide">Share</th>
+          <th class="ep-desktop">Orders</th><th class="ep-desktop">Ad spend</th><th>Profit</th><th>Margin</th><th>MER</th></tr></thead>
+          <tbody>${ch.rows.map(channel).join('')}</tbody><tfoot>${channel(ch.total)}</tfoot></table></div>
+        <div class="ep-note ep-sub" aria-live="polite">${selected ? short(selected.start)+' – '+short(date)+' · ' : ''}${notes.join(' ')}</div></div>
+      <div class="ep-line ep-sub"><span><a href="#${date}">Data notes</a>${closed ? ' · Closed through '+short(closed) : ''} · ${month.partialDays} daily estimates in 30 days. Missing costs may overstate profit.</span>
+      <button type="button" class="ep-more" aria-expanded="false">Show original charts</button></div>`;
+  }
+
+  function renderPulse(map) {
+    const anchor = document.getElementById('rq-asof');
+    if (!anchor || !anchor.parentNode) return;
+    let panel = document.getElementById('executive-pulse');
+    const selected = panel && panel.querySelector('[data-ep][aria-pressed=true]');
+    const period = selected ? Number(selected.dataset.ep) : 1;
+    const target = num(typeof CM_TARGET !== 'undefined' ? CM_TARGET : root.CM_TARGET);
+    const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const today = ['year','month','day'].map(key=>parts.find(p=>p.type===key).value).join('-');
+    const pc = root.PaidChannels;
+    const cw = pc && typeof pc.coldestworldDay === 'function' ? pc.coldestworldDay : null;
+    function update(n) {
+      const html = pulseSummary(map,n,target,shiftDate(today,-1),cw);
+      if (!html) {
+        if (panel) panel.remove();
+        document.body.classList.remove('ep-ready','ep-expanded');
+        return;
+      }
+      if (!panel) {
+        panel = el('section');
+        panel.id = 'executive-pulse';
+        panel.setAttribute('aria-label','Executive Pulse');
+        anchor.parentNode.insertBefore(panel,anchor);
+      }
+      const focused = panel.contains(document.activeElement);
+      if (panel._summary !== html) {
+        panel.innerHTML = html;
+        panel._summary = html;
+        if (focused) panel.querySelector('[data-ep][aria-pressed=true]').focus({preventScroll:true});
+      }
+      document.body.classList.add('ep-ready');
+      function more() {
+        const open = document.body.classList.contains('ep-expanded');
+        const button = panel.querySelector('.ep-more');
+        button.setAttribute('aria-expanded',String(open));
+        button.textContent = open ? 'Hide original charts' : 'Show original charts';
+      }
+      more();
+      panel.onclick = function(event) {
+        const b = event.target.closest('button');
+        if (!b) return;
+        if (b.dataset.ep) update(Number(b.dataset.ep));
+        else if (b.classList.contains('ep-more')) {
+          document.body.classList.toggle('ep-expanded');
+          more();
+        }
+      };
+    }
+    update(period);
+  }
+
   function apply() {
     if (typeof document === 'undefined') return;
     WRAPPED.forEach(wrap); // renderChannelPies is defined after this module loads
@@ -898,6 +1153,12 @@
     fixText(document.getElementById('yday-bar'));
     fixText(document.getElementById('reports-summary'));
     fixText(tab);
+    try { renderPulse(map); } catch (err) {
+      document.body.classList.remove('ep-ready');
+      const panel = document.getElementById('executive-pulse');
+      if (panel) panel.remove();
+      if (root.console) root.console.error('[executive-pulse]',err);
+    }
   }
 
   var pending = null;
@@ -963,7 +1224,7 @@
     CHANNELS: CHANNELS, money: money, stampET: stampET, dayLabel: dayLabel, series: series,
     baselines: baselines, assess: assess, checks: checks, chip: chip, apply: apply,
     longDate: longDate, merHeader: merHeader, rolling: rolling, rollingDist: rollingDist, windowLabel: windowLabel, windowNote: windowNote, WINDOW_DAYS: WINDOW_DAYS,
-    piesHtml: piesHtml
+    pulseChannels: pulseChannels, pulseSummary: pulseSummary, piesHtml: piesHtml
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
