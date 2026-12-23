@@ -1,7 +1,7 @@
 {
  "schema": "creative_plan.v1",
- "as_of": "2026-12-21",
- "computed_at": "2026-12-23T13:56:23+00:00",
+ "as_of": "2026-12-22",
+ "computed_at": "2026-12-23T14:36:32+00:00",
  "source": "growth/meta_history_daily.json, growth/meta_ads_first_seen.json, growth/meta_ad_winners_weekly.json (cfo_backend/meta_history_sync.py)",
  "basis": "A winner is an ad with $350+ of Meta spend in a Monday-Sunday week ($50/day). Winners needed = a x spend^b fit on the last 52 weeks; ads to launch = weekly renewal (new winners / winners, last 26 weeks) x winners needed / hit rate (share of ads launched that became a winner within 8 weeks, last 26 launch weeks). Counts are Meta ad ids; a creative copied into a second ad set counts twice (Adnova: 167 creatives for 171 ad ids launched 9/15-9/30, 755 for 774 in the week of 11/09).",
  "fit_weeks": 52,
@@ -10,15 +10,15 @@
  "status": "ok",
  "as_of_week": "2026-12-14",
  "week_ended": "2026-12-20",
- "spend_per_day_now": 16293,
+ "spend_per_day_now": 15735,
  "now": {
-  "spend_per_day": 16293,
-  "winners_live": 66,
-  "winners_live_per_1k_day": 4.0,
-  "new_winners_week": 23.1,
-  "ads_to_launch_week": 143,
-  "ads_to_launch_week_per_1k_day": 8.8,
-  "meta_roas_model": 1.95
+  "spend_per_day": 15735,
+  "winners_live": 64,
+  "winners_live_per_1k_day": 4.1,
+  "new_winners_week": 22.6,
+  "ads_to_launch_week": 140,
+  "ads_to_launch_week_per_1k_day": 8.9,
+  "meta_roas_model": 1.97
  },
  "last_week": {
   "week": "2026-12-14",
@@ -93,13 +93,13 @@
    "roas_band": "hold"
   },
   {
-   "spend_per_day": 16300,
-   "winners_live": 66,
-   "winners_live_per_1k_day": 4.0,
-   "new_winners_week": 23.1,
-   "ads_to_launch_week": 143,
-   "ads_to_launch_week_per_1k_day": 8.8,
-   "meta_roas_model": 1.95,
+   "spend_per_day": 15700,
+   "winners_live": 64,
+   "winners_live_per_1k_day": 4.1,
+   "new_winners_week": 22.5,
+   "ads_to_launch_week": 140,
+   "ads_to_launch_week_per_1k_day": 8.9,
+   "meta_roas_model": 1.97,
    "current": true,
    "extrapolated": false,
    "roas_band": "cut"
@@ -158,7 +158,7 @@
   "new_winners": {
    "week": "2026-12-14",
    "got": 31,
-   "needed_week": 23.1,
+   "needed_week": 22.6,
    "duplicates": 0,
    "new_creatives": 31,
    "last_4_weeks_avg": 38.5,
@@ -166,9 +166,9 @@
    "how": "A new winner is an ad that reached $350+ in a week for the first time. Duplicates are ads whose Meta name says Copy (a duplicated existing creative); renamed duplicates count as new."
   },
   "meta_roas": {
-   "now": 2.4,
+   "now": 2.34,
    "days": 7,
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "hold_line": 2.0,
    "raise_line": 2.8,
    "band": "hold",
@@ -208,12 +208,12 @@
   "this_week": {
    "week": "2026-12-21",
    "week_ends": "2026-12-27",
-   "target": 143,
+   "target": 140,
    "days_counted": 1,
    "through": "2026-12-21",
    "launched": 14,
    "expected_by_now": 20,
-   "left": 129,
+   "left": 126,
    "studios_launched": 0,
    "read": "short"
   },
@@ -237,21 +237,21 @@
     "meta_roas_seen_band": "hold"
    },
    {
-    "spend_per_day": 16300,
+    "spend_per_day": 15700,
     "current": true,
     "extrapolated": false,
-    "winners_needed": 66,
-    "winners_gap": 18,
+    "winners_needed": 64,
+    "winners_gap": 16,
     "reached": false,
-    "ads_to_build": 112,
+    "ads_to_build": 100,
     "build_weeks": 4,
-    "ads_per_week_while_building": 171,
-    "ads_per_week_to_hold": 143,
-    "meta_roas_model": 1.95,
+    "ads_per_week_while_building": 165,
+    "ads_per_week_to_hold": 140,
+    "meta_roas_model": 1.97,
     "roas_band": "cut",
-    "new_winners_week": 23.1,
+    "new_winners_week": 22.5,
     "meta_roas_seen": 1.98,
-    "meta_roas_seen_weeks": 42,
+    "meta_roas_seen_weeks": 38,
     "meta_roas_seen_band": "cut"
    },
    {
