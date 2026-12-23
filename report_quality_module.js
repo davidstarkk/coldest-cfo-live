@@ -403,7 +403,24 @@
     #executive-pulse .ep-share { display:flex; gap:6px; align-items:center; justify-content:flex-end }
     #executive-pulse .ep-share .ep-track { width:65px; height:5px }
     #executive-pulse .ep-share span { min-width:44px }
-    #executive-pulse .ep-tabs { display:flex; gap:2px; background:#222941; border-radius:8px; padding:3px }
+    #executive-pulse .ep-period { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px 12px; padding:2px 0 }
+    #executive-pulse .ep-range { text-align:right }
+    #executive-pulse .ep-range .ep-warn { display:block }
+    #executive-pulse .ep-tabs { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; background:#222941; border-radius:8px; padding:3px }
+    #executive-pulse .ep-tabs button { white-space:nowrap }
+    #executive-pulse .ep-tabs button[aria-pressed=true] { background:#123746; color:#74f2ff; box-shadow:inset 0 0 0 1px #358698 }
+    #executive-pulse .ep-tabs button:focus-visible { outline:2px solid #74f2ff; outline-offset:1px }
+    @media(max-width:980px){
+      #executive-pulse .ep-period { grid-template-columns:1fr; justify-items:center }
+      #executive-pulse .ep-period .ep-label { display:none }
+      #executive-pulse .ep-range { text-align:center }
+      #executive-pulse .ep-range .ep-warn { display:inline }
+      #executive-pulse .ep-range .ep-warn::before { content:" · " }
+    }
+    @media(max-width:600px){
+      #executive-pulse .ep-tabs { width:100%; box-sizing:border-box; grid-template-columns:repeat(3,minmax(0,1fr)) }
+      #executive-pulse .ep-tabs button { padding:6px 2px }
+    }
     #executive-pulse button { font:600 12px var(--font-body); cursor:pointer; color:var(--muted-ep); border:0; background:none; border-radius:6px; padding:6px 10px }
     #executive-pulse button:is(:hover,[aria-pressed=true]) { background:#12162a; color:#fff }
     #executive-pulse .ep-note { border-top:1px solid #2c344c; padding-top:7px; margin-top:3px }
@@ -433,6 +450,15 @@
       #executive-pulse .ep-dot { width:6px; height:6px; margin-right:3px }
       #executive-pulse .ep-stats { grid-template-columns:auto auto auto }
       #executive-pulse .ep-stats b { font-size:14px }
+      #executive-pulse .ep-range .ep-warn { display:block }
+      #executive-pulse .ep-range .ep-warn::before { content:none }
+    }
+    @media(max-width:346px){
+      #executive-pulse .ep-panel { padding-inline:6px }
+      #executive-pulse .ep-channels .ep-mer { white-space:normal; max-width:6ch; margin-left:auto }
+      #executive-pulse .ep-channels :is(th,td) { letter-spacing:-.025em }
+      #executive-pulse .ep-channels .ep-stack { white-space:normal; max-width:8ch }
+      #executive-pulse .ep-channels td:nth-child(2) .ep-stack { margin-left:auto }
     }
     @media(max-width:360px){
       #executive-pulse .ep-scroll { overflow-x:auto }
@@ -1057,13 +1083,17 @@
     return {rows,all,cents,booked,app,covered};
   }
 
-  function pulseSummary(map, period, target, yesterday, cwDay, adPeriod) {
+  const PULSE_PERIODS = [1,7,30,60,90,365];
+
+  function pulseSummary(map, period, target, yesterday, cwDay) {
+    if (!PULSE_PERIODS.includes(period)) period = 1;
     const dates = sortedDates(map), date = dates[0];
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
     const e = map[date], q = assess(date,map), t = dayTotals(e).totals;
     if (t.revenue == null) return '';
     const week = rolling(map,7,date), month = rolling(map,30,date);
-    const selected = period === 7 ? week : period === 30 ? month : null;
+    // Both breakdowns use the exact same eligible calendar dates.
+    const selected = period === 1 ? null : period === 7 ? week : period === 30 ? month : rolling(map,period,date);
     const scope = selected ? selected.used : [date];
     const ch = pulseChannels(map,scope,cwDay);
     const daily = date === yesterday ? 'Yesterday' : 'Latest day';
@@ -1074,6 +1104,11 @@
     const tone = v => v > 0 ? 'ep-pos' : v < 0 ? 'ep-neg' : '';
     const track = (width,color) => `<span class="ep-track"><i style="width:${Math.min(100,Math.max(0,width))}%;background:${color}"></i></span>`;
     const short = d => noon(d).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+    const dated = d => short(d)+', '+d.slice(0,4);
+    const range = !selected ? dated(date) :
+      (selected.start.slice(0,4) === date.slice(0,4) ? short(selected.start) : dated(selected.start))+' – '+dated(date);
+    const coverage = scope.length < period
+      ? `<span class="ep-warn">${scope.length} of ${period} days included</span>` : '';
     const hasGoal = target > 0 && t.net_profit != null && !q.incomplete;
     const gap = t.net_profit - target;
     const goal = hasGoal ? `<div class="ep-sub">Profit ${gap === 0 ? 'at goal' : fmt0(Math.abs(gap))+(gap > 0 ? ' above' : ' below')+' goal'}</div>
@@ -1099,35 +1134,35 @@
       return `<i title="${label}" aria-label="${label}" role="img" style="top:${y(Math.max(v,0))}%;height:${Math.abs(y(v)-y(0))}%;background:${color}"></i>`;
     }).join('');
     function adPanel() {
-      const n=adPeriod || period, window=n===30 ? month : n===7 ? week : null;
-      const days=window ? window.used : [date];
-      const ads=pulseAds(map,days);
-      const previousDates=days.map(d=>shiftDate(d,-n));
-      const before=pulseAds(map,previousDates);
-      const compare=days.length===n && before.covered===n && ads.covered===n;
+      const n=period;
+      const ads=pulseAds(map,scope);
+      const priorEnd=shiftDate(date,-n);
+      const priorDates=scope.length!==n ? [] : rolling(map,n,priorEnd).used;
+      const before=priorDates.length===n ? pulseAds(map,priorDates) : null;
+      const compare=before && before.covered===n && ads.covered===n;
       const notes=[];
-      if (window) notes.push(`${short(window.start)} – ${short(date)} · ${days.length} of ${n} days.`);
+      if (!compare) notes.push('Comparison unavailable until both periods have complete data.');
       if (ads.app.late) notes.push(`${money(ads.app.late)} in late AppLovin spend included.`);
       if (ads.app.missing) notes.push(`AppLovin unverified on ${ads.app.missing} ${ads.app.missing===1?'day':'days'}.`);
       if (ads.cents!==ads.booked) notes.push(`Company spend ${money(ads.booked/100)}. Platform totals differ by ${money(Math.abs(ads.cents-ads.booked)/100)}.`);
       const ap=ads.rows.find(r=>r.key==='applovin');
       if (ap && !ads.app.missing && ads.app.known) notes.push(`AppLovin · UTC · ${count(ads.app.clicks)} clicks · ${count(ads.app.sales)} sales · ${money(ads.app.revenue)} attributed · ${ratio(ads.app.revenue*100/ap.cents)} ROAS.`);
       function adRow(r) {
-        const prev=r.key && before.all.find(x=>x.key===r.key);
+        const prev=compare && r.key && before.all.find(x=>x.key===r.key);
         const prior=compare && (!r.key || (prev.observed===n && r.observed===n)) ? (r.key ? prev.cents : before.cents) : null;
         const delta=prior>0 ? (r.cents-prior)*100/prior : null;
         const share=100*r.cents/ads.cents;
         const label=r.key ? `<span class="ep-dot" style="background:${r.color}"></span>${r.label}` : 'Ad total';
         return `<tr><td>${label}</td><td><b>${money(r.cents/100)}</b></td>
           <td><div class="ep-share">${r.key ? track(share,r.color) : ''}<span>${share<0.05?'&lt;0.1%':pct(share)}</span></div></td>
-          ${n===1?'':`<td class="ep-desktop">${r.key ? r.days : MISSING}</td>`}
-          <td class="ep-desktop">${prior==null ? MISSING : money(prior/100)}</td>
-          <td>${delta==null ? MISSING : (delta>0?'+':'')+pct(delta)}</td></tr>`;
+          ${n===1?'':`<td class="${compare?'ep-desktop':''}">${r.key ? r.days : MISSING}</td>`}
+          ${compare ? `<td class="ep-desktop">${prior==null ? MISSING : money(prior/100)}</td>
+          <td>${delta==null ? MISSING : (delta>0?'+':'')+pct(delta)}</td>` : ''}</tr>`;
       }
-      return `<div class="ep-panel"><div class="ep-line"><span class="ep-title">Ad breakdown</span>
-        <div class="ep-tabs" role="group" aria-label="Ad spend period">${[1,7,30].map(v=>`<button type="button" data-ep-ads="${v}" aria-pressed="${v===n}">${v===1 ? daily : v+' days'}</button>`).join('')}</div></div>
+      return `<div class="ep-panel" id="ep-ads"><div class="ep-title">Ad breakdown</div>
         ${ads.rows.length ? `<div class="ep-scroll"><table class="ep-ads" aria-label="Ad totals"><thead><tr><th>Platform</th><th>Spend</th><th>Share</th>
-          ${n===1?'':'<th class="ep-desktop">Active days</th>'}<th class="ep-desktop">${n===1?'Prior day':'Prior '+n+' days'}</th><th>Change</th></tr></thead>
+          ${n===1?'':`<th class="${compare?'ep-desktop':''}">Active days</th>`}
+          ${compare ? `<th class="ep-desktop">${n===1?'Prior day':'Prior '+n+' days'}</th><th>Change</th>` : ''}</tr></thead>
           <tbody>${ads.rows.map(adRow).join('')}</tbody><tfoot>${adRow(ads)}</tfoot></table></div>` : '<div class="ep-sub">No active ad spend reported.</div>'}
         ${notes.length ? `<div class="ep-note ep-sub" aria-live="polite">${notes.join(' ')}</div>`:''}</div>`;
     }
@@ -1142,7 +1177,6 @@
         <td class="${r.profit < 0 ? 'ep-neg' : ''}">${pct(r.margin)}<small class="ep-mer">${ratio(r.mer)} MER</small></td><td>${ratio(r.mer)}</td></tr>`;
     }
     const notes = [], company = selected ? selected.sum : t;
-    if (selected && selected.days < period) notes.push(`${selected.days} of ${period} days included.`);
     if (ch.feedDays) notes.push(`ColdestWorld includes ${ch.feedDays} extra sales feed day(s) before OPEX, outside the company totals.`);
     if (ch.total.ads != null && company.ads != null && company.ads - ch.total.ads >= .005)
       notes.push(`${money(company.ads-ch.total.ads)} in ad spend is outside the channels.`);
@@ -1161,12 +1195,17 @@
         <div class="ep-week"><div class="ep-line"><b>Daily profit</b><span class="ep-sub">${target > 0 ? '– – '+fmt0(target)+' goal' : '7 days'}</span></div>
           <div class="ep-plot">${bars}${target > 0 ? `<span class="ep-line-at" style="top:${y(target)}%"></span>` : ''}</div>
           <div class="ep-line ep-sub">${short(week.start)}<span>${short(date)}</span></div></div></div>
-      <div class="ep-panel"><div class="ep-line"><span class="ep-title">Channel breakdown</span>
-        <div class="ep-tabs" role="group" aria-label="Channel totals period">${[1,7,30].map(n=>`<button type="button" data-ep="${n}" aria-pressed="${n===period}">${n===1 ? daily : n+' days'}</button>`).join('')}</div></div>
+      <div class="ep-period">
+        <span class="ep-label">Channels &amp; ads</span>
+        <div class="ep-tabs" role="group" aria-label="Channel and ad breakdown period">${PULSE_PERIODS.map(n=>
+          `<button type="button" data-ep="${n}" aria-controls="ep-channels ep-ads" aria-pressed="${n===period}">${n===1 ? daily : n+' days'}</button>`).join('')}</div>
+        <span class="ep-range ep-sub" aria-live="polite">${range} ${coverage}</span>
+      </div>
+      <div class="ep-panel" id="ep-channels"><div class="ep-title">Channel breakdown</div>
         <div class="ep-scroll"><table class="ep-channels" aria-label="Channel totals"><thead><tr><th>Channel</th><th>Revenue</th><th class="ep-wide">Share</th>
           <th class="ep-desktop">Orders</th><th class="ep-desktop">Ad spend</th><th>Profit</th><th>Margin</th><th>MER</th></tr></thead>
           <tbody>${ch.rows.map(channel).join('')}</tbody><tfoot>${channel(ch.total)}</tfoot></table></div>
-        <div class="ep-note ep-sub" aria-live="polite">${selected ? short(selected.start)+' – '+short(date)+' · ' : ''}${notes.join(' ')}</div></div>
+        <div class="ep-note ep-sub" aria-live="polite">${notes.join(' ')}</div></div>
       ${adPanel()}
       <div class="ep-line ep-sub"><span><a href="#${date}">Data notes</a>${closed ? ' · Closed through '+short(closed) : ''} · ${month.partialDays} daily estimates in 30 days. Missing costs may overstate profit.</span>
       <button type="button" class="ep-more" aria-expanded="false">Show original charts</button></div>`;
@@ -1183,9 +1222,8 @@
     const today = ['year','month','day'].map(key=>parts.find(p=>p.type===key).value).join('-');
     const pc = root.PaidChannels;
     const cw = pc && typeof pc.coldestworldDay === 'function' ? pc.coldestworldDay : null;
-    const adButton=panel && panel.querySelector('[data-ep-ads][aria-pressed=true]');
-    function update(n,ads) {
-      const html = pulseSummary(map,n,target,shiftDate(today,-1),cw,ads);
+    function update(n) {
+      const html = pulseSummary(map,n,target,shiftDate(today,-1),cw);
       if (!html) {
         if (panel) panel.remove();
         document.body.classList.remove('ep-ready','ep-expanded');
@@ -1199,10 +1237,10 @@
       }
       const focused = panel.contains(document.activeElement);
       if (panel._summary !== html) {
-        const control=focused && document.activeElement.hasAttribute('data-ep-ads') ? '[data-ep-ads]' : '[data-ep]';
+        const control=focused && document.activeElement.classList.contains('ep-more') ? '.ep-more' : '[data-ep][aria-pressed=true]';
         panel.innerHTML = html;
         panel._summary = html;
-        if (focused) panel.querySelector(control+'[aria-pressed=true]').focus({preventScroll:true});
+        if (focused) panel.querySelector(control).focus({preventScroll:true});
       }
       document.body.classList.add('ep-ready');
       function more() {
@@ -1215,15 +1253,14 @@
       panel.onclick = function(event) {
         const b = event.target.closest('button');
         if (!b) return;
-        if (b.dataset.ep) update(Number(b.dataset.ep),ads);
-        else if (b.dataset.epAds) update(n,Number(b.dataset.epAds));
+        if (b.dataset.ep) update(Number(b.dataset.ep));
         else if (b.classList.contains('ep-more')) {
           document.body.classList.toggle('ep-expanded');
           more();
         }
       };
     }
-    update(period,adButton ? Number(adButton.dataset.epAds) : 1);
+    update(period);
   }
 
   function apply() {
