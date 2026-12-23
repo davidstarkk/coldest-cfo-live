@@ -368,6 +368,36 @@ test('Active rows follow the date window and include late attribution without do
   assert.strictEqual(both.rows.find(r=>r.key==='applovin').days,1);
 });
 
+test('one period selector drives both breakdowns across a year boundary', function () {
+  const dates=Array.from({length:366},(_,i)=>new Date(Date.UTC(2026,0,15-i)).toISOString().slice(0,10));
+  const rows=dates.map(d=>Object.assign(closedRow(d,100,10,20,4),{
+    advertising_sources:{meta:{complete:true,spend:10}}
+  }));
+  const map=Q.series(rows,[]);
+  for (const n of [1,7,30,60,90,365]) {
+    const html=Q.pulseSummary(map,n,0,dates[0]);
+    assert.strictEqual((html.match(/class="ep-tabs"/g)||[]).length,1);
+    assert.strictEqual((html.match(/data-ep="/g)||[]).length,6);
+    assert.strictEqual((html.match(/aria-pressed="true"/g)||[]).length,1);
+    assert.ok(html.includes('data-ep="'+n+'" aria-controls="ep-channels ep-ads" aria-pressed="true"'));
+    assert.ok(html.indexOf('class="ep-tabs"')<html.indexOf('id="ep-channels"'));
+    assert.ok(html.indexOf('id="ep-channels"')<html.indexOf('id="ep-ads"'));
+    const totals=html.split('<tfoot>');
+    assert.ok(totals[1].split('</tfoot>')[0].includes(Q.money(n*100,0)));
+    assert.ok(totals[2].split('</tfoot>')[0].includes(Q.money(n*10)));
+    assert.ok(!html.includes('days included'));
+    assert.ok(html.includes('Yesterday · Revenue'));
+    if(n===365) assert.ok(html.includes('Jan 16, 2025 – Jan 15, 2026'));
+  }
+  delete map[dates[12]];
+  delete map[dates[35]];
+  const html=Q.pulseSummary(map,365,0,dates[0]);
+  assert.ok(html.includes('363 of 365 days included'));
+  assert.ok(html.includes('$36,300'));
+  assert.ok(html.includes('$3,630.00'));
+  assert.ok(!html.includes('<th>Change</th>'));
+});
+
 if (failed) {
   console.error('\n' + failed + ' report quality test(s) failed');
   process.exit(1);
