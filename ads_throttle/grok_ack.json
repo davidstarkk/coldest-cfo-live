@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-25T09:51:00-05:00",
+  "updated_at": "2026-12-26T09:53:00-05:00",
   "by": "Jarvis",
   "acks": {
     "feed.bing": {
       "status": "working",
-      "note": "new missing day 12/24; bing_ads_daily.json as_of 2026-12-23 now has the 12/23 closed-day row (spend $355.22, 2 conversions / $150.70), but no measured row for closed day 2026-12-24. Route to BING ADS to write the 12/24 row today. Tracking-health read 12/24 spend $263.94 with 5 conversions / $430.58, so this is not a $0 day. Bing remains live after David lifted the 12/5 pause on 12/21 8:37 PM ET (at least $300/day). Do not change budgets for this ask.",
-      "at": "2026-12-25T09:51:00-05:00",
+      "note": "new missing day 12/25; bing_ads_daily.json as_of 2026-12-25 now has the 12/24 closed-day row (spend $263.94), but no measured row for closed day 2026-12-25. Route to BING ADS to write the 12/25 row today. Tracking-health read 12/25 spend $273.39 with 4 conversions / $416.90, so this is not a $0 day. Do not change budgets for this ask.",
+      "at": "2026-12-26T09:53:00-05:00",
       "by": "Jarvis"
     },
     "feed.chatgpt": {
@@ -80,8 +80,8 @@
     },
     "roas.applovin.disputed": {
       "status": "done",
-      "note": "Still in the 12/25 brief (first_seen 2026-12-23): CFO 2.18x on 12/18-12/24 vs Grok ranking 12/21 5.21x. Not re-routed: agreed basis is already in settings.json channels.applovin.notes (2026-11-15, click-only chka_usd_7d, purchase date, campaign 07e26de8). No raise or cut: blockers mode:view and roas_disputed, and older AppLovin campaigns stay paused per David 12/11. Ack stays done.",
-      "at": "2026-12-25T09:51:00-05:00",
+      "note": "Still in the 12/26 brief (first_seen 2026-12-23): CFO 2.08x on 12/19-12/25 vs Grok ranking 12/21 5.21x. Not re-routed: agreed basis is already in settings.json channels.applovin.notes (2026-11-15, click-only chka_usd_7d, purchase date, campaign 07e26de8). No raise or cut: blockers mode:view and roas_disputed, and older AppLovin campaigns stay paused per David 12/11. Ack stays done.",
+      "at": "2026-12-26T09:53:00-05:00",
       "by": "Jarvis"
     },
     "step.x.cut_2026-11-16": {
@@ -318,6 +318,12 @@
       "status": "done",
       "note": "12/25 brief fresh (computed 2026-12-25T14:35:01Z, as_of 2026-12-24); act_now snapchat raise +20%, blockers empty. Not routed: already at David cap. Budget ledger: David t1066u 12/24 10:49 AM ET cut Snap 25%, then David t1070u restore at 11:15 AM ET put every squad back to the exact pre-cut level (read back live). Launch+Hoodies again $150.01/day (LM d8cfb148 $57.27, DT 2c049090 $42.96, HD 7189c922 $49.78), held by David 12/8 \"Keep Snap at $150\". Separate Music Loop Drops f9c75ae8 $150/day (David 12/18) and Founder Shark Tank Re-Edits Test 969c1a22 $125/day stay separate and untouched. Account-wide active daily budget $425.01. A +20% would break those assigned budgets. settings.json still lists daily_budget 940.80 (11/23) and changes.json has no Snap entry after 11/23; listed as repo backfill, not written, because no throttle step executed. Google raise not in act_now (actionable false, needs David approval, provisional 1/7 days matured). Meta hold mode:frozen. AppLovin blocked mode:view and roas_disputed. No budget write.",
       "at": "2026-12-25T09:51:00-05:00",
+      "by": "Jarvis"
+    },
+    "step.2026-12-26.snapchat": {
+      "status": "done",
+      "note": "12/26 brief fresh (computed 2026-12-26T14:35:21Z / 9:35 AM ET, as_of 2026-12-25); act_now snapchat raise +20%, blockers empty. Not routed: David t1078u 12/25 11:38 AM ET cut eligible budgets 22% and ordered them brought back up Monday. Snap readback 12/25 11:46 AM ET: active daily budgets $425.01 -> $331.51 (Launch+Hoodies $117.01: LM d8cfb148 $44.6706, DT 2c049090 $33.5088, HD 7189c922 $38.8284; Music Loop f9c75ae8 $117; Founder Shark Tank 969c1a22 5 x $19.50 = $97.50). Restore is scheduled Mon 12/28 12:01 AM ET to the exact pre-cut levels in /workspace/ops/dec25-2026-restore-plan.json. budget_ledger.jsonl has no later Snap change. A +20% today would reverse part of that temporary pullback before Monday, and after the restore Launch+Hoodies return to the David 12/8 \"Keep Snap at $150\" level ($150.01). Google raise not in act_now (actionable false, needs David approval, provisional 1/7 days matured). No budget write.",
+      "at": "2026-12-26T09:53:00-05:00",
       "by": "Jarvis"
     }
   },
