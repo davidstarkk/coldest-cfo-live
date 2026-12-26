@@ -56,12 +56,14 @@
       var why = [];
       if (t.failed) why.push(plural(t.failed, 'costs', 'cost') + ' more than ' + usd(d.max_cost_per_new_customer) + ' per new customer');
       if (t.unproven) why.push(plural(t.unproven, 'has', 'have') + ' too few orders to judge');
-      out.push(plural(close, 'more concept passes', 'more concepts pass') + ' on spend and ROAS: ' + why.join(', ') + '.');
+      out.push('Of the ' + int(close) + ' close: ' + why.join(', ') + '.');
     }
     if (num(g.winners_live)) {
       out.push('Each winner carries about ' + usd(g.winner_spend_per_day_now) + ' a day. The plan needs ' + usd(g.winner_spend_per_day_target) + '.');
       if (g.winners_fading) out.push(plural(g.winners_fading, 'winner is', 'winners are') + ' fading.');
     }
+    if (g.winners_switched_off) out.push(plural(g.winners_switched_off, 'more is', 'more are') + ' switched off in Meta and not counted.');
+    if (!g.active_check || g.active_check.status !== 'applied') out.push('Ads switched off this week may still be counted.');
     if (t.status === 'stale') out.push('New-customer check is old, last run through ' + day(t.until) + '.');
     return out.join(' ');
   }
@@ -75,20 +77,23 @@
             '</td><td>' + usd(r.cost_per_new_customer) + '</td><td>' + esc(VERDICT[r.new_customer_test] || '—') + '</td></tr>';
         }).join('') + '</tbody></table></div>' : '') +
       '<p>A winner is one concept, counting all its versions, with ' + usd(d.min_lifetime_spend) + ' or more spent at ' + x(d.min_lifetime_roas) + ' or better and an estimated ' + usd(d.max_cost_per_new_customer) +
-      ' or less per new customer. It is live if it spent ' + usd(d.live_min_spend_7d) + ' or more in the last 7 days. Spend and ROAS are what Meta reports. ' +
+      ' or less per new customer. It is active if its ads that are on in Meta spent ' + usd(d.live_min_spend_7d) + ' or more in the last 7 days' +
+      (g.active_check && g.active_check.status === 'applied' ? ', checked ' + day(String(g.active_check.pulled_at).slice(0, 10)) : '') + '. Spend and ROAS are what Meta reports. ' +
       'The new-customer cost uses Shopify orders tagged with the ad.</p></details>';
   }
 
   /* today: YYYY-MM-DD, so an old file can never pass as today's number. */
   function html(g, today) {
     if (!g || g.status !== 'ok' || num(g.winners_live) == null || !num(g.winners_needed_goal)) {
-      return '<div class="wg-head"><span class="wg-label">Winning Meta ads live</span></div><p class="wg-say"><b class="wg-big">—</b> The winners count has no data right now.</p>';
+      return '<div class="wg-head"><span class="wg-label">Winning Meta ads active now</span></div><p class="wg-say"><b class="wg-big">—</b> The winners count has no data right now.</p>';
     }
+    var close = num(g.winners_live_before_cost_test) - num(g.winners_live);
     var old = ageDays(g.as_of, today) > OLD_AFTER_DAYS;
-    return '<div class="wg-head"><span class="wg-label">Winning Meta ads live</span><span class="wg-date' + (old ? ' wg-old' : '') + '">' + (old ? 'Old data, ' : '') + 'through ' + day(g.as_of) + '</span></div>' +
+    return '<div class="wg-head"><span class="wg-label">Winning Meta ads active now</span><span class="wg-date' + (old ? ' wg-old' : '') + '">' + (old ? 'Old data, ' : '') + 'through ' + day(g.as_of) + '</span></div>' +
       '<div class="wg-body"><div class="wg-num"><span class="wg-big">' + int(g.winners_live) + '</span><span class="wg-of">of ' + int(g.winners_needed_step) + ' for ' + kday(g.step_spend_per_day) + ' a day<br>of ' +
-      int(g.winners_needed_goal) + ' for ' + kday(g.goal_spend_per_day) + ' a day</span></div>' + bar(g) + '</div>' +
-      '<p class="wg-say">' + (num(g.winners_live_before_cost_test) > num(g.winners_live) ? '<i class="wg-close wg-sw" aria-hidden="true"></i>' : '') + esc(sentence(g)) + '</p>' + table(g);
+      int(g.winners_needed_goal) + ' for ' + kday(g.goal_spend_per_day) + ' a day</span></div>' +
+      (close > 0 ? '<div class="wg-num wg-num2"><span class="wg-big">' + int(close) + '</span><span class="wg-of"><i class="wg-close wg-sw" aria-hidden="true"></i>active and close:<br>pass on spend and ROAS</span></div>' : '') + bar(g) + '</div>' +
+      '<p class="wg-say">' + esc(sentence(g)) + '</p>' + table(g);
   }
 
   var CSS = [
@@ -100,6 +105,7 @@
     '#winners-gauge .wg-body{display:flex;align-items:center;gap:28px;margin-top:4px}',
     '#winners-gauge .wg-num{display:flex;align-items:center;gap:12px;flex:none}',
     '#winners-gauge .wg-big{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.04em}',
+    '#winners-gauge .wg-num2 .wg-big{font-size:28px}',
     '#winners-gauge .wg-of{font-size:13px;color:#aab7d0;white-space:nowrap}',
     '#winners-gauge .wg-bar{position:relative;flex:1;min-width:0;padding-bottom:24px;margin-top:8px}',
     '#winners-gauge .wg-track{display:flex;gap:2px;height:14px;border-radius:4px;background:#30394e;overflow:hidden}',
