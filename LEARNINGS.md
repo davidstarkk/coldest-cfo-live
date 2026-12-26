@@ -11,3 +11,7 @@ Append-only log of codebase quirks and solutions. Read this at the start of ever
 - **Date/Context:** 2026-12-19 — rebased PR #31 onto current `origin/main`; latest rankings weeks (12/07, 12/14) ship `ranking` not `channels`.
   - **The Quirk:** `throttles_module.js` `normalizeRankings` / `rankingHtml` read `week.channels` only. A live week whose list is under `ranking` is empty (the 10/26 copy), never a table invented from `ranking[]`.
   - **The Solution:** Live rankings tests unwrap the latest dated week and pin 10/26 facts on that list element. If that week has `channels`, assert the table. If it only has `ranking`, assert empty — do not invent channels. Tests/docs only.
+
+- **Date/Context:** 2026-12-26 — winners gauge at the top of DAILY REPORTS (`winners_gauge_module.js`).
+  - **The Quirk:** Other modules insert `#yday-bar` / `#rq-asof` / `#executive-pulse` before `#rolling-mer-slot`, in load order, so a block anchored there does not stay on top. `npm test` also rewrites `bing_ads_data.json`, and `test_paid_channels.js` (2026-10-24 totals) already fails on `main`, which stops the `&&` chain before later suites.
+  - **The Solution:** Anchor the block directly after `.tabs`. The page only draws `ads_throttle/winners_gauge.json` (written by coldest-cfo-dashboard `cfo_backend/winners_gauge.py`); never count winners here. Run later suites on their own and discard the `bing_ads_data.json` change before committing.
