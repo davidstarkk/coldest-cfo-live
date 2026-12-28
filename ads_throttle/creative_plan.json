@@ -1,38 +1,38 @@
 {
  "schema": "creative_plan.v1",
  "as_of": "2026-12-27",
- "computed_at": "2026-12-28T16:51:19+00:00",
+ "computed_at": "2026-12-28T20:24:03+00:00",
  "source": "growth/meta_history_daily.json, growth/meta_ads_first_seen.json, growth/meta_ad_winners_weekly.json (cfo_backend/meta_history_sync.py)",
  "basis": "A winner is an ad with $350+ of Meta spend in a Monday-Sunday week ($50/day). Winners needed = a x spend^b fit on the last 52 weeks; ads to launch = weekly renewal (new winners / winners, last 26 weeks) x winners needed / hit rate (share of ads launched that became a winner within 8 weeks, last 26 launch weeks). Counts are Meta ad ids; a creative copied into a second ad set counts twice (Adnova: 167 creatives for 171 ad ids launched 9/15-9/30, 755 for 774 in the week of 11/09).",
  "fit_weeks": 52,
  "model_weeks": 26,
  "launch_weeks": 26,
  "status": "ok",
- "as_of_week": "2026-12-14",
- "week_ended": "2026-12-20",
+ "as_of_week": "2026-12-21",
+ "week_ended": "2026-12-27",
  "spend_per_day_now": 14372,
  "now": {
   "spend_per_day": 14372,
   "winners_live": 61,
   "winners_live_per_1k_day": 4.2,
-  "new_winners_week": 21.3,
+  "new_winners_week": 21.4,
   "ads_to_launch_week": 132,
   "ads_to_launch_week_per_1k_day": 9.2,
-  "meta_roas_model": 2.01
+  "meta_roas_model": 2.02
  },
  "last_week": {
-  "week": "2026-12-14",
-  "spend_per_day": 15865,
-  "winners": 55,
-  "new_winners": 31,
+  "week": "2026-12-21",
+  "spend_per_day": 14379,
+  "winners": 60,
+  "new_winners": 18,
   "new_winner_copies": 0,
-  "ads_launched": 62,
-  "ads_to_launch_needed": 141,
-  "launch_gap": -79,
-  "launch_pct_of_need": 44.0,
-  "ads_launched_per_1k_day": 3.9,
-  "fresh_spend_pct": 61.0,
-  "meta_roas": 2.53,
+  "ads_launched": 87,
+  "ads_to_launch_needed": 132,
+  "launch_gap": -45,
+  "launch_pct_of_need": 66.0,
+  "ads_launched_per_1k_day": 6.1,
+  "fresh_spend_pct": 54.5,
+  "meta_roas": 1.92,
   "launch_read": "short",
   "launch_read_bands_pct": [
    80,
@@ -40,54 +40,54 @@
   ]
  },
  "last_4_weeks": {
-  "ads_launched_per_week": 176,
-  "new_winners_per_week": 38.5,
-  "winners_per_week": 81
+  "ads_launched_per_week": 159,
+  "new_winners_per_week": 24.2,
+  "winners_per_week": 66
  },
  "launch_short_two_weeks": true,
  "launch_over_two_weeks": false,
  "rates": {
-  "weekly_renewal_pct": 35.0,
-  "winner_life_weeks": 2.9,
-  "hit_rate_pct": 16.1,
+  "weekly_renewal_pct": 35.3,
+  "winner_life_weeks": 2.8,
+  "hit_rate_pct": 16.2,
   "hit_rate_launch_weeks": [
-   "2026-05-04",
-   "2026-10-26"
+   "2026-05-11",
+   "2026-11-02"
   ],
   "launches_per_new_winner": 6.2,
   "new_winner_copy_pct": 8.1,
-  "new_winner_roas": 2.11,
-  "all_winner_roas": 2.03,
-  "winner_share_of_spend_pct": 74.2
+  "new_winner_roas": 2.15,
+  "all_winner_roas": 2.05,
+  "winner_share_of_spend_pct": 74.3
  },
  "curves": {
   "winners": {
-   "a": 0.15215561496629934,
-   "b": 0.626,
+   "a": 0.14788101326826578,
+   "b": 0.629,
    "r2": 0.76,
    "weeks": 52
   },
   "meta_roas": {
-   "c": 23.322094809537507,
-   "e": -0.256,
-   "r2": 0.13,
+   "c": 23.945772899872317,
+   "e": -0.258,
+   "r2": 0.14,
    "weeks": 52
   },
   "spend_range_seen": [
    6675,
    35146
   ],
-  "note": "Each doubling of spend needs 1.54x the winners and has run at 0.84x the Meta ROAS."
+  "note": "Each doubling of spend needs 1.55x the winners and has run at 0.84x the Meta ROAS."
  },
  "scenarios": [
   {
    "spend_per_day": 10000,
-   "winners_live": 49,
-   "winners_live_per_1k_day": 4.9,
-   "new_winners_week": 17.0,
+   "winners_live": 48,
+   "winners_live_per_1k_day": 4.8,
+   "new_winners_week": 17.1,
    "ads_to_launch_week": 105,
    "ads_to_launch_week_per_1k_day": 10.5,
-   "meta_roas_model": 2.21,
+   "meta_roas_model": 2.22,
    "current": false,
    "extrapolated": false,
    "roas_band": "hold"
@@ -96,10 +96,10 @@
    "spend_per_day": 14400,
    "winners_live": 61,
    "winners_live_per_1k_day": 4.2,
-   "new_winners_week": 21.3,
-   "ads_to_launch_week": 133,
+   "new_winners_week": 21.5,
+   "ads_to_launch_week": 132,
    "ads_to_launch_week_per_1k_day": 9.2,
-   "meta_roas_model": 2.01,
+   "meta_roas_model": 2.02,
    "current": true,
    "extrapolated": false,
    "roas_band": "hold"
@@ -108,7 +108,7 @@
    "spend_per_day": 20000,
    "winners_live": 75,
    "winners_live_per_1k_day": 3.7,
-   "new_winners_week": 26.2,
+   "new_winners_week": 26.4,
    "ads_to_launch_week": 163,
    "ads_to_launch_week_per_1k_day": 8.1,
    "meta_roas_model": 1.85,
@@ -118,9 +118,9 @@
   },
   {
    "spend_per_day": 30000,
-   "winners_live": 97,
+   "winners_live": 96,
    "winners_live_per_1k_day": 3.2,
-   "new_winners_week": 33.8,
+   "new_winners_week": 34.1,
    "ads_to_launch_week": 210,
    "ads_to_launch_week_per_1k_day": 7.0,
    "meta_roas_model": 1.67,
@@ -132,7 +132,7 @@
    "spend_per_day": 50000,
    "winners_live": 133,
    "winners_live_per_1k_day": 2.7,
-   "new_winners_week": 46.5,
+   "new_winners_week": 47.0,
    "ads_to_launch_week": 289,
    "ads_to_launch_week_per_1k_day": 5.8,
    "meta_roas_model": 1.46,
@@ -143,26 +143,26 @@
  ],
  "plan": {
   "winners_now": {
-   "count": 64,
-   "studios": 6,
-   "since": "2026-12-20",
-   "until": "2026-12-26",
+   "count": 60,
+   "studios": 5,
+   "since": "2026-12-21",
+   "until": "2026-12-27",
    "window": "trailing_7d",
-   "spend_per_day": 14358,
+   "spend_per_day": 14379,
    "spend_basis": "growth/meta_history_daily.json",
    "needed": 61,
-   "vs_need": 3,
-   "pct_of_need": 105.0,
-   "read": "ahead"
+   "vs_need": -1,
+   "pct_of_need": 99.0,
+   "read": "on_pace"
   },
   "new_winners": {
-   "week": "2026-12-14",
-   "got": 31,
-   "needed_week": 21.3,
+   "week": "2026-12-21",
+   "got": 18,
+   "needed_week": 21.4,
    "duplicates": 0,
-   "new_creatives": 31,
-   "last_4_weeks_avg": 38.5,
-   "read": "ahead",
+   "new_creatives": 18,
+   "last_4_weeks_avg": 24.2,
+   "read": "behind",
    "how": "A new winner is an ad that reached $350+ in a week for the first time. Duplicates are ads whose Meta name says Copy (a duplicated existing creative); renamed duplicates count as new."
   },
   "meta_roas": {
@@ -175,7 +175,7 @@
    "basis": "Meta platform-reported purchase value / spend, trailing 7 days (cfo_brief); the lines are the rule in ads_throttle/settings.json"
   },
   "roas_vs_spend": {
-   "weeks": 102,
+   "weeks": 103,
    "r2": 0.15,
    "by_spend": [
     {
@@ -193,8 +193,8 @@
     {
      "from": 12000,
      "to": 18000,
-     "weeks": 39,
-     "meta_roas": 2.03
+     "weeks": 40,
+     "meta_roas": 2.02
     },
     {
      "from": 18000,
@@ -222,16 +222,16 @@
     "spend_per_day": 10000,
     "current": false,
     "extrapolated": false,
-    "winners_needed": 49,
-    "winners_gap": -15,
+    "winners_needed": 48,
+    "winners_gap": -12,
     "reached": true,
     "ads_to_build": 0,
     "build_weeks": 4,
     "ads_per_week_while_building": 105,
     "ads_per_week_to_hold": 105,
-    "meta_roas_model": 2.21,
+    "meta_roas_model": 2.22,
     "roas_band": "hold",
-    "new_winners_week": 17.0,
+    "new_winners_week": 17.1,
     "meta_roas_seen": 2.29,
     "meta_roas_seen_weeks": 15,
     "meta_roas_seen_band": "hold"
@@ -241,17 +241,17 @@
     "current": true,
     "extrapolated": false,
     "winners_needed": 61,
-    "winners_gap": -3,
-    "reached": true,
-    "ads_to_build": 0,
+    "winners_gap": 1,
+    "reached": false,
+    "ads_to_build": 7,
     "build_weeks": 4,
-    "ads_per_week_while_building": 133,
-    "ads_per_week_to_hold": 133,
-    "meta_roas_model": 2.01,
+    "ads_per_week_while_building": 134,
+    "ads_per_week_to_hold": 132,
+    "meta_roas_model": 2.02,
     "roas_band": "hold",
-    "new_winners_week": 21.3,
+    "new_winners_week": 21.5,
     "meta_roas_seen": 2.05,
-    "meta_roas_seen_weeks": 42,
+    "meta_roas_seen_weeks": 43,
     "meta_roas_seen_band": "hold"
    },
    {
@@ -259,15 +259,15 @@
     "current": false,
     "extrapolated": false,
     "winners_needed": 75,
-    "winners_gap": 11,
+    "winners_gap": 15,
     "reached": false,
-    "ads_to_build": 69,
+    "ads_to_build": 93,
     "build_weeks": 4,
-    "ads_per_week_while_building": 181,
+    "ads_per_week_while_building": 187,
     "ads_per_week_to_hold": 163,
     "meta_roas_model": 1.85,
     "roas_band": "cut",
-    "new_winners_week": 26.2,
+    "new_winners_week": 26.4,
     "meta_roas_seen": 1.94,
     "meta_roas_seen_weeks": 30,
     "meta_roas_seen_band": "cut"
@@ -276,16 +276,16 @@
     "spend_per_day": 30000,
     "current": false,
     "extrapolated": false,
-    "winners_needed": 97,
-    "winners_gap": 33,
+    "winners_needed": 96,
+    "winners_gap": 36,
     "reached": false,
-    "ads_to_build": 205,
+    "ads_to_build": 222,
     "build_weeks": 4,
-    "ads_per_week_while_building": 262,
+    "ads_per_week_while_building": 266,
     "ads_per_week_to_hold": 210,
     "meta_roas_model": 1.67,
     "roas_band": "cut",
-    "new_winners_week": 33.8,
+    "new_winners_week": 34.1,
     "meta_roas_seen": 1.96,
     "meta_roas_seen_weeks": 5,
     "meta_roas_seen_band": "cut"
@@ -295,33 +295,21 @@
     "current": false,
     "extrapolated": true,
     "winners_needed": 133,
-    "winners_gap": 69,
+    "winners_gap": 73,
     "reached": false,
-    "ads_to_build": 429,
+    "ads_to_build": 451,
     "build_weeks": 4,
-    "ads_per_week_while_building": 397,
+    "ads_per_week_while_building": 402,
     "ads_per_week_to_hold": 289,
     "meta_roas_model": 1.46,
     "roas_band": "cut",
-    "new_winners_week": 46.5,
+    "new_winners_week": 47.0,
     "meta_roas_seen": null,
     "meta_roas_seen_weeks": 0,
     "meta_roas_seen_band": null
    }
   ],
   "weeks": [
-   {
-    "week": "2026-11-09",
-    "spend_per_day": 10801,
-    "launched": 774,
-    "needed": 111,
-    "read": "over",
-    "winners": 49,
-    "winners_needed": 51,
-    "studios_winners": 3,
-    "new_winners": 14,
-    "meta_roas": 1.98
-   },
    {
     "week": "2026-11-16",
     "spend_per_day": 16275,
@@ -362,7 +350,7 @@
     "week": "2026-12-07",
     "spend_per_day": 13219,
     "launched": 83,
-    "needed": 126,
+    "needed": 125,
     "read": "short",
     "winners": 54,
     "winners_needed": 58,
@@ -381,16 +369,28 @@
     "studios_winners": 6,
     "new_winners": 31,
     "meta_roas": 2.53
+   },
+   {
+    "week": "2026-12-21",
+    "spend_per_day": 14379,
+    "launched": 87,
+    "needed": 132,
+    "read": "short",
+    "winners": 60,
+    "winners_needed": 61,
+    "studios_winners": 5,
+    "new_winners": 18,
+    "meta_roas": 1.92
    }
   ],
   "studios": {
    "status": "ok",
    "launched_4w": 5,
-   "launched_4w_all": 617,
+   "launched_4w_all": 637,
    "share_of_launches_4w_pct": 0.8,
    "tracked_since": "2026-06-16",
-   "winners_now": 6,
-   "share_of_winners_now_pct": 9.4,
+   "winners_now": 5,
+   "share_of_winners_now_pct": 8.3,
    "how": "An ad counts as Studios when its Meta name keeps the Studios file name or one of its tags (wp- / sc- / au- / cs-). An ad renamed at upload is not counted."
   },
   "note": "Ads to build a goal = winners still missing / hit rate, launched over 4 weeks on top of the weekly ads that hold the goal. A model from Meta history, not a budget."
@@ -398,17 +398,17 @@
  "by_launch_rate": [
   {
    "ads_per_week_per_1k_day": "0-4",
-   "launch_weeks": 19,
-   "ads_launched_per_week": 38,
-   "hit_rate_pct": 24.2,
+   "launch_weeks": 18,
+   "ads_launched_per_week": 40,
+   "hit_rate_pct": 23.7,
    "winners_per_1k_day": 0.48
   },
   {
    "ads_per_week_per_1k_day": "4-8",
-   "launch_weeks": 18,
-   "ads_launched_per_week": 93,
-   "hit_rate_pct": 21.4,
-   "winners_per_1k_day": 1.18
+   "launch_weeks": 19,
+   "ads_launched_per_week": 92,
+   "hit_rate_pct": 21.3,
+   "winners_per_1k_day": 1.19
   },
   {
    "ads_per_week_per_1k_day": "8-12",
@@ -426,14 +426,6 @@
   }
  ],
  "weeks": [
-  {
-   "week": "2026-06-22",
-   "spend_per_day": 18363,
-   "winners": 77,
-   "new_winners": 19,
-   "ads_launched": 104,
-   "meta_roas": 1.53
-  },
   {
    "week": "2026-06-29",
    "spend_per_day": 14995,
@@ -633,6 +625,14 @@
    "new_winners": 31,
    "ads_launched": 62,
    "meta_roas": 2.53
+  },
+  {
+   "week": "2026-12-21",
+   "spend_per_day": 14379,
+   "winners": 60,
+   "new_winners": 18,
+   "ads_launched": 87,
+   "meta_roas": 1.92
   }
  ],
  "spend_now_basis": "Meta spend, trailing 7 days / 7 (cfo_brief.channels.meta.spend_7d)"
