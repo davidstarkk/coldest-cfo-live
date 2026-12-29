@@ -1211,6 +1211,9 @@
       <button type="button" class="ep-more" aria-expanded="false">Show original charts</button></div>`;
   }
 
+  // The winning Meta ads block sits inside this panel, above the Ad breakdown.
+  function placeGauge() { if (root.WinnersGauge) root.WinnersGauge.place(); }
+
   function renderPulse(map) {
     const anchor = document.getElementById('rq-asof');
     if (!anchor || !anchor.parentNode) return;
@@ -1240,6 +1243,7 @@
         const control=focused && document.activeElement.classList.contains('ep-more') ? '.ep-more' : '[data-ep][aria-pressed=true]';
         panel.innerHTML = html;
         panel._summary = html;
+        placeGauge();
         if (focused) panel.querySelector(control).focus({preventScroll:true});
       }
       document.body.classList.add('ep-ready');
@@ -1291,6 +1295,7 @@
       if (panel) panel.remove();
       if (root.console) root.console.error('[executive-pulse]',err);
     }
+    placeGauge();
   }
 
   var pending = null;
