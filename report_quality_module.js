@@ -1211,8 +1211,9 @@
       <button type="button" class="ep-more" aria-expanded="false">Show original charts</button></div>`;
   }
 
-  // The winning Meta ads block sits inside this panel, above the Ad breakdown.
-  function placeGauge() { if (root.WinnersGauge) root.WinnersGauge.place(); }
+  // The LTV vs CAC block sits inside this panel under the headline numbers, the winning
+  // Meta ads block above the Ad breakdown. A redraw drops both, so put them back.
+  function placeGauge() { [root.LtvCac, root.WinnersGauge].forEach(function (m) { if (m) m.place(); }); }
 
   function renderPulse(map) {
     const anchor = document.getElementById('rq-asof');
