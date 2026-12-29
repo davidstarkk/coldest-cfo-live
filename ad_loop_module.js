@@ -63,11 +63,19 @@
     return s;
   }
 
-  function kpis(brief, health) {
+  /* Days between the feed's last day and yesterday (Eastern), counted now. The lag stored
+     in the file is the one on the day it was written, so a feed that stops says 0 forever. */
+  function lagNow(asOf, now) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(asOf || ''))) return null;
+    var today = (now || new Date()).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    return Math.max(0, Math.round((Date.parse(today) - Date.parse(asOf)) / 864e5) - 1);
+  }
+
+  function kpis(brief, health, now) {
     var p = (brief && brief.portfolio) || {}, s = (brief && brief.summary) || {}, hs = (health && health.summary) || {};
     return {
       asOf: (brief && brief.as_of) || (health && health.as_of) || null,
-      feedStatus: hs.status || null, lagDays: num(hs.as_of_lag_days),
+      feedStatus: hs.status || null, lagDays: lagNow((brief && brief.as_of) || (health && health.as_of), now),
       mer7d: num(p.mer_7d), merTarget: num(p.mer_target), merGap: num(p.mer_gap),
       judgedPct: num(p.spend_judged_pct), autoPct: num(p.spend_in_auto_mode_pct),
       actNow: s.act_now || [], openAsks: num(s.open_asks) || 0, openHigh: num(s.open_asks_high) || 0,
@@ -193,10 +201,10 @@
   function pill(text, cls, dim) { return '<span class="lp-pill ' + cls + (dim ? ' lp-dim' : '') + '">' + esc(text) + '</span>'; }
 
   function renderKpis(k) {
-    var feed = k.feedStatus === 'ok' ? pill('All feeding', 'lp-good') : pill((k.stale.length || k.staleFiles.length) + ' behind', 'lp-bad');
+    var feed = k.lagDays > 0 ? pill(k.lagDays + ' day(s) old', 'lp-bad') : k.feedStatus === 'ok' ? pill('All feeding', 'lp-good') : pill((k.stale.length || k.staleFiles.length) + ' behind', 'lp-bad');
     function box(v, l, s) { return '<div class="lp-kpi"><div class="lp-v">' + v + '</div><div class="lp-l">' + esc(l) + '</div>' + (s ? '<div class="lp-s">' + s + '</div>' : '') + '</div>'; }
     return '<div class="lp-card"><h3>Data through ' + esc(md(k.asOf)) + (k.lagDays > 0 ? ' · ' + k.lagDays + ' day(s) behind yesterday' : '') + '</h3><div class="lp-kpis">' +
-      box(feed, 'Channel feeds', k.stale.length ? esc('Behind: ' + k.stale.join(', ')) : 'every live channel has a row') +
+      box(feed, 'Channel feeds', k.lagDays > 0 ? 'nothing new since ' + esc(md(k.asOf)) : k.stale.length ? esc('Behind: ' + k.stale.join(', ')) : 'every live channel has a row') +
       box(x(k.mer7d), 'Blended 7d MER', 'target ' + x(k.merTarget) + (k.merGap != null ? ' (' + (k.merGap > 0 ? '+' : '') + k.merGap.toFixed(2) + ')' : '')) +
       box(k.judgedPct == null ? '—' : k.judgedPct.toFixed(0) + '%', 'Spend with an agreed read', 'full 7 days, not disputed by Grok') +
       box(k.autoPct == null ? '—' : k.autoPct.toFixed(0) + '%', 'Spend in auto mode', 'the rest is frozen / view / hold') +

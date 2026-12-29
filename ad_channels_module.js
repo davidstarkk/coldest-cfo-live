@@ -903,7 +903,10 @@
     // it never ends the window. advertising_sources_daily / *_ads_daily published days do.
     var embeddedLatest = Object.keys(embeddedByDate).sort().pop() || null;
     var cap = [embeddedLatest, out.merAsOf].filter(Boolean).sort().pop() || null;
+    // A bot's row for the day still running (AppLovin and X write one) is not a closed day either.
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
     function isMerPartialToday(d) {
+      if (isDate(d) && d >= today) return true;
       if (!cap || !isDate(d) || d <= cap) return false;
       return !!merAdv[d];
     }
