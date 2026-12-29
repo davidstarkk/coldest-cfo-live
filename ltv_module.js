@@ -15,7 +15,7 @@
   'use strict';
 
   var FEED = 'ads_throttle/ltv.json';
-  var OLD_AFTER_DAYS = 9;   // refreshed daily with the Shopify secret, weekly by hand without it
+  var OLD_AFTER_DAYS = 35;   // refreshed monthly (David 12/29)
   var WINDOWS = [['d0', 'First order'], ['d30', '30 days'], ['d60', '60 days'], ['d90', '90 days'], ['d180', '180 days'], ['d365', '365 days']];
   var LINES = [['meta_google_cac', 'Cost per new customer (Meta + Google)', '#d08a2e'], ['d90', '90-day LTV', '#00a5bb']];
 
@@ -45,8 +45,8 @@
     }
     return '<div class="lv-tiles">' +
       tile('Cost per new customer', usd(c.cac), 'All Shopify ads, last 90 days. Last 30 days: ' + usd(c30.cac)) +
-      tile('LTV, 365 days', usd(y.net), 'Sales per customer in their first year') +
-      tile('LTV, all time', usd(a.net), 'Average so far, all ' + int(a.customers) + ' customers') +
+      tile('LTV, 365 days', usd(y.net), int(y.customers) + ' customers, in their first year') +
+      tile('LTV, all time', usd(a.net), 'The same ' + int(a.customers) + ' customers, to date') +
       tile('Earned back in a year', back == null ? '—' : cents(back), 'Per $1 of ads, after product, shipping and fees', back == null ? '' : back >= 1 ? 'lv-good' : 'lv-warn') + '</div>';
   }
 
@@ -113,17 +113,19 @@
   function years(g) {
     var a = g.all_time, f = (g.ltv.d365 || {}).first_orders || [];
     if (!a || !(a.by_year || []).length) return '';
-    return '<h3>All-time LTV by year of first order</h3>' + table(['First order in', 'Customers', 'LTV so far', 'Orders each'], a.by_year.map(function (r) {
-      return [r.year, int(r.customers), usd(r.net), num(r.orders_per_customer) == null ? '—' : num(r.orders_per_customer).toFixed(2)];
-    }), 'All-time LTV by year of first order') +
-      '<p class="lv-sub">All-time LTV can sit below 365-day LTV. It counts customers won last week, who have barely started, and every older customer. The 365-day figure only counts first orders from ' + when(f[0], { month: 'short', year: 'numeric' }) + ' to ' + when(f[1], { month: 'short', year: 'numeric' }) + '.</p>';
+    var every = a.every_customer, rows = a.by_year.map(function (r) { return [r.year, r]; });
+    if (every) rows.push(['Every customer', every]);
+    return '<h3>Spend to date by year of first order</h3>' + table(['First order in', 'Customers', 'LTV so far', 'Orders each'], rows.map(function (r) {
+      return [r[0], int(r[1].customers), usd(r[1].net), num(r[1].orders_per_customer) == null ? '—' : num(r[1].orders_per_customer).toFixed(2)];
+    }), 'Spend to date by year of first order') +
+      '<p class="lv-sub">All-time LTV above follows the same customers as the 365-day figure, first orders from ' + when(f[0], { month: 'short', year: 'numeric' }) + ' to ' + when(f[1], { month: 'short', year: 'numeric' }) + '. This table covers everyone else too, including customers who only just started.</p>';
   }
 
   function method(g) {
     var c = g.cac.d90 || {}, m = g.margin || {}, y = (g.ltv.d365 || {}).first_orders || [];
     return '<details class="lv-more"><summary>How this is measured</summary><ul>' +
       '<li>LTV is Shopify sales after discounts and returns, before shipping and tax, counted in exact days from the first order. TikTok Shop is left out.</li>' +
-      '<li>The 365-day figure covers first orders from ' + when(y[0], { month: 'short', day: 'numeric', year: 'numeric' }) + ' to ' + when(y[1], { month: 'short', day: 'numeric', year: 'numeric' }) + '.</li>' +
+      '<li>The 365-day and all-time figures cover first orders from ' + when(y[0], { month: 'short', day: 'numeric', year: 'numeric' }) + ' to ' + when(y[1], { month: 'short', day: 'numeric', year: 'numeric' }) + '.</li>' +
       '<li>Cost per new customer is ' + usd(c.ad_spend) + ' of ads divided by ' + int(c.new_customers) + ' new customers, on ' + int(c.days_used) + ' of the last ' + int(c.days) + ' days. Days with a missing platform are left out. Meta alone is ' + usd(c.meta_only) + '.</li>' +
       '<li>Every ad dollar is charged to new customers, although ads also bring back old ones. That makes this the strict read.</li>' +
       '<li>Left after costs uses a ' + (num(m.contribution_margin_pct) == null ? '—' : num(m.contribution_margin_pct).toFixed(1) + '%') + ' margin after product, shipping and payment fees, before ads and overhead. ' +

@@ -16,7 +16,7 @@ function feed(over) {
   return Object.assign({
     schema: 'ltv.v1', status: 'ok', as_of: '2026-12-28',
     ltv: { d0: win(70), d30: win(90), d60: win(101), d90: win(110), d180: win(130), d365: win(152) },
-    all_time: win(134, { customers: 312663, by_year: [{ year: 2025, customers: 10, net: 172, orders_per_customer: 2.24 }] }),
+    all_time: win(173, { every_customer: { customers: 312663, net: 134 }, by_year: [{ year: 2025, customers: 10, net: 172, orders_per_customer: 2.24 }] }),
     cac: { d30: { cac: 144 }, d90: { cac: 145, ad_spend: 1662792, new_customers: 11467, days: 90, days_used: 88, meta_only: 110 } },
     margin: { contribution_margin_pct: 71.2, cogs_on_fallback_pct: 26.1 },
     cohorts: [{ month: '2025-01', customers: 5, d30: 85, d90: 95, d365: 128, meta_google_cac: 45, blended_cac: null },
@@ -28,13 +28,13 @@ function has(h, list) { list.forEach(function (s) { assert.ok(h.indexOf(s) !== -
 
 test('front page: cost, 365-day and all-time LTV side by side, in that order', function () {
   var h = L.blockHtml(feed(), '2026-12-29');
-  has(h, ['>$145<', '>$152<', '>$134<', '>$1.06<', '312,663 customers', 'through Dec 28']);
+  has(h, ['>$145<', '>$152<', '>$173<', '>$1.06<', 'The same 1,000 customers', 'through Dec 28']);
   assert.ok(h.indexOf('Cost per new customer') < h.indexOf('LTV, 365 days') && h.indexOf('LTV, 365 days') < h.indexOf('LTV, all time'));
   assert.ok(h.indexOf('Old data') === -1);
 });
 
 test('the tab shows every window, the months and the years', function () {
-  has(L.tabHtml(feed(), '2026-12-29'), ['<td>30 days</td>', '<td>60 days</td>', '<td>90 days</td>', '<td>365 days</td>', '<td>All time</td>', 'Jan 2025', 'Dec 2026 <small>so far</small>', '<td>2025</td>', '88 of the last 90 days']);
+  has(L.tabHtml(feed(), '2026-12-29'), ['<td>30 days</td>', '<td>60 days</td>', '<td>90 days</td>', '<td>365 days</td>', '<td>All time</td>', 'Jan 2025', 'Dec 2026 <small>so far</small>', '<td>2025</td>', '<td>Every customer</td><td>312,663</td><td>$134</td>', '88 of the last 90 days']);
 });
 
 test('a missing value is a dash, never $0', function () {
@@ -54,7 +54,7 @@ test('a month without a value breaks the chart line, and the month in progress i
 });
 
 test('old data says so', function () {
-  has(L.blockHtml(feed(), '2027-01-10'), ['Old data, through Dec 28']);
+  has(L.blockHtml(feed(), '2027-02-10'), ['Old data, through Dec 28']);
 });
 
 test('page wiring: loaded before the pulse panel is used, put back after a redraw', function () {
