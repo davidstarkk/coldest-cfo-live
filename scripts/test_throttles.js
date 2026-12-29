@@ -342,11 +342,10 @@ test('RANKINGS_PATH unwraps the latest dated week; 10/26 facts stay on that list
   var week = Throttles.normalizeRankings(weeks);
   assert.strictEqual(week.example, false);
   assert.strictEqual(week.date, latest.date);
-  // Published contract: draw week.channels only. A newer week that ships
-  // `ranking` instead of `channels` stays empty — never invent a table.
-  var liveChannels = Array.isArray(latest.channels)
-    ? latest.channels.filter(function (c) { return c && typeof c === 'object'; })
-    : [];
+  // Rows are Jarvis's own, under `channels` (to 11/30) or `ranking` (from 12/07).
+  // A week with neither stays empty — never invent a table.
+  var liveChannels = [latest.channels, latest.ranking].filter(Array.isArray)[0] || [];
+  liveChannels = liveChannels.filter(function (c) { return c && typeof c === 'object'; });
   if (liveChannels.length) {
     assert.strictEqual(week.empty, false);
     assert.ok(week.channels.length > 0);
@@ -365,6 +364,21 @@ test('RANKINGS_PATH unwraps the latest dated week; 10/26 facts stay on that list
   } else {
     assert.ok(html.indexOf(Throttles.EMPTY_RANKING_COPY) !== -1);
   }
+});
+
+test('`ranking` rows draw with tier, note, shares and WoW as written', function () {
+  var week = Throttles.normalizeRankings([{ date: '2026-12-28', ranking: [
+    { channel: 'meta', tier: 'Lagging (fell under 2x)', roas_7d: 1.9, spend_share_pct: 80.5, revenue_share_pct: 60, roas_wow_pct: -12.5 },
+    { channel: 'google', tier: 'Lead on conv-date; click-date 3.62x', roas_7d: 5 },
+    { channel: 'x_ads', tier: 'not enough data (paused)' }] }]);
+  assert.deepStrictEqual(week.channels.map(function (c) { return [c.channel, c.tier]; }),
+    [['google', 'Lead'], ['meta', 'Lagging'], ['x_ads', 'not enough data']]);
+  assert.strictEqual(week.channels[1].spend_share, 80.5);
+  assert.strictEqual(week.channels[1].wow_change, -12.5);
+  assert.strictEqual(week.channels[1].tier_note, 'Lagging (fell under 2x)');
+  assert.strictEqual(week.channels[2].roas_7d, null);
+  assert.strictEqual(week.share_is_percent, true);
+  assert.strictEqual(Throttles.normalizeRankings([{ date: '2026-12-28' }]).empty, true);
 });
 
 test('missing rankings payload stays empty — never invented', function () {

@@ -103,6 +103,14 @@ test('change outcomes keep before/after as published', function () {
   assert.strictEqual(rows[2].outcome, 'pending'); assert.strictEqual(rows[2].readyOn, '2026-11-14'); assert.strictEqual(rows[2].roasAfter, null);
 });
 
+test('lag is counted from today, not from the day the file was written', function () {
+  var at = function (iso) { return M.kpis(brief, health, new Date(iso)).lagDays; };
+  assert.strictEqual(at('2026-11-09T16:00:00Z'), 0);
+  assert.strictEqual(at('2026-11-12T16:00:00Z'), 3);
+  assert.strictEqual(at('2026-11-10T03:00:00Z'), 0); // still 11/09 in New York
+  assert.strictEqual(M.kpis(null, null).lagDays, null);
+});
+
 test('creative rows: ports shown as Grok wrote them, blanks stay blank', function () {
   var rows = M.creativeRows({ creatives: { winners: [
     { creative_id: 'a', name: 'best tumbler', format: 'video', spend_7d: 2717.51, roas_7d: 3.52, not_on: ['google'],

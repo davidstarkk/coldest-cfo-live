@@ -2044,6 +2044,9 @@
       measured = null;
       hasRow = false;
     }
+    // A pending note is only for a day with no row. When the mer file stops, its old note
+    // must not hide spend the daily report has since booked.
+    if (dayNode && dayNode.display_state === 'pending_backfill' && hasRow && finiteNum(measured.spend) > 0) dayNode = null;
     var live = feedLiveFor(ch, date);
     var last = hasRow ? null : lastConfirmedFor(ch, date);
     var assumeLive = live === true || Display.registryOnAt(reg, date) === true;
@@ -2092,6 +2095,10 @@
       if (v && (v.estimated || v.display_state === 'pending_backfill')) estimated = true;
       return '<tr><td>' + esc(ch.label) + '</td><td>' + esc(spendCellTxt(ch, date)) + '</td></tr>';
     }).join('');
+    // TikTok has no ad tab of its own here, so it was missing from this list.
+    var tt = tiktokSplitFor(date), ttNode = adSources(date).tiktok_ads;
+    if (!tt.present && spendIsPublished(ttNode)) tt = { present: true, spend: nestedSpend(ttNode) || 0, d2c: ttNode.shopify_spend != null ? num(ttNode.shopify_spend) : null };
+    if (tt.present && tt.spend > 0) rows += '<tr><td>TikTok</td><td>' + esc(usd(tt.spend)) + (tt.d2c != null ? ' · website ' + esc(usd(tt.d2c)) : '') + '</td></tr>';
     var foot = estimated
       ? '<p class="pc-estimated" style="margin:8px 0 0;font-size:12px;color:var(--text-muted,#8888a8)">Totals that include a carried figure are estimated.</p>'
       : '';
