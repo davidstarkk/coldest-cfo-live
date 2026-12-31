@@ -1,6 +1,6 @@
 {
  "schema": "winners_gauge.v1",
- "computed_at": "2026-12-31T21:39:21+00:00",
+ "computed_at": "2026-12-31T21:53:43+00:00",
  "step_spend_per_day": 25000,
  "winners_needed_step": 10,
  "goal_spend_per_day": 100000,
@@ -29,8 +29,8 @@
  ],
  "winner_spend_per_day_target": 1000,
  "definition": {
-  "min_lifetime_spend": 5000,
-  "min_lifetime_roas": 2.0,
+  "min_lifetime_spend": 2000,
+  "min_lifetime_roas": 1.3,
   "max_cost_per_new_customer": 65,
   "min_matched_orders": 30,
   "live_min_spend_7d": 350,
@@ -38,32 +38,32 @@
  },
  "definition_status": {
   "max_cost_per_new_customer": "agreed by David 2026-12-26",
-  "min_lifetime_spend": "proposed 2026-12-26, waiting for David",
-  "min_lifetime_roas": "proposed 2026-12-26, waiting for David"
+  "min_lifetime_spend": "chosen by David 2026-12-29 on a card (was 5000)",
+  "min_lifetime_roas": "chosen by David 2026-12-29 on a card (was 2.0)"
  },
  "status": "ok",
  "as_of": "2026-12-30",
  "since": "2026-12-24",
- "winners_live": 0,
- "winners_live_before_cost_test": 9,
+ "winners_live": 1,
+ "winners_live_before_cost_test": 23,
  "winners_switched_off": 1,
  "active_check": {
   "status": "applied",
   "pulled_at": "2026-12-31T21:38:57+00:00"
  },
  "winners_fading": 0,
- "winners_short_step": 10,
- "winners_short_goal": 40,
- "winner_spend_per_day_now": null,
- "next_up": 17,
+ "winners_short_step": 9,
+ "winners_short_goal": 39,
+ "winner_spend_per_day_now": 306,
+ "next_up": 14,
  "meta_spend_per_day": 14676,
  "new_customer_test": {
   "status": "applied",
   "since": "2026-12-01",
   "until": "2026-12-30",
-  "passed": 0,
-  "failed": 4,
-  "unproven": 5
+  "passed": 1,
+  "failed": 11,
+  "unproven": 11
  },
  "concepts": [
   {
@@ -106,6 +106,58 @@
    "matched_orders": 175
   },
   {
+   "concept": "we're sorry",
+   "spend_7d_per_day": 449,
+   "roas_7d": 1.73,
+   "lifetime_spend": 29137,
+   "lifetime_roas": 1.93,
+   "pct_of_best_week": 24,
+   "fading": true,
+   "new_customer_test": "fail",
+   "cost_per_new_customer": 191.85,
+   "new_customer_share": 0.218,
+   "matched_orders": 87
+  },
+  {
+   "concept": "drop remix - r1 - jewelry that holds water - rga 36oz limitless",
+   "spend_7d_per_day": 391,
+   "roas_7d": 1.51,
+   "lifetime_spend": 2734,
+   "lifetime_roas": 1.51,
+   "pct_of_best_week": 100,
+   "fading": false,
+   "new_customer_test": "unproven",
+   "cost_per_new_customer": null,
+   "new_customer_share": null,
+   "matched_orders": 23
+  },
+  {
+   "concept": "music loop - book club - yanela - limitless",
+   "spend_7d_per_day": 359,
+   "roas_7d": 1.44,
+   "lifetime_spend": 5598,
+   "lifetime_roas": 1.69,
+   "pct_of_best_week": 60,
+   "fading": false,
+   "new_customer_test": "fail",
+   "cost_per_new_customer": 125.06,
+   "new_customer_share": 0.379,
+   "matched_orders": 58
+  },
+  {
+   "concept": "music loop ballad - book club greenhouse - chloe - limitless",
+   "spend_7d_per_day": 357,
+   "roas_7d": 1.61,
+   "lifetime_spend": 2571,
+   "lifetime_roas": 1.93,
+   "pct_of_best_week": 97,
+   "fading": false,
+   "new_customer_test": "fail",
+   "cost_per_new_customer": 159.87,
+   "new_customer_share": 0.255,
+   "matched_orders": 47
+  },
+  {
    "concept": "cirkul ad",
    "spend_7d_per_day": 330,
    "roas_7d": 2.77,
@@ -130,6 +182,45 @@
    "cost_per_new_customer": 145.53,
    "new_customer_share": 0.176,
    "matched_orders": 182
+  },
+  {
+   "concept": "@coldestsami08 re-edit",
+   "spend_7d_per_day": 306,
+   "roas_7d": 2.11,
+   "lifetime_spend": 2143,
+   "lifetime_roas": 2.11,
+   "pct_of_best_week": 100,
+   "fading": false,
+   "new_customer_test": "pass",
+   "cost_per_new_customer": 61.68,
+   "new_customer_share": 0.516,
+   "matched_orders": 64
+  },
+  {
+   "concept": "l15 | for tea lovers | trio | pink peach tree ultra | l",
+   "spend_7d_per_day": 205,
+   "roas_7d": 1.58,
+   "lifetime_spend": 10474,
+   "lifetime_roas": 1.57,
+   "pct_of_best_week": 33,
+   "fading": true,
+   "new_customer_test": "fail",
+   "cost_per_new_customer": 70.36,
+   "new_customer_share": 0.62,
+   "matched_orders": 158
+  },
+  {
+   "concept": "l15 | best tea drinker gifts | row3 | the ottoman ultra | l",
+   "spend_7d_per_day": 204,
+   "roas_7d": 1.5,
+   "lifetime_spend": 4286,
+   "lifetime_roas": 1.39,
+   "pct_of_best_week": 66,
+   "fading": false,
+   "new_customer_test": "fail",
+   "cost_per_new_customer": 91.04,
+   "new_customer_share": 0.5,
+   "matched_orders": 68
   },
   {
    "concept": "bats and cats video",
@@ -171,6 +262,58 @@
    "matched_orders": 22
   },
   {
+   "concept": "carousel - drive - thru - review cards - #2 - 10 cards - longform",
+   "spend_7d_per_day": 97,
+   "roas_7d": 2.26,
+   "lifetime_spend": 2799,
+   "lifetime_roas": 3.73,
+   "pct_of_best_week": 85,
+   "fading": false,
+   "new_customer_test": "unproven",
+   "cost_per_new_customer": null,
+   "new_customer_share": null,
+   "matched_orders": 3
+  },
+  {
+   "concept": "winterglass luna",
+   "spend_7d_per_day": 96,
+   "roas_7d": 0.92,
+   "lifetime_spend": 9381,
+   "lifetime_roas": 1.6,
+   "pct_of_best_week": 18,
+   "fading": true,
+   "new_customer_test": "fail",
+   "cost_per_new_customer": 106.93,
+   "new_customer_share": 0.443,
+   "matched_orders": 106
+  },
+  {
+   "concept": "ev#2 - 5 - valopt",
+   "spend_7d_per_day": 89,
+   "roas_7d": 1.46,
+   "lifetime_spend": 3558,
+   "lifetime_roas": 2.59,
+   "pct_of_best_week": 72,
+   "fading": false,
+   "new_customer_test": "unproven",
+   "cost_per_new_customer": null,
+   "new_customer_share": null,
+   "matched_orders": 22
+  },
+  {
+   "concept": "l15 | best gifts for women | ascend | pink moonlight floral | l",
+   "spend_7d_per_day": 86,
+   "roas_7d": 1.05,
+   "lifetime_spend": 2194,
+   "lifetime_roas": 1.43,
+   "pct_of_best_week": 53,
+   "fading": false,
+   "new_customer_test": "fail",
+   "cost_per_new_customer": 89.15,
+   "new_customer_share": 0.516,
+   "matched_orders": 31
+  },
+  {
    "concept": "glowie written in the stars",
    "spend_7d_per_day": 66,
    "roas_7d": 1.23,
@@ -182,6 +325,45 @@
    "cost_per_new_customer": null,
    "new_customer_share": null,
    "matched_orders": 5
+  },
+  {
+   "concept": "euka notflnnn",
+   "spend_7d_per_day": 64,
+   "roas_7d": 3.93,
+   "lifetime_spend": 4475,
+   "lifetime_roas": 2.59,
+   "pct_of_best_week": 43,
+   "fading": true,
+   "new_customer_test": "unproven",
+   "cost_per_new_customer": null,
+   "new_customer_share": null,
+   "matched_orders": 13
+  },
+  {
+   "concept": "euka kalabear1",
+   "spend_7d_per_day": 61,
+   "roas_7d": 2.24,
+   "lifetime_spend": 6151,
+   "lifetime_roas": 1.9,
+   "pct_of_best_week": 11,
+   "fading": true,
+   "new_customer_test": "unproven",
+   "cost_per_new_customer": null,
+   "new_customer_share": null,
+   "matched_orders": 3
+  },
+  {
+   "concept": "iab01_iab_ridge_poster",
+   "spend_7d_per_day": 57,
+   "roas_7d": 1.16,
+   "lifetime_spend": 3899,
+   "lifetime_roas": 2.23,
+   "pct_of_best_week": 20,
+   "fading": true,
+   "new_customer_test": "unproven",
+   "cost_per_new_customer": null,
+   "new_customer_share": null,
+   "matched_orders": 21
   }
  ],
  "note": "A concept is one idea with all its versions. Spend and ROAS are Meta-reported; cost per new customer is an estimate (Meta cost per purchase / share of matched Shopify orders from new customers). Advisory: nothing here changes a budget or an ad."
