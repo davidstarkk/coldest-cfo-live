@@ -53,7 +53,7 @@
   var UNVERIFIED = 'unverified';
   var UNKNOWN = 'unknown';
   var HOLD_TRACKING_DOWN = 'Hold - tracking down';
-  var EMPTY_RANKING_COPY = 'First ranking lands Mon 10/26 ~11:15 AM ET';
+  var EMPTY_RANKING_COPY = 'No channel ranking rows in the latest weekly file. Jarvis writes it Mondays ~11:15 AM ET';
   var TIER_ORDER = { lead: 0, steady: 1, lagging: 2, 'not enough data': 3 };
   var LIVE_RULE_NOTE = 'Live rule stays platform-reported per settings until David switches.';
 
@@ -427,6 +427,9 @@
     if (s === 'lead') return 'Lead';
     if (s === 'steady') return 'Steady';
     if (s === 'lagging') return 'Lagging';
+    // Jarvis adds a note to the tier: "Steady (87% view-through ...)", "Lead on conv-date; ...".
+    var lead = /^(lead|steady|lagging|not enough data)\b/.exec(s);
+    if (lead) return lead[1] === 'not enough data' ? lead[1] : lead[1].charAt(0).toUpperCase() + lead[1].slice(1);
     if (s === 'not enough data' || s === 'nodata' || s === 'not enough' || s === 'unknown') return 'not enough data';
     return String(raw).trim();
   }
@@ -443,10 +446,11 @@
       roas_7d: nullableNum(src.roas_7d),
       roas_28d: nullableNum(src.roas_28d),
       spend_7d: nullableNum(src.spend_7d),
-      wow_change: nullableNum(src.wow_change),
-      spend_share: nullableNum(src.spend_share),
-      revenue_share: nullableNum(src.revenue_share),
-      tier: normalizeTier(src.tier)
+      wow_change: nullableNum(src.wow_change != null ? src.wow_change : src.roas_wow_pct),
+      spend_share: nullableNum(src.spend_share != null ? src.spend_share : src.spend_share_pct),
+      revenue_share: nullableNum(src.revenue_share != null ? src.revenue_share : src.revenue_share_pct),
+      tier: normalizeTier(src.tier),
+      tier_note: src.tier != null && String(src.tier).trim() !== normalizeTier(src.tier) ? String(src.tier).trim() : null
     };
   }
 
@@ -479,7 +483,9 @@
     if (!week) {
       return { date: null, channels: [], example: false, empty: true };
     }
+    // Rows moved from `channels` to `ranking` in the 12/07 file; both are Jarvis's own rows.
     var list = asChannelList(week.channels);
+    if (!list.length) list = asChannelList(week.ranking);
     var eligible = week.eligible_channels;
     if (Array.isArray(eligible)) {
       eligible.forEach(function (id) {
@@ -893,11 +899,11 @@
       + '.th-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}'
       + '.th-grid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:16px}'
       + '.th-channels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}'
-      + '.th-card{background:var(--card,#171730);border:1px solid var(--border,#252548);border-radius:8px;padding:14px 16px}'
+      + '.th-card{background:var(--card,#171730);border:1px solid var(--border,#252548);border-radius:8px;padding:14px 16px;min-width:0}'
       + '.th-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim,#5c5c7a);margin-bottom:6px}'
       + '.th-val{font-family:var(--font-mono,ui-monospace,monospace);font-size:1.35rem;font-weight:700}'
       + '.th-muted{color:var(--text-muted,#8888a8);font-size:.75rem;margin-top:4px}'
-      + '.th-chart{height:180px}'
+      + '.th-chart{height:180px;position:relative;min-width:0}'
       + '.th-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:700;letter-spacing:.04em}'
       + '.th-chip.auto{background:rgba(0,212,212,.15);color:#00d4d4}'
       + '.th-chip.hold,.th-chip.hold-cooldown{background:rgba(245,158,11,.15);color:#f59e0b}'
@@ -1149,7 +1155,7 @@
         var wow = wowTxt(ch.wow_change);
         return '<tr>'
           + '<td>' + esc(channelLabel(ch.channel)) + '</td>'
-          + '<td><span class="th-chip ' + tierChipClass(ch.tier) + '">' + esc(ch.tier) + '</span></td>'
+          + '<td><span class="th-chip ' + tierChipClass(ch.tier) + '">' + esc(ch.tier) + '</span>' + (ch.tier_note ? '<div class="th-muted">' + esc(ch.tier_note) + '</div>' : '') + '</td>'
           + '<td class="mono">' + merTxt(ch.roas_7d) + '<div class="th-muted">platform-reported</div></td>'
           + '<td class="mono">' + merTxt(ch.roas_28d) + '<div class="th-muted">platform-reported</div></td>'
           + '<td class="mono">' + usdOrDash(ch.spend_7d) + '</td>'
@@ -1270,7 +1276,7 @@
         datasets: [
           { label: 'Daily spend', data: spend, yAxisID: 'y', borderColor: '#00d4d4', backgroundColor: 'rgba(0,212,212,0.12)', fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2 },
           { label: 'ROAS', data: roas, yAxisID: 'y1', borderColor: '#f59e0b', backgroundColor: 'transparent', tension: 0.25, pointRadius: 0, borderWidth: 2 },
-          { label: '3.0 reference', data: labels.map(function () { return threshold; }), yAxisID: 'y1', borderColor: '#22c55e', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5 }
+          { label: num(threshold).toFixed(1) + ' reference', data: labels.map(function () { return threshold; }), yAxisID: 'y1', borderColor: '#22c55e', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5 }
         ]
       },
       options: {
@@ -1341,7 +1347,7 @@
             borderWidth: 2
           },
           {
-            label: '3.0 reference',
+            label: num(threshold).toFixed(1) + ' reference',
             data: labels.map(function () { return threshold; }),
             borderColor: '#22c55e',
             borderDash: [5, 4],
@@ -1388,7 +1394,10 @@
     var totalSpend = snap.total_ad_spend != null ? snap.total_ad_spend : (last && last.total_ad_spend);
     var shop = snap.shopify_d2c_revenue != null ? snap.shopify_d2c_revenue : (last && (last.shopify_revenue != null ? last.shopify_revenue : last.shopify_d2c_revenue));
     var mer = snap.blended_mer != null ? snap.blended_mer : (last && last.blended_mer);
-    var merDelta = snap.blended_mer_vs_threshold != null ? snap.blended_mer_vs_threshold : (mer != null ? num(mer) - threshold : null);
+    // The label names the same line the difference is measured from (2.8 raise line since 10/27).
+    var line = num((snap.throttle_settings || {}).raise_above_roas) || num((settings.global || {}).raise_above_roas) || threshold;
+    var lineTxt = line.toFixed(1);
+    var merDelta = mer != null ? round2(num(mer) - line) : null;
     var g = settings.global || {};
     var labels = blended.map(function (d) { return String(d.date || '').slice(5); });
     var merSeries = blended.map(function (d) { return d.blended_mer == null ? null : num(d.blended_mer); });
@@ -1414,10 +1423,10 @@
       + '<div class="th-card"><div class="th-label">D2C ad spend</div><div class="th-val">' + usd(d2cSpend) + '</div><div class="th-muted">d2c_ad_spend · vs Shopify D2C → blended MER</div></div>'
       + '<div class="th-card"><div class="th-label">All ad spend</div><div class="th-val">' + usd(totalSpend) + '</div><div class="th-muted">total_ad_spend · company</div></div>'
       + '<div class="th-card"><div class="th-label">Shopify D2C revenue</div><div class="th-val">' + usd(shop) + '</div><div class="th-muted">shopify_d2c_revenue · ' + esc(snap.as_of || '—') + '</div></div>'
-      + '<div class="th-card"><div class="th-label">Blended MER vs 3.0</div><div class="th-val">' + merTxt(mer) + '</div><div class="th-muted">' + (merDelta == null ? 'no MER' : (merDelta >= 0 ? '+' : '') + Number(merDelta).toFixed(2) + ' vs 3.0') + ' · blended_mer</div></div>'
+      + '<div class="th-card"><div class="th-label">Blended MER vs ' + lineTxt + '</div><div class="th-val">' + merTxt(mer) + '</div><div class="th-muted">' + (merDelta == null ? 'no MER' : (merDelta >= 0 ? '+' : '') + Number(merDelta).toFixed(2) + ' vs ' + lineTxt) + ' · blended_mer</div></div>'
       + '</div>'
       + '<div class="th-grid">'
-      + '<div class="th-card"><div class="th-label">Blended MER trend · 28d vs 3.0</div><div class="th-chart"><canvas id="th-mer-chart"></canvas></div></div>'
+      + '<div class="th-card"><div class="th-label">Blended MER trend · 28d vs ' + lineTxt + '</div><div class="th-chart"><canvas id="th-mer-chart"></canvas></div></div>'
       + '<div class="th-card"><div class="th-label">Budget share · 28d spend</div><div class="th-chart"><canvas id="th-share-chart"></canvas></div></div>'
       + '</div>'
       + trackingHealthHtml()
@@ -1469,7 +1478,7 @@
       + '</tbody></table></div>'
       + '</div>';
 
-    merVsLine(document.getElementById('th-mer-chart'), labels, merSeries, threshold);
+    merVsLine(document.getElementById('th-mer-chart'), labels, merSeries, line);
     shareChart(document.getElementById('th-share-chart'), shareLabels, shareVals);
     CHANNEL_META.forEach(function (c) {
       var rows = (s28 && s28.by_channel && s28.by_channel[c.id]) || [];
@@ -1480,7 +1489,7 @@
         if (d.roas != null && d.roas_status !== 'unverified') return num(d.roas);
         return null;
       });
-      dualLine(document.getElementById('th-ch-' + c.id), chLabels.length ? chLabels : labels, spend, roas, threshold);
+      dualLine(document.getElementById('th-ch-' + c.id), chLabels.length ? chLabels : labels, spend, roas, line);
     });
     bindWhatIf(panel);
   }

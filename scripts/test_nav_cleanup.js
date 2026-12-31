@@ -25,6 +25,12 @@ test('never hides the tabs that stay', function () {
   });
 });
 
+test('YTD tab says how old its data is instead of showing totals', function () {
+  assert.ok(N.ytdNotice({ ytd_through: '2026-06-02', ytd_totals: { net_income: 4337968 } }).indexOf('stops at 2026-06-02') !== -1);
+  assert.strictEqual(/\$|4337968/.test(N.ytdNotice({ ytd_through: '2026-06-02', ytd_totals: { net_income: 4337968 } })), false);
+  assert.ok(N.ytdNotice(null).indexOf('No year-to-date data') !== -1);
+});
+
 test('CSS targets each hidden key by data-tab and nothing else', function () {
   var css = N.css(N.HIDDEN);
   N.HIDDEN.forEach(function (k) { assert.ok(css.indexOf('.tab[data-tab="' + k + '"]') !== -1, k); });

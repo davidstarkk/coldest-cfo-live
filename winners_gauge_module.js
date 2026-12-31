@@ -97,7 +97,7 @@
   }
 
   var CSS = [
-    '#winners-gauge{display:none;max-width:1400px;margin:0 auto 14px;padding:14px;background:#15192b;border:1px solid #2c344c;border-radius:12px;font:13px/1.45 var(--font-body);font-variant-numeric:tabular-nums;color:var(--text)}',
+    '#winners-gauge{display:none;max-width:1400px;margin:10px auto;padding:14px;background:#15192b;border:1px solid #2c344c;border-radius:12px;font:13px/1.45 var(--font-body);font-variant-numeric:tabular-nums;color:var(--text)}',
     'body.reports-active #winners-gauge{display:block}',
     '#winners-gauge .wg-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}',
     '#winners-gauge .wg-label{color:#53e0eb;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}',
@@ -126,18 +126,29 @@
     '@media (max-width:700px){#winners-gauge .wg-body{flex-direction:column;align-items:stretch;gap:8px}#winners-gauge .wg-tick:not(.wg-key){font-size:0}}'
   ].join('\n');
 
+  var box = null;
+
+  /* Directly above the Ad breakdown (David 12/29). report_quality_module.js
+     redraws that panel, so it calls place() after each redraw to put this same
+     box back. Without the panel the box sits under the tabs. */
+  function place() {
+    if (!box) return;
+    var ads = document.getElementById('ep-ads'), tabs = document.querySelector('.tabs');
+    if (ads) { if (box.nextElementSibling !== ads) ads.parentNode.insertBefore(box, ads); }
+    else if (tabs && tabs.nextElementSibling !== box) tabs.parentNode.insertBefore(box, tabs.nextSibling);
+  }
+
   function mount() {
-    var tabs = document.querySelector('.tabs');
-    if (!tabs || document.getElementById('winners-gauge')) return;
+    if (box || !document.querySelector('.tabs')) return;
     var st = document.createElement('style'); st.id = 'wg-module-css'; st.textContent = CSS; document.head.appendChild(st);
-    var box = document.createElement('section'); box.id = 'winners-gauge'; box.setAttribute('aria-label', 'Winning Meta ads live vs needed');
-    tabs.parentNode.insertBefore(box, tabs.nextSibling);
+    box = document.createElement('section'); box.id = 'winners-gauge'; box.setAttribute('aria-label', 'Winning Meta ads live vs needed');
+    place();
     var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
     fetch(FEED, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       .then(function (g) { box.innerHTML = html(g, today); });
   }
 
-  var api = { FEED: FEED, html: html };
+  var api = { FEED: FEED, html: html, place: place };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.WinnersGauge = api;
   if (typeof document !== 'undefined') {

@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T09:53:00-05:00",
-  "by": "Jarvis",
+  "updated_at": "2026-12-27T09:58:00-05:00",
+  "by": "jarvis",
   "acks": {
     "feed.bing": {
       "status": "working",
-      "note": "new missing day 12/25; bing_ads_daily.json as_of 2026-12-25 now has the 12/24 closed-day row (spend $263.94), but no measured row for closed day 2026-12-25. Route to BING ADS to write the 12/25 row today. Tracking-health read 12/25 spend $273.39 with 4 conversions / $416.90, so this is not a $0 day. Do not change budgets for this ask.",
-      "at": "2026-12-26T09:53:00-05:00",
+      "note": "new missing day 12/26; bing_ads_daily.json as_of 2026-12-25 now has the 12/25 closed-day row (spend $273.39), but no measured row for closed day 2026-12-26. Route to BING ADS to write the 12/26 row today. Tracking-health read 12/26 spend $272.50 with 2 conversions / $155.20, so this is not a $0 day. Do not change budgets for this ask.",
+      "at": "2026-12-27T09:58:00-05:00",
       "by": "Jarvis"
     },
     "feed.chatgpt": {
@@ -80,8 +80,8 @@
     },
     "roas.applovin.disputed": {
       "status": "done",
-      "note": "Still in the 12/26 brief (first_seen 2026-12-23): CFO 2.08x on 12/19-12/25 vs Grok ranking 12/21 5.21x. Not re-routed: agreed basis is already in settings.json channels.applovin.notes (2026-11-15, click-only chka_usd_7d, purchase date, campaign 07e26de8). No raise or cut: blockers mode:view and roas_disputed, and older AppLovin campaigns stay paused per David 12/11. Ack stays done.",
-      "at": "2026-12-26T09:53:00-05:00",
+      "note": "Still in the 12/27 brief (first_seen 2026-12-23): CFO 1.95x on 12/20-12/26 vs Grok ranking 12/21 5.21x. Not re-routed: agreed basis is already in settings.json channels.applovin.notes (2026-11-15, click-only chka_usd_7d, purchase date, campaign 07e26de8). No raise or cut: blockers mode:view and roas_disputed, and older AppLovin campaigns stay paused per David 12/11. Ack stays done.",
+      "at": "2026-12-27T09:58:00-05:00",
       "by": "Jarvis"
     },
     "step.x.cut_2026-11-16": {
@@ -325,7 +325,13 @@
       "note": "12/26 brief fresh (computed 2026-12-26T14:35:21Z / 9:35 AM ET, as_of 2026-12-25); act_now snapchat raise +20%, blockers empty. Not routed: David t1078u 12/25 11:38 AM ET cut eligible budgets 22% and ordered them brought back up Monday. Snap readback 12/25 11:46 AM ET: active daily budgets $425.01 -> $331.51 (Launch+Hoodies $117.01: LM d8cfb148 $44.6706, DT 2c049090 $33.5088, HD 7189c922 $38.8284; Music Loop f9c75ae8 $117; Founder Shark Tank 969c1a22 5 x $19.50 = $97.50). Restore is scheduled Mon 12/28 12:01 AM ET to the exact pre-cut levels in /workspace/ops/dec25-2026-restore-plan.json. budget_ledger.jsonl has no later Snap change. A +20% today would reverse part of that temporary pullback before Monday, and after the restore Launch+Hoodies return to the David 12/8 \"Keep Snap at $150\" level ($150.01). Google raise not in act_now (actionable false, needs David approval, provisional 1/7 days matured). No budget write.",
       "at": "2026-12-26T09:53:00-05:00",
       "by": "Jarvis"
+    },
+    "step.2026-12-27.snapchat": {
+      "status": "done",
+      "note": "12/27 brief fresh (computed 2026-12-27T14:38:08Z / 9:38 AM ET, as_of 2026-12-26); act_now snapchat raise +20%, blockers empty. Not routed. Ledger readback 12/27 12:05 AM ET: David t1083u second +10% is live. Unique active Snap daily budget $401.15 (Music Loop campaign cap f9c75ae8 $141.57 matches squad 4cdc69e9 and is not additive). Launch+Hoodies $141.58 (LM d8cfb148 $54.05, DT 2c049090 $40.55, HD 7189c922 $46.98), under David 12/8 hard cap $150.01 \"Keep Snap at $150\". A full +20% would put Launch+Hoodies near $169.90 and would also move Music Loop and the Founder Shark Tank test (5 x $23.60). Do not top Launch+Hoodies back up to the $150.01 pre-cut level: t1083u replaced the Monday exact restore with +10% on 12/26 and +10% on 12/27, and the restore plan says not to overwrite those raised budgets with pre-cut values unless David says so. Meta is not in act_now (verdict cut, blockers mode:frozen) and Meta scaling/throttling stays paused (t1089u/t1091u). No budget write.",
+      "at": "2026-12-27T09:58:00-05:00",
+      "by": "Jarvis"
     }
   },
-  "updated_by": "Jarvis"
+  "updated_by": "jarvis (12/27 CFO brief throttle: Snap +20% not routed; feed.bing new missing day 12/26; tracking health refreshed)"
 }

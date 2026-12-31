@@ -1211,6 +1211,10 @@
       <button type="button" class="ep-more" aria-expanded="false">Show original charts</button></div>`;
   }
 
+  // The LTV vs CAC block sits inside this panel under the headline numbers, the winning
+  // Meta ads block above the Ad breakdown. A redraw drops both, so put them back.
+  function placeGauge() { [root.LtvCac, root.WinnersGauge].forEach(function (m) { if (m) m.place(); }); }
+
   function renderPulse(map) {
     const anchor = document.getElementById('rq-asof');
     if (!anchor || !anchor.parentNode) return;
@@ -1240,6 +1244,7 @@
         const control=focused && document.activeElement.classList.contains('ep-more') ? '.ep-more' : '[data-ep][aria-pressed=true]';
         panel.innerHTML = html;
         panel._summary = html;
+        placeGauge();
         if (focused) panel.querySelector(control).focus({preventScroll:true});
       }
       document.body.classList.add('ep-ready');
@@ -1291,6 +1296,7 @@
       if (panel) panel.remove();
       if (root.console) root.console.error('[executive-pulse]',err);
     }
+    placeGauge();
   }
 
   var pending = null;
