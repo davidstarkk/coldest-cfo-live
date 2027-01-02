@@ -27,10 +27,20 @@
     'snapchat_ads',
     'pinterest_ads'
   ];
+  /* Front-page blocks David 1/1 hid "for now". Their tabs stay and still draw
+     the same numbers. Delete a line to bring that block back. */
+  var HIDDEN_BLOCKS = [
+    'nc-block',       // Ad spend to new customers, last 7 days (new_customers_module.js)
+    'ltv-block'       // Customer value vs cost (ltv_module.js)
+  ];
   var FALLBACK = 'reports';
 
   function css(keys) {
     return keys.map(function (k) { return '.tabs .tab[data-tab="' + k + '"]'; }).join(',\n') + '{display:none !important}';
+  }
+
+  function blocksCss(ids) {
+    return ids.map(function (id) { return 'body #' + id + '{display:none !important}'; }).join('\n');
   }
 
   function inject() {
@@ -38,7 +48,7 @@
     var s = document.createElement('style');
     s.id = 'nav-cleanup-style';
     // Keep the mark with the site header when the daily sync replaces index.html.
-    s.textContent = css(HIDDEN) +
+    s.textContent = css(HIDDEN) + '\n' + blocksCss(HIDDEN_BLOCKS) +
       '\n.container > h1:first-child::before{content:"";display:inline-block;width:30px;height:30px;' +
       'margin-right:8px;vertical-align:middle;background:url("./coldest-swirl-white.png") no-repeat center/contain}';
     // Phones: Cash Flow's fixed two-column rows ran off the screen.
@@ -79,7 +89,7 @@
     };
   }
 
-  var api = { HIDDEN: HIDDEN, FALLBACK: FALLBACK, css: css, ytdNotice: ytdNotice };
+  var api = { HIDDEN: HIDDEN, HIDDEN_BLOCKS: HIDDEN_BLOCKS, blocksCss: blocksCss, FALLBACK: FALLBACK, css: css, ytdNotice: ytdNotice };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.NavCleanup = api;
   if (typeof document !== 'undefined') boot();
