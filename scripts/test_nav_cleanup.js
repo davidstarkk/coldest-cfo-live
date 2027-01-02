@@ -19,8 +19,17 @@ test('hides exactly the selected dashboard tabs', function () {
   assert.strictEqual(N.FALLBACK, 'reports');
 });
 
+test('hides front-page blocks one by one, and their ids are real', function () {
+  N.HIDDEN_BLOCKS.forEach(function (id) {
+    assert.ok(N.blocksCss([id]) === 'body #' + id + '{display:none !important}');
+    var src = ['new_customers_module.js', 'ltv_module.js'].map(function (f) { return fs.readFileSync(path.join(__dirname, '..', f), 'utf8'); }).join('');
+    assert.ok(src.indexOf("box.id = '" + id + "'") !== -1, id);
+  });
+  assert.strictEqual(N.blocksCss([]), '');
+});
+
 test('never hides the tabs that stay', function () {
-  ['reports', 'throttles', 'ad_channels', 'cashflow', 'ltv', 'ytd_pnl', 'secondary_ads', 'intl_meta'].forEach(function (k) {
+  ['reports', 'throttles', 'ad_channels', 'cashflow', 'ltv', 'new_customers', 'ytd_pnl', 'secondary_ads', 'intl_meta'].forEach(function (k) {
     assert.strictEqual(N.HIDDEN.indexOf(k), -1, k + ' must stay visible');
   });
 });
